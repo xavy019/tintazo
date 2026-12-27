@@ -3,15 +3,19 @@
 const hay=(id,f)=>{const e=$(id);if(e)f(e)};         // para piezas de la pantalla que pueden no estar
 let ctx=null,sig=['',''],T=0,msgT=0,tip='';
 const sel=[null,null],ptr=new Map();let hov=null;
+/* consejo de los primeros niveles en que sale algo nuevo */
+const G_AV={2:'Tu carta estrella sale brava cada tercera vez',4:'Pinta alrededor de la torre: disparará para ti',5:'Tapa los pasillos y busca otro camino',7:'Toma las torres antes que el rival',10:'Las fuentes dan maná: ve a por las del rincón'};
 function begin(c){audio();ctx=c;close();const my=deck();let o,wi=0,rv=null;tip='';
- if(c.type==='lv'){const l=LV[c.l-1];rv=RV[l.rv];wi=l.w;c.name='Nivel '+l.i;o={decks:[my,rv.dk],lv:[P.lv,{all:l.clv}],ai:[null,{...BRAIN(dif(l)),st:rv.st}],map:l.map,time:l.time,boss:l.boss?l.rv:null}}
- else if(c.type==='liga'){rv=RV[c.rv];wi=ARENAS[arenaDe(P.tro)].w;c.name=ARENAS[arenaDe(P.tro)].n;const md=[...rv.dk];for(let i=0,n=Math.min(3,arenaDe(P.tro));i<n;i++){const k=pick(KEYS.filter(k=>!md.includes(k)&&(CARDS[k].z!=='p'||arenaDe(P.tro)>3)));md[md.length-1-i]=k}o={decks:[my,md],ai:[null,{...BRAIN(c.d),st:rv.st}],map:c.map,time:90}}
- else if(c.type==='tw'){const q=piso(c.f);c.rv=q.rv;rv=RV[q.rv];wi=(c.f-1>>2)%7;c.name='Torre, piso '+c.f;tip=q.regla?q.regla.t:'';o={decks:[my,rv.dk],lv:[P.lv,{all:q.clv}],ai:[null,{...BRAIN(q.d),st:rv.st}],map:q.map,mod:q.regla?.k,time:q.regla?.k==='corta'?35:70,boss:q.jefe?q.rv:null}}
- else if(c.type==='ev'){const e=evToday();rv=RV[c.rv];wi=day()%7;c.name=e.n;tip=e.t;o={decks:[e.deck,e.deck],ai:[null,{...BRAIN(clamp(.15+plv(P.xp).l*.025,.15,.7)),st:{}}],map:pick(['llano','fuentes','diagonal','puentes']),mod:e.k,time:e.k==='corta'?35:70}}
- else if(c.type==='2p'){const d=my.length===DECK?my:START;c.name='A dos';o={decks:[d,d],map:pick(['llano','fuentes','columnas']),time:90};wi=Math.random()*7|0}
+ if(c.type==='lv'){const l=LV[c.l-1];rv=RV[l.rv];wi=l.w;c.name='Nivel '+l.i;o={decks:[my,rv.dk],lv:[P.lv,{all:l.clv}],ai:[null,{...BRAIN(dif(l)),st:rv.st}],map:l.map,time:l.time,boss:l.boss?l.rv:null};if(G_AV[l.i])tip=G_AV[l.i]}
+ else if(c.type==='liga'){rv=RV[c.rv];wi=ARENAS[arenaDe(P.tro)].w;c.name=ARENAS[arenaDe(P.tro)].n;const md=[...rv.dk];for(let i=0,n=Math.min(3,arenaDe(P.tro));i<n;i++){const k=pick(KEYS.filter(k=>!md.includes(k)&&(CARDS[k].z!=='p'||arenaDe(P.tro)>3)));md[md.length-1-i]=k}o={decks:[my,md],ai:[null,{...BRAIN(c.d),st:rv.st}],map:c.map,time:120}}
+ else if(c.type==='tw'){const q=piso(c.f);c.rv=q.rv;rv=RV[q.rv];wi=(c.f-1>>2)%7;c.name='Torre, piso '+c.f;tip=q.regla?q.regla.t:'';o={decks:[my,rv.dk],lv:[P.lv,{all:q.clv}],ai:[null,{...BRAIN(q.d),st:rv.st}],map:q.map,mod:q.regla?.k,time:q.regla?.k==='corta'?45:95,boss:q.jefe?q.rv:null}}
+ else if(c.type==='ev'){const e=evToday();rv=RV[c.rv];wi=day()%7;c.name=e.n;tip=e.t;o={decks:[e.deck,e.deck],ai:[null,{...BRAIN(clamp(.2+plv(P.xp).l*.03,.2,.85)),st:{}}],map:pick(['pasillos','patio','cruce','nidos','muralla','puentes']),mod:e.k,time:e.k==='corta'?45:95}}
+ else if(c.type==='2p'){const d=my.length===DECK?my:START;c.name='A dos';o={decks:[d,d],map:pick(['fuentes','columnas','pasillos','patio','cruce','nidos']),time:120};wi=Math.random()*7|0}
  else if(c.type==='coop'){const A=ASALTOS[c.a=aIdx(c.a)],mio={deck:my.length===DECK?my:START,lv:P.lv};c.ali=c.ali||{...pick(COMPI),maq:1,deck:mazoAliado(mio.deck),lv:{all:A.clv}};wi=A.w;c.map=A.map;c.name=`Asalto ${c.a+1}: ${A.n}`;tip=A.t;o=partidaCoop(c.a,mio,c.ali)}
- else{wi=c.rk?ARENAS[arenaDe(P.tro)].w:1;c.name=c.rk?'Batalla':'Con un amigo';o={decks:[c.role==='g'?START:my,c.foe.deck],map:c.map,time:90}}
- c.w=wi;G=newG(o);ui(c);if(c.type==='coop')snd('asalto');if(P.first&&c.type==='lv')tip='Arrastra una carta a tus casillas'}
+ else{wi=c.rk?ARENAS[arenaDe(P.tro)].w:1;c.name=c.rk?'Batalla':'Con un amigo';o={decks:[c.role==='g'?START:my,c.foe.deck],map:c.map,time:120}}
+ /* carta estrella de cada asiento y mapa comprado: el mapa solo cambia lo que ves tú */
+ o.est=[estDe(o.decks[0]),c.type==='net'?c.foe.est:o.decks[1]?.[0],c.type==='coop'?c.ali.est:undefined];if(miMapa()!==null&&c.type!=='lv'&&c.type!=='coop')wi=miMapa();
+ V.aspectos(misAsp(),c.type==='net'?c.foe.asp:{});c.w=wi;c.ws=[0,1,2,3,4,5,6,7,3,5,1][wi];G=newG(o);ui(c);if(c.type==='coop')snd('asalto');if(P.first&&c.type==='lv')tip='Arrastra una carta a tus casillas'}
 /* quién está enfrente, para nombres y retratos */
 const rivales=c=>c.type==='2p'?[{n:'Arriba',av:'brochas'}]:c.type==='net'?[{n:c.foe.nm,av:c.foe.av}]:c.type==='coop'?ASALTOS[c.a].rv.filter(Boolean).map(k=>RV[k]):[RV[c.type==='lv'?LV[c.l-1].rv:c.rv]];
 function ui(c){V.gorroRival(G.boss?GJ[G.boss]:null);mode='play';sig=['',''];sel[0]=sel[1]=null;ptr.clear();$('meta').hidden=true;$('app').hidden=false;$('h1').hidden=c.type!=='2p';document.body.classList.toggle('duo',c.type==='2p');V.setWorld(c.w);
@@ -31,7 +35,7 @@ const pct=()=>{const a=Math.round(G.n[0]/G.N*100);return[a,100-a]};
 let hist=[],best=0;
 function moment(){if(!G||G.pre>0)return;const s=Math.floor(G.left*2);if(hist.length&&hist[hist.length-1][0]===s)return;hist.push([s,G.n[0]]);if(hist.length>9)hist.shift();best=Math.max(best,(G.n[0]-hist[0][1])/G.N*100)}
 /* La carta que más ha pintado en la partida, con su celebración. El anfitrión lleva la cuenta de los dos y se la manda al invitado con el final */
-const DECARTA={brocha:'brochas',huevo:'fenix',gota:'lluvia'};
+const DECARTA={brocha:'brochas',huevo:'fenix',gota:'lluvia',hueso:'huesos'};
 /* asiento -> [carta, %] o null */
 /* perder por poco se dice; y en un nivel se propone cambiar la carta que peor le va a ese rival por la mejor que tengas */
 const animo=a=>a>=40&&a<50?`<p class="casi">¡Por poco! Te ha faltado un ${50-a} % del campo.</p>`:'';
@@ -53,7 +57,7 @@ const rkDe=c=>c.type==='liga'||!!c.rk;
 function finish(force){if(mode==='end')return;const w=force??G.over,[a,b]=pct(),c=ctx;mode='end';sel[0]=sel[1]=null;ptr.clear();
  if(c.type==='2p'){snd('win');modal(`<h2>${w===2?'Empate':w?'Gana rojo':'Gana '+COL[0].n.toLowerCase()}</h2><div id="res" class="num"><span style="color:${COL[0].m}">${a}%</span><span style="color:${COL[1].m}">${b}%</span></div><div class="row"><button class="gold" id="ok">Revancha</button><button id="qt">Inicio</button></div>`,{fix:1});$('ok').onclick=()=>begin({type:'2p'});$('qt').onclick=()=>{close();menu('inicio')};return}
  const win=w===0,co=c.type==='coop',per=c.type==='net';/* rendirse nada más empezar con un amigo no da premio: si no, sería la forma más rápida de sacar monedas */
- const nada=per&&!rkDe(c)&&G.over===null&&90-G.left<30;let hito='',rep=false,gain=0,gemas=0,tr=0,lines=[],st=0,cofG=null,a0=arenaDe(P.tro);const rk=c.type==='liga'||c.rk;const px=P.xp;
+ const nada=per&&!rkDe(c)&&G.over===null&&120-G.left<30;let hito='',rep=false,gain=0,gemas=0,tr=0,lines=[],st=0,cofG=null,a0=arenaDe(P.tro);const rk=c.type==='liga'||c.rk;const px=P.xp;
  if(c.type==='lv'){const l=LV[c.l-1],old=P.stars[l.i]||0;if(win){const me=metaDe(c);st=me?1+metaOk(me,G)+(a>=80):a>=80?3:a>=65?2:1;rep=!!old;gain=old?45:l.rw;lines.push([old?'Nivel repetido':'Primera victoria',gain]);const n=Math.max(0,st-old);if(n){gain+=n*25;lines.push([n===1?'Una estrella nueva':n+' estrellas nuevas',n*25]);prog('star',n)}P.stars[l.i]=Math.max(old,st);delete P.fa[l.i];P.first=false;if(!old&&(l.boss||l.i===1))cofG=l.boss?2:0}else{gain=20;lines.push(['Por intentarlo',20]);if(w===1&&!old)P.fa[l.i]=(P.fa[l.i]||0)+1}}
  else if(rk){tr=w===2?0:copasDe(win,c.type==='net',P.tro);P.tro+=tr;P.top=Math.max(P.top,P.tro);gain=win?70+Math.round(clamp(a-50,0,40)/2):20;if(win){cofG=CICLO[P.cyc%CICLO.length]}lines.push([win?'Victoria':'Partida terminada',gain])}
  else if(c.type==='tw'){const q=piso(c.f);if(win){gain=q.rw;lines.push(['Piso '+c.f+' superado',gain]);P.tw=c.f+1;if(c.f>P.twb&&P.twb>0)hito='¡Récord! Nunca habías subido tanto';P.twb=Math.max(P.twb,c.f)}else if(w===1){gain=20;lines.push(['Por intentarlo',20]);P.tw=descansillo(c.f)}else{gain=20;lines.push(['Empate: repites piso',20])}}
@@ -98,7 +102,8 @@ function ghosts(){const g=[];if(mode==='play'){for(const p of ptr.values())if(p.
  let m=null;for(const o of[0,1]){const v=sel[o];if(v!=null&&CARDS[G.pl[o].hand[v]].t!=='h')m=m===null?o:null}V.mask=m;
  V.ghosts(g.filter(z=>z[2]>=0&&z[3]>=0&&z[2]<C&&z[3]<R).map(([o,i,a,b])=>({k:G.pl[o].hand[i],o,x:a,y:b,ok:okAt(G.pl[o].hand[i],a,b,o)})))}
 function hands(){for(const o of ctx.type==='2p'?[0,1]:[0]){const p=G.pl[o],h=$('h'+o),s=p.hand.join()+p.q[0];
- if(s!==sig[o]){sig[o]=s;h.innerHTML=`<div class="mrow"><div class="next">${avc(p.q[0],o,'',100)}</div><div class="mana"><b></b><em></em></div></div><div class="cards">${p.hand.map((k,i)=>cardH(k,`data-i="${i}"`,o)).join('')}</div>`;paint(h)}
+ if(s!==sig[o]){sig[o]=s;h.dataset.e='';h.innerHTML=`<div class="mrow"><div class="next">${avc(p.q[0],o,'',100)}</div><div class="mana"><b></b><em></em></div></div><div class="cards">${p.hand.map((k,i)=>cardH(k,`data-i="${i}"`,o)).join('')}</div>`;paint(h)}
+ {const c=(p.cnt?.[p.est]||0)%CADA,e=p.est+c;if(h.dataset.e!==e){h.dataset.e=e;h.querySelectorAll('.card').forEach((b,i)=>{const y=p.hand[i]===p.est;b.classList.toggle('est',y);b.classList.toggle('brava',y&&c===CADA-1);b.dataset.c=y?c:''})}}
  h.querySelector('.mana b').style.transform=`scaleX(${p.m/10})`;h.querySelector('.mana').classList.toggle('llena',p.m>=9.95);h.querySelector('.mana').classList.toggle('apuro',G.n[o]<G.N*.35&&G.pre<=0);const n=''+Math.floor(p.m),em=h.querySelector('em');if(em.textContent!==n)em.textContent=n;h.querySelectorAll('.card').forEach((b,i)=>{const pb=CARDS[p.hand[i]].c>p.m;if(!pb&&b.classList.contains('poor')){b.classList.remove('lista');void b.offsetWidth;b.classList.add('lista')}b.classList.toggle('poor',pb);b.classList.toggle('sel',sel[o]===i)})}}
 function say(t,s=1.4){if(mode!=='play')return;$('msg').classList.remove('tip');$('msg').textContent=t;msgT=s}
 function tryPlay(o,i,a,b){const p=G.pl[o],k=p.hand[i];if(G.pre>0)return;if(CARDS[k].c>p.m+.02){say('Falta maná',.8);snd('no');return}

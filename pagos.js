@@ -47,8 +47,8 @@ const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||windo
  async cargar(){try{const q=await this.puente?.precios?.();if(q)for(const p of[...PACKS,...UNICOS]){const z=q[p.id];if(!z)continue;p.eur=z.txt||String(z);p.num=+z.num||0;p.mon=z.mon||'EUR'}}catch{}},
 
  async comprar(id,preguntar){const uno=UNICOS.some(p=>p.id===id);if(this.ocupado)return this.falla('ocupado');if(!uno&&!PACKS.some(p=>p.id===id))return this.falla('no_disponible');if(this.mias.has(id))return this.falla('ya_tuya');
-  return this.turno(async()=>{if(this.prueba)return uno||!preguntar?this.falla('prueba'):await preguntar()===true;
-   if(!this.puente?.comprar||uno&&!this.vendeSinAnuncios)return this.falla('no_disponible');
+  return this.turno(async()=>{if(this.prueba)return!preguntar?this.falla('prueba'):await preguntar()===true;
+   if(!this.puente?.comprar||id==='sin_anuncios'&&!this.vendeSinAnuncios)return this.falla('no_disponible');
    const r=this.lee(await this.puente.comprar(id),'cancelada');if(!r.ok)return this.falla(r.cod);
    if(uno){this.mias.add(id);this.apunta()}
    else if(r.recibo)setTimeout(()=>this.cierra(r.recibo),0);   // después de que la tienda sume las gemas y guarde

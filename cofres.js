@@ -4,7 +4,7 @@ const RAR={c:{n:'Común',f:'c'},r:{n:'Rara',f:'r'},l:{n:'Legendaria',f:'l'},p:{n
 const COP={c:[2,5,10,20,35,60,90,130,180],r:[1,3,6,10,16,26,38,55,75],l:[1,1,2,3,4,6,8,11,15],p:[1,1,1,2,2,3,4,5,6]};
 const copias=(k,l)=>COP[CARDS[k].z][l-1]||0;
 /* w: mundo donde se juega · c: copas para entrar. Una vez dentro, ya no bajas de arena. */
-const ARENAS=[{n:'El Taller',w:0,c:0,m:['llano','columnas','plazas']},{n:'Playa Brocha',w:1,c:150,m:['llano','rio','fuentes']},{n:'Selva Goteo',w:2,c:350,m:['zigzag','columnas','diagonal']},{n:'Volcán Tinto',w:3,c:600,m:['nucleo','embudo','rombo']},{n:'Pico Helado',w:4,c:900,m:['fortin','puentes','barra']},{n:'Cosmos',w:5,c:1250,m:['islas','nucleo','zigzag']},{n:'Gran Feria',w:6,c:1650,m:['plazas','embudo','puentes']},{n:'Sala Prisma',w:7,c:2100,m:['rombo','fortin','islas']}];
+const ARENAS=[{n:'El Taller',w:0,c:0,m:['columnas','pasillos','plazas']},{n:'Playa Brocha',w:1,c:150,m:['rio','fuentes','patio']},{n:'Selva Goteo',w:2,c:350,m:['zigzag','nidos','escalera']},{n:'Volcán Tinto',w:3,c:600,m:['nucleo','cruce','cuevas']},{n:'Pico Helado',w:4,c:900,m:['fortin','muralla','puentes']},{n:'Cosmos',w:5,c:1250,m:['islas','caracola','pasillos']},{n:'Gran Feria',w:6,c:1650,m:['patio','embudo','nidos','cuevas']},{n:'Sala Prisma',w:7,c:2100,m:['caracola','muralla','escalera','cruce']}];
 const arenaDe=t=>{let a=0;while(ARENAS[a+1]&&t>=ARENAS[a+1].c)a++;return a};
 /* Copas de cada batalla: contra una persona valen más. Cerca del suelo de tu arena pierdes menos. */
 const copasDe=(win,persona,t)=>{if(win)return persona?30:20;const q=persona?20:10;return-Math.min(q,Math.max(0,t-ARENAS[arenaDe(t)].c))};

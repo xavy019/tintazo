@@ -5,20 +5,20 @@
    pareja deja de complementarse (y pensar por varios a la vez da tirones en el móvil). La dureza sube con clv, el reparto de mazos y el campo,
    por eso d no crece siempre de un asalto al siguiente. */
 const ASALTOS=[
- {n:'Reparto de paredes',t:'Repartíos el campo: uno por la izquierda y otro por la derecha.',rv:['pepa','tuerca'],map:'llano',w:0,d:.02,clv:1,time:75,boss:null,mod:null},
- {n:'Goteras',t:'Acordad quién lleva algo contra lo que vuela.',rv:['pepa','nube'],map:'llano',w:0,d:.05,clv:1,time:80,boss:null,mod:null},
- {n:'Fuentes de arena',t:'El maná de las fuentes es para los dos. Id cada uno a por una.',rv:['tuerca','apisona'],map:'fuentes',w:1,d:.03,clv:1,time:80,boss:null,mod:null},
- {n:'Marejada',t:'No juntéis las defensas: una sola bomba pillaría las dos.',rv:['bum','pepa'],map:'rio',w:1,d:.05,clv:2,time:85,boss:null,mod:null},
- {n:'Nido de soldados',t:'Id los dos a por el cuartel. Si sigue en pie, no para de sacar gente.',rv:['titi','tuerca'],map:'columnas',w:2,d:.12,clv:2,time:85,boss:null,mod:null},
- {n:'Sin frenos',t:'La Apisonadora suelta rodillos gratis. No dejéis ningún lado vacío.',rv:['apisona',null],map:'llano',w:2,d:.12,clv:3,time:90,boss:'apisona',mod:null},
- {n:'Fuego por arriba',t:'Hielo de uno y bomba del otro: así cae hasta un dragón.',rv:['nube','bum'],map:'zigzag',w:3,d:.03,clv:3,time:90,boss:null,mod:null},
- {n:'Al rebote',t:'El portal de uno también dobla las bolas del cañón del otro.',rv:['titi','pepa'],map:'diagonal',w:3,d:.24,clv:4,time:90,boss:null,mod:null},
- {n:'Abrigo gordo',t:'Todo aguanta un 70 % más. Pegad los dos al mismo sitio.',rv:['tuerca','apisona'],map:'puentes',w:4,d:.2,clv:4,time:95,boss:null,mod:'duros'},
- {n:'Hilos sueltos',t:'Doña Hilos os quita la tropa más adelantada. Mandad antes algo barato.',rv:['titi',null],map:'llano',w:4,d:.3,clv:5,time:100,boss:'titi',mod:null},
- {n:'Lluvia de colores',t:'Llueve pintura de los dos bandos. Que uno tape lo que caiga en casa.',rv:['bum','gran'],map:'rombo',w:5,d:.17,clv:5,time:95,boss:null,mod:'tormenta'},
- {n:'Tiro al plato',t:'Uno vigila el aire y el otro, las columnas. Decididlo antes de empezar.',rv:['nube','apisona'],map:'columnas',w:6,d:.28,clv:6,time:100,boss:null,mod:null},
- {n:'Última vuelta',t:'Guardad lo mejor para los últimos 30 segundos: hay maná doble.',rv:['gran','titi'],map:'fortin',w:6,d:.24,clv:7,time:105,boss:null,mod:null},
- {n:'Todos los trucos',t:'Gran Tintero copia los poderes de los demás jefes. Llevad de todo un poco.',rv:['gran',null],map:'plazas',w:7,d:.38,clv:7,time:110,boss:'gran',mod:null}
+ {n:'Reparto de paredes',t:'Repartíos el campo: uno por la izquierda y otro por la derecha.',rv:['pepa','tuerca'],map:'llano',w:0,d:.02,clv:1,time:95,boss:null,mod:null},
+ {n:'Goteras',t:'Acordad quién lleva algo contra lo que vuela.',rv:['pepa','nube'],map:'llano',w:0,d:.05,clv:1,time:100,boss:null,mod:null},
+ {n:'Fuentes de arena',t:'El maná de las fuentes es para los dos. Id cada uno a por una.',rv:['tuerca','apisona'],map:'fuentes',w:1,d:.03,clv:1,time:100,boss:null,mod:null},
+ {n:'Marejada',t:'No juntéis las defensas: una sola bomba pillaría las dos.',rv:['bum','pepa'],map:'patio',w:1,d:.04,clv:2,time:105,boss:null,mod:null},
+ {n:'Nido de soldados',t:'Id los dos a por el cuartel. Si sigue en pie, no para de sacar gente.',rv:['titi','tuerca'],map:'pasillos',w:2,d:.12,clv:2,time:105,boss:null,mod:null},
+ {n:'Sin frenos',t:'La Apisonadora suelta rodillos gratis. No dejéis ningún lado vacío.',rv:['apisona',null],map:'llano',w:2,d:.12,clv:3,time:110,boss:'apisona',mod:null},
+ {n:'Fuego por arriba',t:'Hielo de uno y bomba del otro: así cae hasta un dragón.',rv:['nube','bum'],map:'zigzag',w:3,d:.03,clv:3,time:110,boss:null,mod:null},
+ {n:'Al rebote',t:'El portal de uno también dobla las bolas del cañón del otro.',rv:['titi','pepa'],map:'cruce',w:3,d:.24,clv:4,time:110,boss:null,mod:null},
+ {n:'Abrigo gordo',t:'Todo aguanta un 70 % más. Pegad los dos al mismo sitio.',rv:['tuerca','apisona'],map:'cuevas',w:4,d:.2,clv:4,time:115,boss:null,mod:'duros'},
+ {n:'Hilos sueltos',t:'Doña Hilos os quita la tropa más adelantada. Mandad antes algo barato.',rv:['titi',null],map:'llano',w:4,d:.3,clv:5,time:120,boss:'titi',mod:null},
+ {n:'Lluvia de colores',t:'Llueve pintura de los dos bandos. Que uno tape lo que caiga en casa.',rv:['bum','gran'],map:'pasillos',w:5,d:.08,clv:5,time:115,boss:null,mod:'tormenta'},
+ {n:'Tiro al plato',t:'Uno vigila el aire y el otro, las columnas. Decididlo antes de empezar.',rv:['nube','apisona'],map:'muralla',w:6,d:.2,clv:6,time:120,boss:null,mod:null},
+ {n:'Última vuelta',t:'Guardad lo mejor para los últimos 30 segundos: hay maná doble.',rv:['gran','titi'],map:'caracola',w:6,d:.24,clv:7,time:125,boss:null,mod:null},
+ {n:'Todos los trucos',t:'Gran Tintero copia los poderes de los demás jefes. Llevad de todo un poco.',rv:['gran',null],map:'plazas',w:7,d:.38,clv:7,time:130,boss:'gran',mod:null}
 ].map((a,i)=>({i,...a}));
 /* primera: 1 (o true) = la primera vez que superas ese asalto · 2 = primera victoria del día en uno ya superado · 0 = repetición.
    La primera vez vale como un nivel del mapa del mismo mundo. La del día, algo menos que el evento. Repetir paga menos por minuto que una

@@ -5,7 +5,7 @@ const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*
 
 /* ================= Progreso guardado ================= */
 /* Nivel de jugador que abre cada carta. Al llegar, la carta es tuya: no se compra ni sale al azar. */
-const REQ={peonza:2,portal:3,mina:3,hielo:4,globo:5,arquera:5,surtidor:6,laser:7,halcon:8,lluvia:9,tesla:10,sierra:12,colmena:14,gigante:16,traca:11,maga:13,mortero:18,caracol:20};
+const REQ={peonza:2,portal:3,mina:3,hielo:4,globo:5,arquera:5,surtidor:6,laser:7,halcon:8,lluvia:9,tesla:10,sierra:12,colmena:14,gigante:16,traca:11,maga:13,mortero:18,caracol:20,huesos:3,pulpo:15};
 const UPC=[0,80,120,180,260,370,520,700,920,1200],MAXL=10,PMAX=40;
 const need=l=>50+25*(l-1);                       // experiencia para pasar del nivel l al siguiente
 const plv=x=>{let l=1;while(l<PMAX&&x>=need(l)){x-=need(l);l++}return{l,x,n:l<PMAX?need(l):0}};
@@ -13,15 +13,15 @@ const plv=x=>{let l=1;while(l<PMAX&&x>=need(l)){x-=need(l);l++}return{l,x,n:l<PM
 const FI={navidad:{n:'Navidad',h:'hasta el 6 de enero'},fallas:{n:'Fallas',h:'hasta el 20 de marzo'},halloween:{n:'Noche de brujas',h:'hasta el 2 de noviembre'}};
 const fiesta=(d=new Date())=>{const m=d.getMonth()+1,x=d.getDate();return m===12&&x>=10||m===1&&x<=6?'navidad':m===3&&x<=20?'fallas':m===10&&x>=20||m===11&&x<=2?'halloween':null};
 const GOR={duende:{n:'Duende',p:200,q:1,f:'navidad'},petardo:{n:'Petardo',p:200,q:1,f:'fallas'},bruja:{n:'Bruja',p:200,q:1,f:'halloween'},corona:{n:'Corona',p:900,q:10},chistera:{n:'Chistera',p:500,q:6},fiesta:{n:'Fiesta',p:300,q:4},chef:{n:'Cocinero',p:400,q:5},vikingo:{n:'Vikingo',p:650,q:8}};
-const def=()=>({v:2,rev:0,name:'Jugador',av:'canon',coins:200,own:[...START,'rociador','muro'],lv:{},spent:{},decks:[[...START],[...START],[...START]],di:0,ink:'mandarina',inks:['mandarina'],stars:{},tro:0,top:0,wins:0,loss:0,streak:0,bestS:0,tiles:0,log:[],gift:0,md:0,ms:[],first:true,xp:0,th:'clasico',ths:['clasico'],up:0,upd:[],wd:0,wk:[],sea:0,evd:0,use:{},gor:'',gors:[],lg:[],tw:1,twb:0,fa:{},gs:0,gem:30,cp:{},spc:{},cof:[null,null,null,null],cyc:0,gar:0,cam:[],of:{d:0,l:[]},ad:{d:0,n:0},cv:{d:0},coC:null,coA:0,coV:{},coD:0,coN:0,set:{sfx:true,mus:true,bat:false,vib:true,forma:false,num:true}});
+const def=()=>({v:2,rev:0,name:'Jugador',av:'canon',coins:200,own:[...START,'rociador','muro'],lv:{},spent:{},decks:[[...START],[...START],[...START]],di:0,ink:'mandarina',inks:['mandarina'],stars:{},tro:0,top:0,wins:0,loss:0,streak:0,bestS:0,tiles:0,log:[],gift:0,md:0,ms:[],first:true,xp:0,th:'clasico',ths:['clasico'],up:0,upd:[],wd:0,wk:[],sea:0,evd:0,use:{},gor:'',gors:[],lg:[],tw:1,twb:0,fa:{},gs:0,gem:30,cp:{},spc:{},cof:[null,null,null,null],cyc:0,gar:0,cam:[],of:{d:0,l:[]},ad:{d:0,n:0},cv:{d:0},coC:null,coA:0,coV:{},coD:0,coN:0,asp:[],asu:{},map:'',mar:'',est:'',set:{sfx:true,mus:true,bat:false,vib:true,forma:false,num:true}});
 const grant=p=>{const l=plv(p.xp).l,n=[];for(const k in REQ)if(REQ[k]<=l&&!p.own.includes(k)){p.own.push(k);n.push(k)}return n};
 function addXP(n){const a=plv(P.xp).l;P.xp+=n;const b=plv(P.xp).l,cards=grant(P);let c=0;for(let l=a+1;l<=b;l++)c+=50+l*10;P.coins+=c;const g=(b-a)*5;P.gem+=g;return{n,a,b,cards,c,g}}
 let P=def();
 /* Edición de prueba: todo abierto desde el principio. Se guarda aparte y no toca la partida normal */
 const TODO=!!window.TINTAZO_TODO,CLAVE=TODO?'tintazo-todo':'tintazo2';
 let todoListo=false;
-const abreTodo=p=>{if(!TODO||!todoListo)return p;p.own=[...KEYS];for(const k of KEYS)p.lv[k]=MAXL;let x=0;for(let l=1;l<PMAX;l++)x+=need(l);p.xp=Math.max(p.xp,x);p.first=false;p.coins=Math.max(p.coins,99999);p.gem=Math.max(p.gem,9999);p.coA=ASALTOS.length;for(const l of LV)p.stars[l.i]=p.stars[l.i]||1;p.inks=Object.keys(INKS);p.ths=Object.keys(TILES);p.gors=Object.keys(GOR);return p};
-const sane=d=>{const b=def();if(!d||d.v!==2)return null;const p={...b,...d,set:{...b.set,...(d.set||{})}};p.own=p.own.filter(k=>CARDS[k]);p.decks=p.decks.map(k=>k.filter(z=>CARDS[z]).slice(0,DECK));if(!INKS[p.ink])p.ink='mandarina';if(d.xp===undefined)p.xp=Object.values(p.stars).reduce((a,b)=>a+b,0)*12+p.wins*25;if(!TILES[p.th])p.th='clasico';if(!Array.isArray(p.cof)||p.cof.length!==4)p.cof=[null,null,null,null];if(d.cp===undefined&&p.wins>0)p.cof[0]={t:2,a:arenaDe(p.tro),s:1};if(!p.coV||typeof p.coV!=='object')p.coV={};p.coA=clamp(p.coA|0,0,ASALTOS.length);grant(p);return abreTodo(p)};
+const abreTodo=p=>{if(!TODO||!todoListo)return p;p.own=[...KEYS];for(const k of KEYS)p.lv[k]=MAXL;let x=0;for(let l=1;l<PMAX;l++)x+=need(l);p.xp=Math.max(p.xp,x);p.first=false;p.coins=Math.max(p.coins,99999);p.gem=Math.max(p.gem,9999);p.coA=ASALTOS.length;for(const l of LV)p.stars[l.i]=p.stars[l.i]||1;p.inks=Object.keys(INKS);p.ths=Object.keys(TILES);p.gors=Object.keys(GOR);p.asp=ASPECTOS.map(a=>a.id);return p};
+const sane=d=>{const b=def();if(!d||d.v!==2)return null;const p={...b,...d,set:{...b.set,...(d.set||{})}};p.own=p.own.filter(k=>CARDS[k]);p.asp=Array.isArray(p.asp)?p.asp.filter(id=>ASPECTOS.some(a=>a.id===id)):[];p.asu=p.asu&&typeof p.asu==='object'?p.asu:{};p.decks=p.decks.map(k=>k.filter(z=>CARDS[z]).slice(0,DECK));if(!INKS[p.ink])p.ink='mandarina';if(d.xp===undefined)p.xp=Object.values(p.stars).reduce((a,b)=>a+b,0)*12+p.wins*25;if(!TILES[p.th])p.th='clasico';if(!Array.isArray(p.cof)||p.cof.length!==4)p.cof=[null,null,null,null];if(d.cp===undefined&&p.wins>0)p.cof[0]={t:2,a:arenaDe(p.tro),s:1};if(!p.coV||typeof p.coV!=='object')p.coV={};p.coA=clamp(p.coA|0,0,ASALTOS.length);grant(p);return abreTodo(p)};
 try{const s=sane(JSON.parse(localStorage.getItem(CLAVE)||'null'));if(s)P=s;else{const o=JSON.parse(localStorage.getItem('tintazo')||'null');if(o?.wins){P.wins=o.wins;P.coins+=o.wins*40}}}catch{}
 let cloud=null,cT=0;
 function save(){P.rev++;try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}if(cloud){clearTimeout(cT);cT=setTimeout(()=>cloud.set(JSON.parse(JSON.stringify(P))).catch(()=>{}),2500)}}
@@ -30,7 +30,7 @@ async function initCloud(){try{const[db,u]=await Promise.all([claude.use('db'),c
 const month=()=>{const d=new Date();return d.getFullYear()*100+d.getMonth()+1};
 function season(){const m=month();if(P.sea===m)return;const old=P.sea;P.sea=m;if(old&&P.tro>0){const t=P.tro,c=50+arenaDe(t)*75,T=ARENAS[7].c;P.coins+=c;P.tro=t<=T?t:T+Math.round((t-T)/2);save();tab(cur);modal(`${avc('trofeo',0,'big pop',340,300)}<h2>Fin de temporada</h2><p>Acabaste como <b>${rank(t)}</b></p><div class="prize">${coin}${c}</div><p>Empiezas la nueva con ${fmt(P.tro)} copas.</p><button class="gold" id="ok">¡Vamos!</button>`);$('ok').onclick=close}else save()}
 const daysLeft=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1};
-const lvOf=k=>P.lv[k]||1,deck=()=>P.decks[P.di],allStars=()=>Object.values(P.stars).reduce((a,b)=>a+b,0);
+const lvOf=k=>P.lv[k]||1,deck=()=>P.decks[P.di],estDe=(d=deck())=>d.includes(P.est)?P.est:d[0],allStars=()=>Object.values(P.stars).reduce((a,b)=>a+b,0);
 
 /* ================= Rivales, liga y niveles ================= */
 const RV={
@@ -45,17 +45,17 @@ const RV={
 const GJ={pepa:'chistera',tuerca:'chef',nube:'fiesta',apisona:'vikingo',bum:'petardo',gran:'corona',titi:'bruja'};
 const RK=['pepa','tuerca','nube','apisona','bum','gran','titi'];
 const rank=t=>ARENAS[arenaDe(t)].n;
-const leagueD=t=>Math.min(1,.12+t/2600);
+const leagueD=t=>Math.min(1,.2+t/2100);
 const dword=d=>d<.2?'muy fácil':d<.38?'fácil':d<.55?'normal':d<.75?'difícil':'muy difícil';
-const MP=['llano','llano','columnas','llano','fuentes', 'llano','fuentes','rio','columnas','nucleo', 'zigzag','llano','islas','fuentes','rio', 'diagonal','columnas','embudo','islas','fuentes', 'puentes','llano','fortin','nucleo','islas', 'diagonal','puentes','embudo','fortin','nucleo', 'zigzag','fortin','puentes','diagonal','embudo'];
-/* Bajadas a mano para los niveles que en simulación salían injustos */
-const PICO={11:.15,14:.06,27:.27,20:.27,28:.19,10:.06,13:.13,15:.2,17:.05,19:.27,21:.2,22:.06,23:.06,24:.2,25:.28,26:.1,29:.28,31:.12,32:.4,33:.38,34:.26,35:.22};
-const LV=Array.from({length:35},(_,i)=>{const w=i/5|0,b=i%5===4;return{i:i+1,w,boss:b,map:MP[i],rv:b?RK[w]:RK[(i*2+w+(i%5===3?1:0))%6],d:Math.min(.8,.02+i*.0185-(b?.04:0)-(PICO[i+1]||0)),clv:[1,1,2,3,4,5,6][w],time:i<2?60:i%5===2?60:70,rw:100+w*30+(b?80:0)}});
+const MP=['llano','columnas','plazas','pasillos','patio', 'fuentes','nidos','cruce','escalera','cuevas', 'zigzag','caracola','islas','pasillos','muralla', 'diagonal','puentes','embudo','cruce','nidos', 'patio','cruce','fortin','escalera','pasillos', 'caracola','muralla','patio','nucleo','pasillos', 'nidos','escalera','muralla','caracola','cruce'];
+/* Listeza del rival en cada nivel. A mano, con pruebas/niveles.js: un jugador normal gana 8 de cada 10 al principio y 4 al final */
+const DIF=[.03,.03,.05,.14,.35,.03,.2,.18,.45,.3,.08,.3,.24,.1,.18,.52,.1,.38,.2,.95,.33,.2,.7,.95,.5,.4,.52,.12,.57,.3,.68,.56,.18,.48,.45];
+const LV=Array.from({length:35},(_,i)=>{const w=i/5|0,b=i%5===4;return{i:i+1,w,boss:b,map:MP[i],rv:b?RK[w]:RK[(i*2+w+(i%5===3?1:0))%6],d:DIF[i],clv:[1,1,2,3,4,5,6][w]+(i===19||i===23?2:0),time:i<2?70:i<5?85:b?110:95,rw:100+w*30+(b?80:0)}});
 /* Uno de cada cinco niveles cambia la segunda estrella por una meta propia. v: cuánto llevas · n: cuánto hace falta · no: se pierde si pasa */
-const META={4:{t:'Coloca 4 defensas',n:4,v:G=>G.pl[0].def||0},9:{t:'No bajes del 40 % del campo',no:G=>(G.min??1)<.4},14:{t:'Juega 18 cartas',n:18,v:G=>G.pl[0].used},19:{t:'Gana sin usar hechizos',no:G=>Object.keys(G.pl[0].cnt||{}).some(k=>CARDS[k].t==='h')},24:{t:'Rompe 4 defensas rivales',n:4,v:G=>G.bd||0},29:{t:'Derriba 9 que vuelen',n:9,v:G=>G.vd||0},34:{t:'Acaba con 3 defensas tuyas en pie',n:3,v:G=>G.en.filter(e=>e.b&&!e.dead&&e.o===0&&CARDS[e.k]).length}};
+const META={4:{t:'Coloca 4 defensas',n:4,v:G=>G.pl[0].def||0},9:{t:'No bajes del 40 % del campo',no:G=>(G.min??1)<.4},14:{t:'Juega 17 cartas',n:17,v:G=>G.pl[0].used},19:{t:'Gana sin usar hechizos',no:G=>Object.keys(G.pl[0].cnt||{}).some(k=>CARDS[k].t==='h')},24:{t:'Rompe 3 defensas rivales',n:3,v:G=>G.bd||0},29:{t:'Derriba 9 que vuelen',n:9,v:G=>G.vd||0},34:{t:'Acaba con 3 defensas tuyas en pie',n:3,v:G=>G.en.filter(e=>e.b&&!e.dead&&e.o===0&&CARDS[e.k]).length}};
 const metaOk=(m,G)=>m.no?!m.no(G):m.v(G)>=m.n,metaDe=c=>c?.type==='lv'?META[c.l]:null;
 /* Evento del día: una regla rara, el mismo mazo al azar para los dos */
-const EV=[{k:'mana',n:'Maná a chorros',t:'Maná doble desde el primer segundo'},{k:'duros',n:'Pellejo duro',t:'Todo aguanta un 70 % más'},{k:'prisa',n:'Con prisa',t:'Las unidades van mucho más rápido'},{k:'tormenta',n:'Tormenta',t:'Llueve pintura de los dos colores'},{k:'corta',n:'Visto y no visto',t:'Partidas de 35 segundos'}];
+const EV=[{k:'mana',n:'Maná a chorros',t:'Maná doble desde el primer segundo'},{k:'duros',n:'Pellejo duro',t:'Todo aguanta un 70 % más'},{k:'prisa',n:'Con prisa',t:'Las unidades van mucho más rápido'},{k:'tormenta',n:'Tormenta',t:'Llueve pintura de los dos colores'},{k:'corta',n:'Visto y no visto',t:'Partidas de 45 segundos'}];
 const evToday=()=>{const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),e=EV[n%EV.length];let s=n*7919%2147483647;const r=()=>(s=(s*16807+11)%2147483647)/2147483647,ks=[...KEYS],d=[];while(d.length<DECK)d.push(ks.splice(r()*ks.length|0,1)[0]);if(!d.some(k=>CARDS[k].t==='u'))d[0]='brochas';if(!d.some(k=>CARDS[k].t==='d'))d[1]='canon';return{...e,deck:d}};
 const open=i=>i===1||P.stars[i-1]>0||P.stars[i]>0,nextLv=()=>{for(const l of LV)if(!P.stars[l.i])return l;return null};
 

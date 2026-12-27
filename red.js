@@ -15,9 +15,9 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
  async init(){if(this.room||this.abre)return;this.abre=true;try{const m=await Conexion.abrir();if(m){this.room=m;this.int=0;m.onPeers(()=>{if($('nets'))this.list()},()=>{if(this.room!==m)return;this.room=null;if($('nets'))this.list();/* el servidor propio ya se reconecta solo; si cierra es para siempre */if(Conexion.tipo==='servidor')return;Conexion._p=null;this.reabre()})}else if(this.int)this.reabre()}catch{if(this.int)this.reabre()}finally{this.abre=false}},
  /* la sala central se ha cerrado: se vuelve a llamar cada vez más despacio */
  reabre(){this.int=Math.min(6,(this.int||0)+1);setTimeout(()=>this.init(),1500*this.int)},
- me(){const d=deck().length===DECK?deck():START,lv={};for(const k of d)lv[k]=lvOf(k);return{pv:VER,id:YO,nm:P.name,av:P.av,tro:P.tro,deck:d,lv}},
+ me(){const d=deck().length===DECK?deck():START,lv={};for(const k of d)lv[k]=lvOf(k);return{pv:VER,id:YO,nm:P.name,av:P.av,tro:P.tro,deck:d,lv,est:estDe(d),asp:misAsp()}},
  clean(p){const d=Array.isArray(p.deck)?[...new Set(p.deck)].filter(k=>tiene(CARDS,k)):[],dk=d.length===DECK?d:START,lv={};for(const k of dk)lv[k]=clamp(Number.isFinite(+p.lv?.[k])?p.lv[k]|0:1,1,MAXL);
-  return{nm:(typeof p.nm==='string'&&p.nm.trim()||(this.modo==='coop'?'Compañero':'Rival')).slice(0,14),av:tiene(CARDS,p.av)?p.av:'canon',tro:clamp(p.tro|0,0,99999),deck:dk,lv}},
+  return{nm:(typeof p.nm==='string'&&p.nm.trim()||(this.modo==='coop'?'Compañero':'Rival')).slice(0,14),av:tiene(CARDS,p.av)?p.av:'canon',tro:clamp(p.tro|0,0,99999),deck:dk,lv,est:dk.includes(p.est)?p.est:dk[0],asp:limpiaAsp(p.asp)}},
  juega(){return!!(this.r||this.recon)&&!!ctx?.role&&mode==='play'},
  manda(p){try{return Promise.resolve(this.r?.presence(p)).catch(()=>{})}catch{return Promise.resolve()}},
  central(p){try{return Promise.resolve(this.room?.presence(p)).catch(()=>{})}catch{return Promise.resolve()}},

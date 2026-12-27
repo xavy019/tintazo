@@ -111,6 +111,8 @@ const FX={
  go:['aviso',.9,1,({o,n})=>{for(const m of[72,76,79,84]){o('triangle',hz(m)*.94,hz(m),.05,.3);o('triangle',hz(m),hz(m),.62,.35,.03);o('sawtooth',hz(m),hz(m),.5,.13,.02,{at:.01,su:.3,fl:['lowpass',3200,900,1]})}n(.6,.25,7000,4500,'highpass',.7);o('triangle',260,90,.14,.8)},{t:1,v:1.5}],
  last:['aviso',.18,1,({o,n})=>{const f=hz(79);o('triangle',f,f,.13,.8);o('sine',f*3,f*3,.04,.3);n(.012,.6,4200,2200,'bandpass',1.5)},{t:1,v:.5}],
  double:['aviso',.95,1,({o,n})=>{NO(o,[76,79,81,84,88],'triangle',.3,.5,.065);[72,79,88].forEach(m=>o('sawtooth',hz(m),hz(m),.5,.16,.33,{at:.02,su:.3,fl:['lowpass',1400,4200,2],tr:[13,.6]}));n(.5,.2,1500,7000,'bandpass',1,0,{at:.3})},{t:1}],
+ brava:['aviso',.7,1,({o,n})=>{[62,69,74,81].forEach((m,i)=>{o('sawtooth',hz(m),hz(m)*1.01,.3,.3,i*.05,{at:.01,su:.4,fl:['lowpass',900,4200,2]});o('sine',hz(m+12),hz(m+12),.2,.3,i*.05)});n(.4,.4,800,5200,'bandpass',1.2,0,{at:.2})},{t:1}],
+ bastion:['aviso',.6,1,({o,n})=>{[60,67,72].forEach((m,i)=>{o('triangle',hz(m),hz(m),.22,.5,i*.07);o('square',hz(m+12),hz(m+12),.12,.12,i*.07,{at:.005,su:.3,fl:['lowpass',1800,800,1]})});o('sine',120,50,.25,.7);n(.12,.3,900,300,'lowpass',1,0)},{t:1}],
  apuro:['aviso',.7,1,({o,n})=>{for(let j=0;j<3;j++){const z=j*.19;for(const[m,v]of[[69,.6],[72,.5]])o('square',hz(m),hz(m),.12,v*.6,z,{at:.006,su:.4,fl:['lowpass',2300,900,1.5]});o('triangle',hz(81),hz(81),.08,.4,z);o('sine',150,70,.1,.5,z)}},{t:1,v:-1.5}],
  boss:['aviso',1.25,1,({o,n})=>{[[52,0,.3],[53,.3,.28],[58,.58,.6]].forEach(([m,z,d])=>{for(const q of[.994,1,1.006])o('sawtooth',hz(m)*q,hz(m)*q,d,.3,z,{at:.02,su:.55,fl:['lowpass',900,2300,1.5]});o('square',hz(m+12),hz(m+12),d,.08,z,{su:.5,fl:['lowpass',2000]});o('triangle',210,70,.16,.8,z);n(.07,.6,1800,500,'bandpass',.8,z)})},{v:-.5}],
  /* asalto: tres golpes de tambor y una llamada de cuerno */
@@ -141,6 +143,9 @@ const VOZ={
  sierra:({o,n})=>{o('sawtooth',150,560,.42,.4,0,{at:.1,su:.5,fl:['bandpass',1200,2600,1.6],tr:[42,.5]});n(.42,.5,3200,5600,'bandpass',4,0,{at:.15,su:.4})},
  colmena:({o,n})=>{for(const[m,z,d]of[[67,0,.1],[67,.12,.07],[72,.21,.26]])o('sawtooth',hz(m),hz(m),d,.45,z,{at:.012,su:.5,fl:['lowpass',2300,1200,1]});n(.04,.5,1500,500,'bandpass',1,0);n(.04,.5,1500,500,'bandpass',1,.21)},
  mortero:({o,n})=>{n(.16,.7,2400,1300,'bandpass',5,0,{tr:[33,1]});o('triangle',250,190,.16,.4,0,{tr:[33,1]});o('triangle',330,120,.12,.8,.18);n(.12,.7,1500,380,'bandpass',.9,.18)},
+ huesos:({o,n})=>{[0,.06,.11,.17,.22].forEach((z,i)=>{o('triangle',[1250,980,1420,1100,1600][i],700,.05,.6,z);n(.02,.5,3800,2600,'bandpass',5,z)})},
+ tiburon:({o,n})=>{n(.42,.9,500,1900,'bandpass',.9,0,{at:.12});o('sawtooth',hz(38),hz(39),.2,.6,.05,{fl:['lowpass',700,300,1]});o('sawtooth',hz(39),hz(38),.24,.7,.28,{fl:['lowpass',900,300,1]})},
+ pulpo:({o,n})=>{for(let i=0;i<4;i++)o('sine',210-i*22,340-i*30,.12,.7,i*.075);n(.3,.4,700,1500,'bandpass',2,.1)},
  caracol:({o})=>{o('sine',430,320,.2,.7,0,{at:.03});o('sine',520,400,.26,.6,.17,{at:.03});o('triangle',860,640,.2,.15,.17,{at:.03})},
  portal:({o,n})=>{for(const q of[1,1.5])o('sine',330*q,660*q,.42,.5,0,{at:.1,su:.4,vb:[9,45]});n(.42,.4,900,3800,'bandpass',2.5,0,{at:.18});o('sine',1320,1320,.16,.25,.32)},
  traca:({o,n})=>{n(.03,.8,2600,1500,'bandpass',4);n(.42,.7,4600,5600,'bandpass',1.2,.06,{at:.06,su:.5,tr:[54,.95]});for(let i=0;i<4;i++)n(.02,.6,rnd(1800,3800),1400,'bandpass',4,.12+i*.09)},
@@ -208,20 +213,20 @@ async function enciende(){if(cociendo>2)return;cociendo++;while(colaH.length){co
 const hornoVacio=async()=>{while(cociendo||colaH.length)await new Promise(r=>setTimeout(r,4))};
 const deMusica=z=>[z.l,z.l2,z.bi,z.ai,'colchon',...Object.values(z.d).flatMap(d=>Object.keys(d)),'caja','plato','tambor'];
 /* lo de la partida se cocina durante la presentación; lo de los menús, al cargar el juego */
-function prepara(){const L=[],pa=mode!=='menu'&&ctx,z=pa?SONG[ctx.w||0]:MENU;
+function prepara(){const L=[],pa=mode!=='menu'&&ctx,z=pa?SONG[ctx.ws||0]:MENU;
  if(pa&&P.set.sfx){L.push('count','go','bote','pop','hit1','shot','put','land');if(G)for(const p of G.pl)for(const k of new Set([...p.hand,...p.q]))if(VOZ[k])L.push('voz:'+k);if(ctx.type==='coop')L.push('aliado','asalto')}
  if(P.set.mus)for(const k of new Set(deMusica(z)))L.push('ins:'+k);
- if(pa&&P.set.sfx){if(G?.boss)L.push('boss');L.push('hit','tick','die','break','boom','big','flecha','laser','zap','dobla','hechizo','mecha','ice','mana','no','last','double','apuro','amb'+(ctx.w||0));for(let i=0;i<8;i++)if(i!==(ctx.w||0))delete hecho['amb'+i]}
+ if(pa&&P.set.sfx){if(G?.boss)L.push('boss');L.push('hit','tick','die','break','boom','big','flecha','laser','zap','dobla','hechizo','mecha','ice','mana','no','last','double','apuro','bastion','amb'+(ctx.ws||0));for(let i=0;i<8;i++)if(i!==(ctx.ws||0))delete hecho['amb'+i]}
  for(const k of L)hornea(k)}
 addEventListener('load',()=>setTimeout(()=>{if(P.set.sfx)for(const k of['ui','tapa','no','buy','put','cartac','mana'])hornea(k);if(P.set.mus&&mode==='menu')prepara();if(P.set.sfx)for(const k of['count','go','bote','pop','hit1','shot','land','hit','die','break','boom','big','last',...deck().map(k=>'voz:'+k)])hornea(k)},900));
 
 /* ---- Voces ---- */
 let voces=[];const lastS={},fat={};
 /* tiempo mínimo entre dos iguales; cuando se repite mucho, además se espacia y baja solo */
-const GAP={bote:.085,dobla:.09,ola:.12,pop:.075,tick:.07,hit:.075,shot:.075,die:.08,zap:.11,land:.07,flecha:.06,hechizo:.1,fuego:.3,zumbido:.2,prisma:.12,laser:.1,boom:.05,mecha:.1,apuro:6};let popN=0,tapN=0,finoT=-9;
+const GAP={bote:.085,dobla:.09,ola:.12,pop:.075,tick:.07,hit:.075,shot:.075,die:.08,zap:.11,land:.07,flecha:.06,hechizo:.1,fuego:.3,zumbido:.2,prisma:.12,laser:.1,boom:.05,mecha:.1,apuro:6,bastion:.5};let popN=0,tapN=0,finoT=-9;
 const pos5=x=>x==null||!Number.isFinite(+x)?2:clamp(Math.round((x-6)/2.6)+2,0,4);
 /* cuánto hay que subir o bajar las notas de los efectos para ir con la canción que suena */
-const tonoS=()=>(ctx?SONG[ctx.w||0]:MENU).M+(ctx&&can?.f?2:0);
+const tonoS=()=>(ctx?SONG[ctx.ws||0]:MENU).M+(ctx&&can?.f?2:0);
 const duck=(p,k,h,re)=>{const t=ac.currentTime;p.cancelScheduledValues(t);p.setTargetAtTime(k,t,.012);p.setTargetAtTime(1,t+h,re)};
 function voz(id,{r=1,v=1,x,z=0}={}){const h=hecho[id],t=Math.max(ac.currentTime+z,.12);/* el compresor tarda un suspiro en arrancar */if(!h){const t0=ac.currentTime;hornea(id,1).then(q=>{if(q?.b.length&&ac&&ac.currentTime-t0<.18)voz(id,{r,v,x,z})});return}if(!h.b.length)return;
  const C1=CAT[h.c];voces=voces.filter(q=>q.f>t);const mia=voces.filter(q=>q.c===h.c),tope=P.set.bat?11:VOCES;
@@ -340,7 +345,7 @@ function paso(z,n,i,t){const c=can,F=c.f,s=z.s*(F?.88:1),up=F?2:0,nf=F?n-F.n:0,r
  else if((n>28||m>=4)&&i%2===0&&x==='.'&&!z.menu&&Math.random()<.09)toca(z.ai,.3,t,q(ch+pick([7,9,11])+(z.r<48?7:0)-(z.r>60?7:0)),.2,1)}
 const h12=(z,g)=>gradoM(z,g)+(z.ol||0)>76;
 /* La llama el bucle del juego en partida y un temporizador el resto del tiempo */
-function music(){if(!ac)return;const enP=mode==='play'&&G,q=!P.set.mus||document.hidden?null:mode==='menu'?'menu':enP?G.pre>0?null:'p'+G.gid:null,z=mode==='menu'?MENU:SONG[ctx?.w||0]||SONG[0];
+function music(){if(!ac)return;const enP=mode==='play'&&G,q=!P.set.mus||document.hidden?null:mode==='menu'?'menu':enP?G.pre>0?null:'p'+G.gid:null,z=mode==='menu'?MENU:SONG[ctx?.ws||0]||SONG[0];
  const pr=mode==='menu'?'menu':enP?'p'+G.gid:null;if(pr&&pr!==preparado){preparado=pr;prepara()}
  if(!q){if(can?.on){can.on=0;calla2()}return}
  if(!can?.on||can.id!==q){if(!hecho['ins:'+z.bi]||!hecho['ins:'+z.l])return;arranca(q,z)}
@@ -352,7 +357,7 @@ let preparado=null;
 /* pausa: baja sin perder el sitio */
 const calla2=()=>{const t=ac.currentTime;can.g.gain.cancelScheduledValues(t);can.g.gain.setTargetAtTime(0,t,.05)};
 /* Final de partida: la canción se corta y su mismo instrumento remata en el mismo tono. Suena aunque solo esté puesta la música o solo los efectos */
-function final(k){if(!P.set.sfx&&!P.set.mus)return;if(can?.id==='fin')calla(.06);const z=SONG[ctx?.w||0]||SONG[0],up=can?.f?2:0;if(can?.on){can.on=0;calla2()}
+function final(k){if(!P.set.sfx&&!P.set.mus)return;if(can?.id==='fin')calla(.06);const z=SONG[ctx?.ws||0]||SONG[0],up=can?.f?2:0;if(can?.on){can.on=0;calla2()}
  const g=ac.createGain(),e=ac.createGain();g.gain.value=.55;g.connect(mg);e.gain.value=.3;e.connect(rv);const an=can;can={id:'fin',z:{...z,v:1},g,e,b:{},f:up?{n:0}:0};
  const T0=72+z.M+up,t0=ac.currentTime+.09,o1=z.l==='campana'||z.l==='cristal'?12:z.l==='trompa'?-12:0,L=z.l,L2=k==='juntos'&&z.l2===z.l?'marimba':z.l2;
  const N1=(ins,v,q,m,d=.2,pa=0)=>sosten(ins,v,t0+q,T0+m,d,pa,1),ac3=(q,L3,d,v=.34)=>L3.forEach((m,i)=>sosten('colchon',v,t0+q,T0-12+m,d,(i-1)*.3,1,.03));
@@ -368,11 +373,11 @@ function final(k){if(!P.set.sfx&&!P.set.mus)return;if(can?.id==='fin')calla(.06)
 
 /* ================= Ambiente y criaturas ================= */
 let ambT=0,criT=0,vivos=new Map(),gidC=0;
-function ambient(dt){if(!ac||!P.set.sfx||mode!=='play'||document.hidden)return;criaturas(dt);if((ambT-=dt)>0)return;ambT=rnd(4,8);if(G.pre<=0)voz('amb'+(ctx.w||0))}
+function ambient(dt){if(!ac||!P.set.sfx||mode!=='play'||document.hidden)return;criaturas(dt);if((ambT-=dt)>0)return;ambT=rnd(4,8);if(G.pre<=0)voz('amb'+(ctx.ws||0))}
 /* el dragón resopla y la sierra zumba mientras están en el campo; se mira la partida cuatro veces por segundo */
 function criaturas(dt){if(!G||(criT-=dt)>0)return;criT=.25;if(gidC!==G.gid){gidC=G.gid;vivos=new Map()}const t=ac.currentTime,ve=new Set();
  for(const e of G.en){if(e.dead||e.k!=='dragon'&&e.k!=='fenix'&&e.k!=='sierra')continue;ve.add(e.i);const c=vivos.get(e.i)||{t:t+.7,k:e.k};c.x=e.x;c.y=e.y;if(t>=c.t){if(e.k==='sierra'){voz('zumbido',{x:e.x});c.t=t+.42}else if(!(e.frz>0)){voz('fuego',{x:e.x,r:e.k==='fenix'?1.25:rnd(.92,1.06),v:e.o?.7:1});c.t=t+rnd(1.3,1.9)}}vivos.set(e.i,c)}
  for(const[i,c]of vivos)if(!ve.has(i)){vivos.delete(i);if(c.k==='dragon'&&!G.en.some(e=>e.k===c.k&&Math.hypot(e.x-c.x,e.y-c.y)<1.5))voz('caedragon',{x:c.x})}}
 
 /* k: qué pasa · v: dato · x: posición de 0 a 12 (opcional) */
-ev=(k,v,x)=>{if(mode!=='play')return;if(ctx?.role==='h')oido(k,v,x);snd(k,v,x);if(k==='apuro'&&v===0&&ctx.type!=='2p')say('¡Último aliento!',1.6);if(k==='boss'){say(v,1.9);V.avisa()}if(k==='last'&&v>0)say(''+v,.8);if(k==='big'){if(v===0||ctx.type==='2p')say('¡Menudo manchurrón!',1);react(1,v===0?1:0,.45)}if(k==='double')say('¡Maná doble!');if(k==='go')say('¡A pintar!',1);if(P.set.vib&&(k==='boom'||k==='die'&&Math.random()<.2))try{navigator.vibrate?.(25)}catch{}};
+ev=(k,v,x)=>{if(mode!=='play')return;if(ctx?.role==='h')oido(k,v,x);snd(k,v,x);if(k==='apuro'&&v===0&&ctx.type!=='2p')say('¡Último aliento!',1.6);if(k==='boss'){say(v,1.9);V.avisa()}if(k==='last'&&v>0)say(''+v,.8);if(k==='big'){if(v===0||ctx.type==='2p')say('¡Menudo manchurrón!',1);react(1,v===0?1:0,.45)}if(k==='double')say('¡Maná doble!');if(k==='extra')say('¡Prórroga! 15 segundos más',1.8);if(k==='brava')say(CARDS[v]?.n+' en modo bravo',1.1);if(k==='bastion')say(ctx.type==='2p'?'¡El bastión cambia de color!':v===0?'¡Bastión tuyo!':'Has perdido un bastión',1.2);if(k==='go')say('¡A pintar!',1);if(P.set.vib&&(k==='boom'||k==='die'&&Math.random()<.2))try{navigator.vibrate?.(25)}catch{}};
