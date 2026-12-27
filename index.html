@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tintazo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b6fe0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tintazo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b6fe0">
+<meta property="og:title" content="Tintazo">
+<meta property="og:description" content="Pinta el campo antes que tu rival.">
+<link rel="stylesheet" href="letras/letras.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="c" aria-label="Campo de juego"></canvas>
+<div id="load"><b>Tintazo</b><p>Mezclando pintura…</p></div>
+<div id="meta"><header id="head"></header><main id="view" tabindex="-1"></main><nav id="tabs" aria-label="Secciones"></nav></div>
+<section id="app" aria-label="Partida" hidden>
+ <div id="ali" hidden><canvas id="ava" width="120" height="120" aria-hidden="true"></canvas><span id="nma"></span><span id="kia"></span><div id="ama" role="img" aria-label="Maná de tu aliado"><b></b></div></div>
+ <div id="top"><div class="who"><canvas class="av" id="av0" role="button" tabindex="0" aria-label="Decir una frase" width="120" height="120"></canvas><span class="nm" id="n0"></span></div><div id="time" class="num">1:40</div><div class="who r"><canvas class="av" id="av1" width="120" height="120" aria-hidden="true"></canvas><canvas class="av" id="av3" width="120" height="120" aria-hidden="true" hidden></canvas><span><span class="nm" id="n1"></span><span id="kind" class="tag"></span></span></div>
+ <div id="bar" role="group" aria-label="Reparto del campo"><div id="ba" style="width:50%"></div><span id="pa" class="num">50%</span><span id="pb" class="num">50%</span></div><button id="pause">Pausa</button></div>
+ <div id="h1" class="hand"></div>
+ <div id="bw"><div id="em0" class="em" hidden></div><div id="em1" class="em r" hidden></div><div id="ems" hidden></div><div id="info" hidden></div><div id="cd3" class="num" hidden></div><div id="msg" class="num" aria-live="polite"></div></div>
+ <div id="h0" class="hand"></div>
+ <svg id="dedo" viewBox="0 0 60 80" hidden aria-hidden="true"><path d="M22 8c0-9 13-9 13 0v25c2-6 11-5 11 2 3-4 10-2 10 4v17c0 14-9 21-20 21-9 0-14-4-18-11L6 47c-4-7 5-12 10-6l6 7z" fill="#fff" stroke="#1c2036" stroke-width="4" stroke-linejoin="round"/></svg>
+</section>
+<div id="modal" hidden></div>
+<div id="gira"><b>Gira el móvil</b><p>Tintazo se juega en vertical.</p></div>
+<script>window.TINTAZO_APP=true;</script>
+<script src="lib/three.min.js"></script>
+<script src="lib/RoundedBoxGeometry.js"></script>
+<script src="lib/BufferGeometryUtils.js"></script>
+<script src="modelos.js"></script>
+<script src="actores.js"></script>
+<script src="motor.js"></script>
+<script src="cofres.js"></script>
+<script src="coop.js"></script>
+<script src="pagos.js"></script>
+<script src="conexion.js"></script>
+<script src="efectos.js"></script>
+<script src="vista.js"></script>
+<script src="progreso.js"></script>
+<script src="sonido.js"></script>
+<script src="menus.js"></script>
+<script src="red.js"></script>
+<script src="partida.js"></script>
+</body>
+</html>

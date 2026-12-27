@@ -1,0 +1,94 @@
+/* Utilidades, partida guardada, rivales, niveles y misiones */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=n=>Math.round(n).toLocaleString('es-ES'),coin='<span class="coin" role="img" aria-label="monedas"></span>',gem='<span class="gem" role="img" aria-label="gemas"></span>',copa='<span class="tro" role="img" aria-label="copas"></span>';
+const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+
+/* ================= Progreso guardado ================= */
+/* Nivel de jugador que abre cada carta. Al llegar, la carta es tuya: no se compra ni sale al azar. */
+const REQ={peonza:2,portal:3,mina:3,hielo:4,globo:5,arquera:5,surtidor:6,laser:7,halcon:8,lluvia:9,tesla:10,sierra:12,colmena:14,gigante:16,traca:11,maga:13,mortero:18,caracol:20};
+const UPC=[0,80,120,180,260,370,520,700,920,1200],MAXL=10,PMAX=40;
+const need=l=>50+25*(l-1);                       // experiencia para pasar del nivel l al siguiente
+const plv=x=>{let l=1;while(l<PMAX&&x>=need(l)){x-=need(l);l++}return{l,x,n:l<PMAX?need(l):0}};
+/* Fiestas del año: cambian el ambiente de los mundos y traen un gorro que solo se vende esos dias */
+const FI={navidad:{n:'Navidad',h:'hasta el 6 de enero'},fallas:{n:'Fallas',h:'hasta el 20 de marzo'},halloween:{n:'Noche de brujas',h:'hasta el 2 de noviembre'}};
+const fiesta=(d=new Date())=>{const m=d.getMonth()+1,x=d.getDate();return m===12&&x>=10||m===1&&x<=6?'navidad':m===3&&x<=20?'fallas':m===10&&x>=20||m===11&&x<=2?'halloween':null};
+const GOR={duende:{n:'Duende',p:200,q:1,f:'navidad'},petardo:{n:'Petardo',p:200,q:1,f:'fallas'},bruja:{n:'Bruja',p:200,q:1,f:'halloween'},corona:{n:'Corona',p:900,q:10},chistera:{n:'Chistera',p:500,q:6},fiesta:{n:'Fiesta',p:300,q:4},chef:{n:'Cocinero',p:400,q:5},vikingo:{n:'Vikingo',p:650,q:8}};
+const def=()=>({v:2,rev:0,name:'Jugador',av:'canon',coins:200,own:[...START,'rociador','muro'],lv:{},spent:{},decks:[[...START],[...START],[...START]],di:0,ink:'mandarina',inks:['mandarina'],stars:{},tro:0,top:0,wins:0,loss:0,streak:0,bestS:0,tiles:0,log:[],gift:0,md:0,ms:[],first:true,xp:0,th:'clasico',ths:['clasico'],up:0,upd:[],wd:0,wk:[],sea:0,evd:0,use:{},gor:'',gors:[],lg:[],tw:1,twb:0,fa:{},gs:0,gem:30,cp:{},spc:{},cof:[null,null,null,null],cyc:0,gar:0,cam:[],of:{d:0,l:[]},ad:{d:0,n:0},cv:{d:0},coC:null,coA:0,coV:{},coD:0,coN:0,set:{sfx:true,mus:true,bat:false,vib:true,forma:false,num:true}});
+const grant=p=>{const l=plv(p.xp).l,n=[];for(const k in REQ)if(REQ[k]<=l&&!p.own.includes(k)){p.own.push(k);n.push(k)}return n};
+function addXP(n){const a=plv(P.xp).l;P.xp+=n;const b=plv(P.xp).l,cards=grant(P);let c=0;for(let l=a+1;l<=b;l++)c+=50+l*10;P.coins+=c;const g=(b-a)*5;P.gem+=g;return{n,a,b,cards,c,g}}
+let P=def();
+/* Edición de prueba: todo abierto desde el principio. Se guarda aparte y no toca la partida normal */
+const TODO=!!window.TINTAZO_TODO,CLAVE=TODO?'tintazo-todo':'tintazo2';
+let todoListo=false;
+const abreTodo=p=>{if(!TODO||!todoListo)return p;p.own=[...KEYS];for(const k of KEYS)p.lv[k]=MAXL;let x=0;for(let l=1;l<PMAX;l++)x+=need(l);p.xp=Math.max(p.xp,x);p.first=false;p.coins=Math.max(p.coins,99999);p.gem=Math.max(p.gem,9999);p.coA=ASALTOS.length;for(const l of LV)p.stars[l.i]=p.stars[l.i]||1;p.inks=Object.keys(INKS);p.ths=Object.keys(TILES);p.gors=Object.keys(GOR);return p};
+const sane=d=>{const b=def();if(!d||d.v!==2)return null;const p={...b,...d,set:{...b.set,...(d.set||{})}};p.own=p.own.filter(k=>CARDS[k]);p.decks=p.decks.map(k=>k.filter(z=>CARDS[z]).slice(0,DECK));if(!INKS[p.ink])p.ink='mandarina';if(d.xp===undefined)p.xp=Object.values(p.stars).reduce((a,b)=>a+b,0)*12+p.wins*25;if(!TILES[p.th])p.th='clasico';if(!Array.isArray(p.cof)||p.cof.length!==4)p.cof=[null,null,null,null];if(d.cp===undefined&&p.wins>0)p.cof[0]={t:2,a:arenaDe(p.tro),s:1};if(!p.coV||typeof p.coV!=='object')p.coV={};p.coA=clamp(p.coA|0,0,ASALTOS.length);grant(p);return abreTodo(p)};
+try{const s=sane(JSON.parse(localStorage.getItem(CLAVE)||'null'));if(s)P=s;else{const o=JSON.parse(localStorage.getItem('tintazo')||'null');if(o?.wins){P.wins=o.wins;P.coins+=o.wins*40}}}catch{}
+let cloud=null,cT=0;
+function save(){P.rev++;try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}if(cloud){clearTimeout(cT);cT=setTimeout(()=>cloud.set(JSON.parse(JSON.stringify(P))).catch(()=>{}),2500)}}
+async function initCloud(){try{const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;const d=db.doc('data/users/'+id+'/partida'),s=await d.get();if(s.metadata?.fromCache)return;const c=s.exists?sane(JSON.parse(JSON.stringify(s.data()))):null;if(c&&c.rev>P.rev){P=c;try{localStorage.setItem(CLAVE,JSON.stringify(P))}catch{}COL[0]=INKS[P.ink];skin();if(mode==='menu')tab(cur)}cloud=d;if(!c||c.rev<P.rev)save()}catch{}}
+/* Temporada de liga: una por mes. Al acabar cobras según tu rango y bajas a medio camino. */
+const month=()=>{const d=new Date();return d.getFullYear()*100+d.getMonth()+1};
+function season(){const m=month();if(P.sea===m)return;const old=P.sea;P.sea=m;if(old&&P.tro>0){const t=P.tro,c=50+arenaDe(t)*75,T=ARENAS[7].c;P.coins+=c;P.tro=t<=T?t:T+Math.round((t-T)/2);save();tab(cur);modal(`${avc('trofeo',0,'big pop',340,300)}<h2>Fin de temporada</h2><p>Acabaste como <b>${rank(t)}</b></p><div class="prize">${coin}${c}</div><p>Empiezas la nueva con ${fmt(P.tro)} copas.</p><button class="gold" id="ok">¡Vamos!</button>`);$('ok').onclick=close}else save()}
+const daysLeft=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1};
+const lvOf=k=>P.lv[k]||1,deck=()=>P.decks[P.di],allStars=()=>Object.values(P.stars).reduce((a,b)=>a+b,0);
+
+/* ================= Rivales, liga y niveles ================= */
+const RV={
+ pepa:{n:'Pepa Brocha',av:'brochas',s:'Va a pie y en grupo',st:{brochas:3,peonza:1.5},dk:['brochas','peonza','muro','rociador','bomba','canon']},
+ tuerca:{n:'Don Tuerca',av:'canon',s:'Se atrinchera y dispara',st:{canon:3,rociador:2,laser:2},dk:['canon','rociador','laser','muro','tesla','bomba']},
+ nube:{n:'Nube Loca',av:'globo',s:'Ataca siempre por el aire',st:{globo:3,dragon:3,halcon:1},dk:['globo','dragon','halcon','lluvia','rociador','hielo']},
+ apisona:{n:'La Apisonadora',av:'rodillo',s:'Embiste por la columna que dejes sola',st:{rodillo:3,gigante:3},dk:['rodillo','gigante','ballesta','bomba','canon','sierra']},
+ bum:{n:'Maestro Bum',av:'bomba',s:'Guarda los hechizos para tus edificios',st:{bomba:2,lluvia:2,mina:2},dk:['bomba','lluvia','ballesta','hielo','canon','peonza']},
+ titi:{n:'Doña Hilos',av:'colmena',s:'Mueve los hilos y te quita unidades',st:{colmena:2,tesla:2},dk:['colmena','tesla','surtidor','sierra','bomba','muro']},
+ gran:{n:'Gran Tintero',av:'gigante',s:'De todo un poco, y bien pensado',st:{},dk:['dragon','canon','gigante','arquera','bomba','colmena']}};
+/* Gorro con el que salen las unidades de cada jefe */
+const GJ={pepa:'chistera',tuerca:'chef',nube:'fiesta',apisona:'vikingo',bum:'petardo',gran:'corona',titi:'bruja'};
+const RK=['pepa','tuerca','nube','apisona','bum','gran','titi'];
+const rank=t=>ARENAS[arenaDe(t)].n;
+const leagueD=t=>Math.min(1,.12+t/2600);
+const dword=d=>d<.2?'muy fácil':d<.38?'fácil':d<.55?'normal':d<.75?'difícil':'muy difícil';
+const MP=['llano','llano','columnas','llano','fuentes', 'llano','fuentes','rio','columnas','nucleo', 'zigzag','llano','islas','fuentes','rio', 'diagonal','columnas','embudo','islas','fuentes', 'puentes','llano','fortin','nucleo','islas', 'diagonal','puentes','embudo','fortin','nucleo', 'zigzag','fortin','puentes','diagonal','embudo'];
+/* Bajadas a mano para los niveles que en simulación salían injustos */
+const PICO={11:.15,14:.06,27:.27,20:.27,28:.19,10:.06,13:.13,15:.2,17:.05,19:.27,21:.2,22:.06,23:.06,24:.2,25:.28,26:.1,29:.28,31:.12,32:.4,33:.38,34:.26,35:.22};
+const LV=Array.from({length:35},(_,i)=>{const w=i/5|0,b=i%5===4;return{i:i+1,w,boss:b,map:MP[i],rv:b?RK[w]:RK[(i*2+w+(i%5===3?1:0))%6],d:Math.min(.8,.02+i*.0185-(b?.04:0)-(PICO[i+1]||0)),clv:[1,1,2,3,4,5,6][w],time:i<2?60:i%5===2?60:70,rw:100+w*30+(b?80:0)}});
+/* Uno de cada cinco niveles cambia la segunda estrella por una meta propia. v: cuánto llevas · n: cuánto hace falta · no: se pierde si pasa */
+const META={4:{t:'Coloca 4 defensas',n:4,v:G=>G.pl[0].def||0},9:{t:'No bajes del 40 % del campo',no:G=>(G.min??1)<.4},14:{t:'Juega 18 cartas',n:18,v:G=>G.pl[0].used},19:{t:'Gana sin usar hechizos',no:G=>Object.keys(G.pl[0].cnt||{}).some(k=>CARDS[k].t==='h')},24:{t:'Rompe 4 defensas rivales',n:4,v:G=>G.bd||0},29:{t:'Derriba 9 que vuelen',n:9,v:G=>G.vd||0},34:{t:'Acaba con 3 defensas tuyas en pie',n:3,v:G=>G.en.filter(e=>e.b&&!e.dead&&e.o===0&&CARDS[e.k]).length}};
+const metaOk=(m,G)=>m.no?!m.no(G):m.v(G)>=m.n,metaDe=c=>c?.type==='lv'?META[c.l]:null;
+/* Evento del día: una regla rara, el mismo mazo al azar para los dos */
+const EV=[{k:'mana',n:'Maná a chorros',t:'Maná doble desde el primer segundo'},{k:'duros',n:'Pellejo duro',t:'Todo aguanta un 70 % más'},{k:'prisa',n:'Con prisa',t:'Las unidades van mucho más rápido'},{k:'tormenta',n:'Tormenta',t:'Llueve pintura de los dos colores'},{k:'corta',n:'Visto y no visto',t:'Partidas de 35 segundos'}];
+const evToday=()=>{const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),e=EV[n%EV.length];let s=n*7919%2147483647;const r=()=>(s=(s*16807+11)%2147483647)/2147483647,ks=[...KEYS],d=[];while(d.length<DECK)d.push(ks.splice(r()*ks.length|0,1)[0]);if(!d.some(k=>CARDS[k].t==='u'))d[0]='brochas';if(!d.some(k=>CARDS[k].t==='d'))d[1]='canon';return{...e,deck:d}};
+const open=i=>i===1||P.stars[i-1]>0||P.stars[i]>0,nextLv=()=>{for(const l of LV)if(!P.stars[l.i])return l;return null};
+
+/* Cuánto ayuda cada carta contra cada rival, en puntos de victoria: 21.000 partidas simuladas el 27 dic 2026 (pruebas/contrarival.js) */
+const VS={pepa:{halcon:24,dragon:20,globo:14,fenix:12,rociador:9,mina:9,caracol:4,surtidor:3,colmena:3,brochas:2,canon:2,ola:0,peonza:-1,gigante:-1,laser:-2,rodillo:-3,tesla:-4,lluvia:-5,hielo:-5,sierra:-5,bomba:-6,muro:-6,portal:-6,maga:-7,prisma:-7,mortero:-8,traca:-8,ballesta:-11,arquera:-13},
+ tuerca:{dragon:19,canon:10,rociador:9,surtidor:9,globo:6,hielo:6,caracol:6,lluvia:5,halcon:5,fenix:5,gigante:3,sierra:3,brochas:1,bomba:1,peonza:0,colmena:-1,mortero:-1,ola:-1,laser:-2,muro:-4,portal:-6,maga:-6,rodillo:-7,traca:-7,prisma:-7,tesla:-10,mina:-11,ballesta:-12,arquera:-12},
+ nube:{ballesta:30,arquera:19,laser:4,traca:4,lluvia:3,hielo:3,gigante:3,ola:3,dragon:2,fenix:2,globo:1,surtidor:1,peonza:0,caracol:0,rociador:-1,bomba:-1,sierra:-2,mortero:-2,muro:-3,colmena:-3,halcon:-4,rodillo:-5,portal:-5,maga:-6,canon:-7,tesla:-8,brochas:-9,mina:-9,prisma:-10},
+ apisona:{caracol:14,rociador:9,peonza:8,sierra:7,hielo:6,muro:5,lluvia:5,canon:4,mina:4,bomba:3,ola:3,brochas:2,surtidor:2,mortero:2,rodillo:1,gigante:1,dragon:-1,globo:-2,colmena:-2,fenix:-2,laser:-4,arquera:-5,maga:-6,tesla:-8,portal:-8,halcon:-9,traca:-10,prisma:-11,ballesta:-12},
+ bum:{peonza:15,hielo:10,rociador:9,lluvia:9,caracol:8,sierra:7,bomba:5,muro:5,gigante:5,ola:3,rodillo:2,surtidor:2,brochas:1,canon:0,globo:0,traca:0,mortero:-1,colmena:-2,portal:-3,prisma:-3,fenix:-4,laser:-6,mina:-6,halcon:-8,maga:-8,tesla:-9,arquera:-11,dragon:-12,ballesta:-12},
+ titi:{dragon:13,hielo:10,rociador:8,caracol:6,brochas:5,canon:5,mina:5,colmena:5,surtidor:4,bomba:2,globo:2,lluvia:2,gigante:1,ola:1,fenix:1,sierra:0,mortero:0,halcon:-3,peonza:-4,maga:-4,arquera:-5,prisma:-5,rodillo:-6,muro:-6,tesla:-6,portal:-6,traca:-6,ballesta:-7,laser:-9},
+ gran:{hielo:18,caracol:10,bomba:9,lluvia:8,ola:4,ballesta:3,laser:3,mina:3,arquera:3,brochas:2,gigante:2,surtidor:2,sierra:2,rociador:1,muro:1,peonza:0,canon:-1,rodillo:-2,mortero:-2,portal:-3,fenix:-3,traca:-4,colmena:-5,maga:-5,globo:-6,dragon:-7,halcon:-10,prisma:-12,tesla:-13}};
+const contra=(r,own)=>own.map(x=>[x,(VS[r][x]||0)+(lvOf(x)-1)*1.5]).sort((a,b)=>b[1]-a[1]);
+function mazoContra(r){const l=contra(r,P.own).map(z=>z[0]),m=[],n=z=>m.filter(k=>CARDS[k].t===z).length;const u=l.filter(k=>CARDS[k].t==='u').slice(0,2),d=l.filter(k=>CARDS[k].t==='d').slice(0,1);m.push(...u,...d);for(const k of l)if(m.length<DECK&&!m.includes(k)&&(CARDS[k].t!=='h'||n('h')<2))m.push(k);return m}
+
+/* ================= Misiones ================= */
+const MS=[{k:'win',n:3,t:'Gana 3 partidas'},{k:'win',n:1,t:'Gana una partida'},{k:'tiles',n:500,t:'Pinta 500 casillas'},{k:'def',n:12,t:'Coloca 12 defensas'},{k:'cards',n:40,t:'Juega 40 cartas'},{k:'star',n:3,t:'Consigue 3 estrellas en niveles'},{k:'play',n:4,t:'Termina 4 partidas'},{k:'ev',n:1,t:'Gana el evento de hoy'},{k:'emo',n:3,t:'Dile 3 frases a tu rival'},{k:'moment',n:1,t:'Gana un 15 % de campo en 4 segundos'},{k:'three',n:1,t:'Gana con el 80 % del campo'}];
+/* Retos de la semana: empiezan cada lunes */
+const WK=[{k:'win',n:12,t:'Gana 12 partidas'},{k:'tiles',n:4000,t:'Pinta 4.000 casillas'},{k:'boss',n:1,t:'Gana a un jefe'},{k:'cards',n:250,t:'Juega 250 cartas'},{k:'star',n:9,t:'Consigue 9 estrellas'},{k:'def',n:60,t:'Coloca 60 defensas'}];
+const week=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+function daily(){if(P.wd!==week()){P.wd=week();P.wk=shuf(WK).slice(0,3).map(m=>({...m,p:0,c:0}));save()}
+ /* y un reto de equipo, aparte de los tres */
+ if(!P.wk.some(m=>m.k.startsWith('eq'))){P.wk.push({...pick(RETOS_EQ),p:0,c:0});save()}if(P.md!==day()){P.md=day();P.ms=shuf(MS).filter((m,i,a)=>a.findIndex(z=>z.k===m.k)===i).slice(0,3).map(m=>({...m,p:0,c:0}));save()}}
+const prog=(k,n)=>{for(const m of[...P.ms,...P.wk])if(m.k===k)m.p=Math.min(m.n,m.p+n)};
+
+/* ================= Cooperativo ================= */
+/* Compañeros máquina, para cuando no hay nadie. Siempre se dice que lo son. */
+const COMPI=[{nm:'Pincelín',av:'brochas'},{nm:'Gota',av:'globo'},{nm:'Flecha',av:'arquera'},{nm:'Ceniza',av:'maga'}];
+/* Mazo del compañero: tus cartas, mejor las que no llevas tú, y siempre algo contra lo que vuela */
+function mazoAliado(mio,own=P.own){const m=[],o=shuf(own.filter(k=>k!=='portal')),L=[...o.filter(k=>!mio.includes(k)),...o.filter(k=>mio.includes(k))],mete=(f,n)=>{for(const k of L)if(n>0&&m.length<DECK&&!m.includes(k)&&f(CARDS[k])){m.push(k);n--}};
+ mete(c=>c.air,1);mete(c=>c.t==='u',2);mete(c=>c.t==='h',1);mete(c=>c.c<=3,1);mete(c=>c.t!=='h',DECK);return m.length===DECK?m:[...START]}
+const cerebroAli=a=>({...BRAIN(Math.max(.25,ASALTOS[a].d)),st:{}});
+/* Datos del asalto a para newG. mio y ali: {deck,lv}; ali.maq = lo lleva la máquina. Un rival solo lleva maná doble y piensa más a menudo. */
+function partidaCoop(a,mio,ali){const A=ASALTOS[a],R=A.rv.filter(Boolean).map(k=>RV[k]),solo=R.length<2,ce=r=>{const b=BRAIN(A.d);if(solo)b.w*=.7;return{...b,st:r.st}};
+ return{coop:1,decks:[mio.deck,R[0].dk,ali.deck,R[1]?.dk],lv:[mio.lv||{},{all:A.clv},ali.lv||{},{all:A.clv}],ai:[null,ce(R[0]),ali.maq?cerebroAli(a):null,R[1]?ce(R[1]):null],mr:[1,solo?2:1,1,1],map:A.map,mod:A.mod||null,time:A.time,boss:A.boss||null}}
+
+if(TODO){todoListo=true;abreTodo(P)}
