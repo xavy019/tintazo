@@ -424,7 +424,7 @@ dl dt.es{background:#d98a00;color:#fff;border-radius:8px;padding:1px 9px;align-s
 #msg{top:5%;font-size:23px}#msg.tip{top:auto}
 #info{font-size:14px;left:8%;right:8%;padding:4px 10px 5px;background:#1c2036c4}
 .cards .est[data-c]{--d1:#4a5378;--d2:#4a5378;--d3:#4a5378}.cards .est[data-c="1"]{--d1:#ffd23a}.cards .est[data-c="2"]{--d1:#ffd23a;--d2:#ffd23a;--d3:#fff}
-.cards .est::after{inset:auto auto -9px 50%!important;width:46px!important;height:16px!important;margin-left:-23px;border-radius:9px!important;background:radial-gradient(circle at 9px 6px,var(--d1) 0 4px,#0000 4.6px),radial-gradient(circle at 21px 6px,var(--d2) 0 4px,#0000 4.6px),radial-gradient(circle at 33px 6px,var(--d3) 0 4px,#0000 4.6px),#1c2036!important}
+.cards .est::after{inset:auto auto 21px 50%!important;width:46px!important;height:16px!important;margin-left:-23px;border-radius:9px!important;background:radial-gradient(circle at 9px 6px,var(--d1) 0 4px,#0000 4.6px),radial-gradient(circle at 21px 6px,var(--d2) 0 4px,#0000 4.6px),radial-gradient(circle at 33px 6px,var(--d3) 0 4px,#0000 4.6px),#1c2036!important}
 .home .acts{grid-template-columns:76px minmax(0,1fr) 76px;gap:8px}.home .acts .mode{height:74px;align-self:end}.home .con .play,.home .play{height:104px;font-size:min(12vw,50px)}@media(max-height:740px){.home .con .play,.home .play{height:80px;font-size:min(10.5vw,40px)}}
 .cara{border:0;background:none}.cara .card{width:100%}.cgr{width:min(360px,90vw)}
 .tmb .bn{width:62px;height:auto}.tmb>span b{font-size:20px}.tmb>em{padding-inline:10px;font-size:15px}
@@ -594,3 +594,47 @@ dl dt.cb{background:linear-gradient(100deg,#1597d4,#8a5bff);color:#fff;border-ra
 .home .acts.una{grid-template-columns:minmax(0,1fr) 76px}.home .acts.sola{grid-template-columns:minmax(0,1fr);padding-inline:34px}
 .modo,.mdp button{position:relative}.nvo{position:absolute;right:6px;top:6px;font:800 13px/1 "Baloo 2",sans-serif;font-style:normal;color:#fff;background:#e8323f;border:2.5px solid var(--k);border-radius:9px;padding:4px 8px 3px}
 .sigm{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:6px 12px;border:3px dashed #8b9ac0;border-radius:15px;text-align:left;font-size:14.5px;line-height:1.15;color:#4d5a80}.sigm canvas{width:42px;height:42px;opacity:.7}.sigm b{display:block;font-size:17px;color:var(--k)}
+/* ---- tutorial guiado ---- */
+#guia{position:fixed;inset:0;z-index:60;touch-action:none;cursor:pointer}#guia[hidden]{display:none}#guia>svg:first-child{position:absolute;inset:0;width:100%;height:100%}#guia[data-m=pon],#guia[data-m=gira],#guia[data-m=corre]{pointer-events:none}#guia[data-m=corre]>svg:first-child{display:none}
+.gb{position:absolute;left:50%;width:min(372px,calc(100vw - 20px));transform:translateX(-50%);display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;padding:10px 16px 12px 10px;border:4px solid var(--k);border-radius:22px;background:linear-gradient(#fff,#e6eefc);box-shadow:0 6px 0 #0b143380;animation:gbe .32s cubic-bezier(.3,1.7,.5,1)}@keyframes gbe{from{transform:translateX(-50%) scale(.7);opacity:0}}
+.gb.no{animation:gbn .35s}@keyframes gbn{25%{transform:translateX(calc(-50% - 9px))}75%{transform:translateX(calc(-50% + 9px))}}
+.gb p{margin:0;font-size:18px;line-height:1.22;font-weight:600;color:var(--k);text-align:left;text-wrap:pretty}.gb p b{color:#1467d8}.gb .gca .cara{display:block;width:70px;height:70px}.gb .gca svg{width:70px;height:70px}.gb em{grid-column:2;font:700 13.5px/1 "Baloo 2",sans-serif;color:#5d6a92;text-align:left;margin-top:-4px}.gb em:empty{display:none}
+#guia .gma{position:absolute;left:0;top:0;width:54px;height:72px;filter:drop-shadow(0 5px 3px #0007);pointer-events:none;transform-origin:20px 6px}
+.gb .gpi{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 -6px}.gb .gpi em{margin:0 0 0 80px}.gsa{pointer-events:auto;margin-left:auto;background:none!important;border:0!important;box-shadow:none!important;padding:8px 4px;min-height:36px;font-size:13.5px;color:#7a86ab!important;text-decoration:underline;text-shadow:none!important}.guiado #dedo{display:none}
+
+/* ==== Repaso de acabado ==== */
+/* páginas: luz arriba y gotas, en vez de tablero */
+#meta:not(.is-home){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23fff' fill-opacity='.055'%3E%3Cpath d='M24 8c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z'/%3E%3Cpath d='M72 56c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(130% 55% at 50% 0,#4aa6ff,#fff0 70%),linear-gradient(#1f7dee,#0f4fbd)}#meta.is-cartas{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23fff' fill-opacity='.055'%3E%3Cpath d='M24 8c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z'/%3E%3Cpath d='M72 56c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(130% 55% at 50% 0,#3560c4,#fff0 70%),linear-gradient(#1c3d8f,#101f55)}
+/* portada: cielo, siluetas y viñeta */
+#cielo{position:absolute;inset:0;z-index:-1;pointer-events:none!important;display:none;background:radial-gradient(120% 90% at 50% 45%,#fff0 55%,#0b123659 100%)}.is-home #cielo{display:block}
+#cielo::before{content:"";position:absolute;inset:0 0 auto;height:31vh;background:radial-gradient(60% 70% at 50% 34%,#fffbe0b0,#fff0 70%),linear-gradient(color-mix(in srgb,var(--ci) 62%,#1a6fe0),var(--ci) 70%,color-mix(in srgb,var(--ci) 60%,#fff));-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+#cielo svg{position:absolute;left:0;top:13vh;width:100%;height:18.5vh;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000);filter:blur(1.2px)}
+/* ventanas con cabecera */
+.sheet:not(.fiesta){background:radial-gradient(90% 40% at 50% 0,#fff,#fff0),linear-gradient(#f4f8ff,#dfe9fb)}
+.sheet:not(.fiesta)>.x+h2:not(.win):not(.los),.sheet:not(.fiesta)>h2:first-child:not(.win):not(.los){justify-self:stretch;margin:-18px -16px 4px;padding:13px 46px 14px;border-radius:23px 23px 0 0;font-size:clamp(23px,7vw,28px);text-wrap:balance;background:linear-gradient(115deg,#ffffff26 0 22%,#fff0 22% 30%,#ffffff17 30% 38%,#fff0 38%),linear-gradient(#3f9bff,#1258c9);border-bottom:4px solid var(--k);box-shadow:inset 0 3px 0 #ffffff66,0 4px 0 #ffd23a}
+.sheet:not(.fiesta)>.x+h2:not(.win)+*{margin-top:5px}
+/* apagado no es marrón */
+.gold:disabled,button:not([class]):disabled,button[class=""]:disabled{filter:none;opacity:1;color:#66749b;background:linear-gradient(#dbe2f1,#bcc7de);border-color:#7c89ab;box-shadow:inset 0 2px 0 #ffffffb0,inset 0 -4px 0 #9ba8c5}.gold:disabled .coin,.gold:disabled .gem,button:not([class]):disabled .coin,button:not([class]):disabled .gem{opacity:.65}
+/* monedas y gemas: se ve que se puede ir a por más */
+.pills{position:relative;padding-right:26px}.pills::after{content:"+";position:absolute;right:-5px;top:50%;width:24px;height:24px;margin-top:-13px;border:3px solid var(--k);border-radius:8px;background:linear-gradient(#8af05a,#38b02a);color:#fff;font:900 20px/16px "Baloo 2",sans-serif;text-align:center;text-shadow:0 1px 0 #0006}
+/* pausa: icono */
+#pause.pau{width:46px;padding:0;display:grid;place-items:center}#pause.pau::before{content:"";width:18px;height:20px;border:solid var(--k);border-width:0 6px}
+/* reglas con dibujo */
+.rgl{display:grid;gap:7px;width:100%}.rgl>div{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;padding:4px 12px 6px 6px;border:3px solid var(--k);border-radius:16px;background:linear-gradient(#fff,#e3ebfb);text-align:left}.rgl canvas{width:58px;height:58px}.rgl span{font-size:14.5px;line-height:1.18;font-weight:600;color:#3d496f}.rgl b{display:block;font-size:17.5px;color:var(--k)}
+.rgm{display:grid;grid-template-columns:1fr;gap:2px;width:100%;text-align:left;margin:0}.rgm dt{font-weight:800;font-size:15.5px;margin-top:6px}.rgm dd{margin:0;font-size:14.5px;line-height:1.2;font-weight:600;color:#3d496f}.sheet:not(.fiesta) .det>div{background:#fff;border:3px solid var(--k);border-radius:16px;padding:8px 12px 12px}
+
+/* ==== Segunda pasada (crítica de la IA, 28/12) ==== */
+.card i{filter:drop-shadow(0 2px 0 #1c203699)!important;-webkit-text-stroke:0;text-shadow:-2px -1px 0 #1b0f2c,2px -1px 0 #1b0f2c,-2px 2px 0 #1b0f2c,2px 2px 0 #1b0f2c,0 3px 0 #1b0f2c}
+.world:last-of-type header,.world header{top:auto}.map .world:first-of-type{padding-top:0}
+.world header{padding-top:76px;background:linear-gradient(#0000,#0000)}
+.sheet>dl{gap:6px}.sheet>dl:not(.rgm)>dd{background:#fff;border-radius:9px;padding:4px 10px 5px;line-height:1.2;box-shadow:inset 0 0 0 2px #cfd9ee}.sheet>dl:not(.rgm)>dt{align-self:stretch;display:grid;place-items:center;min-width:74px;border-radius:9px}
+.sheet{padding-bottom:26px}
+.rac{background:linear-gradient(#2c4a9c,#16285f)}.rac .dias i{background:#0e1b45;border-radius:50%;aspect-ratio:1;max-width:34px;width:100%;justify-self:center;line-height:1;display:grid;place-items:center}.rac .dias i.on{background:linear-gradient(#ffe45c,#ffbe1a)}.rac .dias i.c::after,.rac .dias i.g::after{right:-7px;top:-9px;width:18px;height:20px}
+.fiesta .vd{min-height:44px;padding:2px 14px 5px 8px;font-size:15px}.fiesta .vd canvas{width:34px;height:34px}.fiesta .row{padding-bottom:4px}
+#tabs span{font-size:12.5px;letter-spacing:0}
+.cfin{position:absolute;inset:0 0 18%;display:grid;place-content:center;font-size:min(46vw,200px);line-height:1;color:#fff;text-shadow:0 0 0 #0000,-3px -3px 0 #1c2036,3px -3px 0 #1c2036,-3px 3px 0 #1c2036,3px 3px 0 #1c2036,0 9px 0 #a3141f;pointer-events:none;z-index:2;animation:cfin .88s cubic-bezier(.2,1.4,.4,1) both}@keyframes cfin{0%{transform:scale(2.1);opacity:0}22%{transform:scale(1);opacity:.82}70%{transform:scale(1);opacity:.7}100%{transform:scale(.82);opacity:0}}
+#msg:not(.tip):not(:empty){width:fit-content;max-width:calc(100% - 104px);margin-inline:auto;padding:3px 14px 5px;border-radius:13px;background:#111827b8;font-size:17px;line-height:1.2}
+.fes{height:clamp(120px,19vh,170px)}.sheet.fiesta{gap:8px;padding-bottom:22px}.fiesta .det>summary{padding:2px;min-height:30px}
+.cofs.vac .cof{height:44px;padding:0 4px;grid-auto-flow:column;align-content:center;align-items:center;justify-content:center;gap:4px}.cofs.vac .cof canvas{width:34px;height:30px;margin:0}.cofs.vac .cof span{font-size:13.5px}
+.cards .est:not([data-c])::after,.cards .est[data-c="0"]::after{display:none!important}
+#modal:has(.fiesta){background:#0b1238e0}

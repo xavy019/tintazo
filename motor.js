@@ -70,6 +70,7 @@ const MAPS={
 /* Campos con recovecos: se dibujan las 10 filas de arriba y la otra mitad sale girada. # piedra · o fuente · B bastión · G géiser · < > ^ v cinta */
 const FLE={'>':[1,0],'<':[-1,0],'^':[0,-1],v:[0,1]},plano=(n,t)=>{const s=[],w=[],b=[],z=[],g=[];t.trim().split(/\s+/).forEach((f,y)=>[...f].forEach((c,x)=>{const L=c==='#'?s:c==='o'?w:c==='B'?b:c==='G'?g:null;if(L)L.push([x,y],[C-1-x,R-1-y]);const f=FLE[c];if(f)z.push([x,y,...f],[C-1-x,R-1-y,-f[0],-f[1]])}));return{n,s,w,b,z,g,rec:1}};
 Object.assign(MAPS,{
+ escuela:plano('La escuela','............ ............ ............ ............ ............ ............ .......##... .o......B... ............ ............'),
  fabrica:plano('La fábrica','............ ............ ............ ............ .^........v. .^..#..#..v. .^........v. .^..>>>>..v. .^........v. ............'),
  geiseres:plano('Los géiseres','............ ............ ............ ............ ..G......... ........##.. .....##..... ...........o .##......G.. ............'),
  torbellino:plano('El torbellino','............ ............ ............ ............ ....#..#.... ............ ..>>>>>>>>.. ..^.......v. #.^..G....v# ..^.......v.'),
@@ -224,7 +225,7 @@ function ent(e,dt){
  case'surtidor':if(e.cd<=0){e.cd=4.5;const p=G.pl[e.q];p.m=Math.min(10,p.m+1);e.kick=.15;G.fx.push({plus:1,x:e.x,y:e.y,l:.8,o:e.o});ev('mana')}break;
  case'tesla':if(e.cd<=0){const zs=G.en.filter(z=>z.o!==e.o&&!z.dead&&z.k!=='mina'&&Math.hypot(z.x-e.x,z.y-e.y)<3+z.r).slice(0,3);let q=0;
    for(let j=0;j<14&&q<2;j++){const a=rnd(0,TAU),d=rnd(1,2.9),X=e.x+Math.cos(a)*d,Y=e.y+Math.sin(a)*d;if(own(X,Y)===1-e.o&&blot(X,Y,.52,e.o)){q++;if(!zs.length)G.fx.push({zap:1,x:e.x,y:e.y,x2:X,y2:Y,l:.2,o:e.o})}}
-   for(const z of zs){hurt(z,14*e.f);G.fx.push({zap:1,x:e.x,y:e.y,x2:z.x,y2:z.y,l:.22,o:e.o})}if(zs.length||q){e.cd=1.15;ev('zap')}else e.cd=.2}break;
+   for(const z of zs){hurt(z,14*e.f);G.fx.push({zap:1,x:e.x,y:e.y,x2:z.x,y2:z.y,l:.3,o:e.o})}if(zs.length||q){e.cd=1.15;ev('zap')}else e.cd=.2}break;
  case'colmena':if(e.cd<=0){e.cd=6;add('brocha',e.x,clamp(e.y+dirY(e.o)*.9,.4,R-.4),e.o,{q:e.q,f:e.f,...UN.brocha});e.kick=.15;ev('put')}break;
  case'mortero':if(e.cd<=0){const L=blancos(e),z=e.mk&&L.find(z=>z.i===e.mk)||L[0],q=z?[z.x,z.y]:seek(e,5);if(q){e.cd=3.3;e.kick=.15;e.a=Math.atan2(q[1]-e.y,q[0]-e.x);G.sp.push({k:'bomba',ok:'mortero',o:e.o,q:e.q,f:.42*e.f,rr:1.35,x:q[0]+rnd(-.4,.4),y:q[1]+rnd(-.4,.4),t:1.1});ev('shot')}else e.cd=.4}break;
  case'gelatina':{walk(e,1.1,dt,11,.7);const q=blot(e.x,e.y,.85,e.o);e.hp-=q*1.7+1.4*dt;e.tr=(e.tr||0)+q;if(e.tr>=4.5&&(e.nh||0)<(e.br?7:4)){e.tr=0;e.nh=(e.nh||0)+1;e.kick=.15;gelita(e,rnd(0,TAU));splat(e.x,e.y,e.o,9,4);ev('land')}if(e.hp<=0)hurt(e,1,1);break}
@@ -421,7 +422,7 @@ function dec(s,g){if(!s||typeof s!=='object')return;if(!g.rep)ULT=s;const si=g.r
  for(const e of old.values())splat(e.x,e.y,e.o,12);
  const D=typeof s.s==='string'?s.s:'';g.sh=[];for(let i=0;i+DZ<=D.length&&g.sh.length<400;i+=DZ){const f=n1(D,i+6),m=gi?-1:1,b=f&4;const z={x:X(n2(D,i)*FQ),y:Y(n2(D,i+2)*FQ),vx:m*(n1(D,i+4)-32)/2.25,vy:m*(n1(D,i+5)-32)/2.25,o:L(f),q:Q(f&1,f&32),bolt:f&2,b,air:f&8,alto:f&16?1:0,t:.3};z.x+=z.vx*ade;z.y+=z.vy*ade;rebota(z);g.sh.push(z)}
  g.sp=lista(s.z,18).filter(a=>Array.isArray(a)&&SPK[a[0]>>1]).map(a=>({k:SPK[a[0]>>1],o:L(a[0]),q:L(a[0]),f:1,x:X(num(a[1],0,999)),y:Y(num(a[2],0,999)),t:num(a[3],0,200)/20,...(a[4]?{rr:1.35}:{})}));
- for(const a of lista(s.f,10)){if(!Array.isArray(a))continue;const p={x:X(num(a[2],0,999)),y:Y(num(a[3],0,999)),x2:X(num(a[4],0,999)),y2:Y(num(a[5],0,999)),o:L(a[1])};g.fx.push(a[0]===2?{plus:1,l:.8,...p}:a[0]===1?{zap:1,l:.22,...p}:{beam:1,l:.3,pr:a[0]>2?num(a[0],3,5)-2:0,...p})}
+ for(const a of lista(s.f,10)){if(!Array.isArray(a))continue;const p={x:X(num(a[2],0,999)),y:Y(num(a[3],0,999)),x2:X(num(a[4],0,999)),y2:Y(num(a[5],0,999)),o:L(a[1])};g.fx.push(a[0]===2?{plus:1,l:.8,...p}:a[0]===1?{zap:1,l:.3,...p}:{beam:1,l:.3,pr:a[0]>2?num(a[0],3,5)-2:0,...p})}
  for(const a of lista(s.n,16)){const k=Array.isArray(a)&&de(SON,a[0]),v=k&&num(a[1],-1,99);if(!k)continue;if(k==='boss'){const b=Object.values(POW)[v];if(b)ev(k,b[0])}else ev(k,k==='put'||k==='brava'||k==='aliado'?KEYS[v]:k==='big'||k==='apuro'?L(v):k==='reac'?(clamp(v,0,7)>>1)*2+L(v&1):v)}
  if(g.cg){const a=lista(s.cg,4);g.cg.o=a[0]===0||a[0]===1?L(a[0]):2;g.cg.n=num(a[1],0,CGM)|0;g.cg.f=num(a[2],0,9);g.cg.d=num(a[3],0,9)}
  g.over=s.o===2?2:s.o===0||s.o===1?L(s.o):null}
