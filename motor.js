@@ -15,23 +15,23 @@ const CARDS={
  rodillo:{n:'Rodillo',t:'u',c:5,d:'Avanza recto y pinta tres columnas a la vez.',g:'Rociador, catapulta y cañón',m:'Sierra'},
  bomba:{n:'Bomba',t:'h',c:3,s:2,d:'Explota donde quieras: pinta y hace mucho daño.',g:'Brochas, dragón y ballesta',m:'Zonas vacías'},
  muro:{n:'Muro',t:'d',c:2,hp:215,life:32,d:'Cinco bloques que paran disparos y unidades de tierra. Al caer pintan dos filas por delante.',g:'Gigante y caracol',m:'Lo que vuela por encima'},
- ballesta:{n:'Ballesta',t:'d',c:4,hp:55,perm:1,air:1,d:'Apunta sola. Tócala para que vaya solo a por el aire o el suelo.',g:'Dragón, globo y fénix',m:'Bomba y rodillo'},
- peonza:{n:'Peonza',t:'u',c:4,d:'Rebota por el campo y pinta todo lo que pisa.',g:'Sierra y surtidor',m:'Mina, hielo y prisma'},
- laser:{n:'Láser',t:'d',c:4,hp:78,life:22,air:1,d:'Rayo que atraviesa la línea entera. Tócalo y gira.',g:'Globo, catapulta y rociador',m:'Sierra'},
+ ballesta:{n:'Ballesta',t:'d',c:3,hp:55,perm:1,air:1,d:'Apunta sola. Tócala para que vaya solo a por el aire o el suelo.',g:'Dragón, globo y fénix',m:'Bomba y rodillo'},
+ peonza:{n:'Peonza',t:'u',c:3,d:'Rebota por el campo y pinta todo lo que pisa.',g:'Sierra y surtidor',m:'Mina, hielo y prisma'},
+ laser:{n:'Láser',t:'d',c:5,hp:78,life:22,air:1,d:'Rayo que atraviesa la línea entera. Tócalo y gira.',g:'Globo, catapulta y rociador',m:'Sierra'},
  globo:{n:'Globo',t:'u',c:4,fly:1,d:'Avanza despacio soltando bombas.',g:'Brochas y cuartel',m:'Arqueras, halcón, láser y ballesta'},
  lluvia:{n:'Lluvia',t:'h',c:4,s:3.6,d:'Gotas de pintura al azar en una zona grande.',g:'Recuperar terreno de golpe',m:'Unidades con mucha vida'},
- halcon:{n:'Halcón',t:'u',c:4,fly:1,air:1,d:'Cazador rápido. Persigue a lo que vuela y no para hasta que lo derriban.',g:'Globo, dragón y catapulta',m:'Maga, fénix, bomba y arqueras'},
+ halcon:{n:'Halcón',t:'u',c:3,fly:1,air:1,d:'Cazador rápido. Persigue a lo que vuela y no para hasta que lo derriban.',g:'Globo, dragón y catapulta',m:'Maga, fénix, bomba y arqueras'},
  mina:{n:'Mina',t:'d',c:2,hp:30,perm:1,d:'Dos minas casi invisibles. Estallan si pisan cerca.',g:'Peonza, brochas y sierra',m:'Lo que vuela'},
  hielo:{n:'Hielo',t:'h',c:2,s:2.8,d:'Daña un poco y congela 5 segundos.',g:'Peonza, halcón y dragón',m:'Zonas sin enemigos'},
  gigante:{n:'Gigante',t:'u',c:6,d:'Lento y durísimo. Pinta ancho y aplasta edificios.',g:'Brochas, rociador y ballesta',m:'Muro, halcón y dragón'},
  surtidor:{n:'Surtidor',t:'d',c:3,hp:60,life:25,d:'Te da 1 de maná cada 4,5 segundos. Protégelo.',g:'Partidas largas y rivales lentos',m:'Cuartel, brochas y dragón'},
- tesla:{n:'Tesla',t:'d',c:4,hp:70,perm:1,air:1,d:'Descarga a tres enemigos cercanos y pinta a su alrededor.',g:'Globo, rociador y dragón',m:'Rodillo'},
- sierra:{n:'Sierra',t:'u',c:4,d:'Sale disparada en línea recta y corta todo lo que toca.',g:'Rociador, rodillo y prisma',m:'Mina y peonza'},
+ tesla:{n:'Tesla',t:'d',c:5,hp:70,perm:1,air:1,d:'Descarga a tres enemigos cercanos y pinta a su alrededor.',g:'Globo, rociador y dragón',m:'Rodillo'},
+ sierra:{n:'Sierra',t:'u',c:3,d:'Sale disparada en línea recta y corta todo lo que toca.',g:'Rociador, rodillo y prisma',m:'Mina y peonza'},
  colmena:{n:'Cuartel',t:'d',c:4,hp:80,perm:1,d:'Saca un soldado cada 6 segundos.',g:'Catapulta y surtidor',m:'Brochas, halcón y rodillo'},
  mortero:{n:'Catapulta',t:'d',c:5,hp:72,life:26,d:'Lanza bombas por encima de todo contra las defensas. Tócala para marcarle una.',g:'Defensas del rival, desde lejos',m:'Brochas, halcón y cuartel'},
  caracol:{n:'Caracol',t:'u',c:3,d:'Va sin prisa y deja un rastro ancho. Aguanta mucho y no pelea.',g:'Brochas',m:'Sierra y halcón'},
  portal:{n:'Portal doble',t:'d',c:2,hp:190,life:55,d:'Cada bola tuya que lo cruza sale convertida en dos. Tócalo y gira.',g:'Cañón y rociador propios',m:'Brochas, peonza y dragón'},
- traca:{n:'Traca',t:'d',c:4,hp:300,life:7,d:'Petardos con cuenta atrás. Si nadie los rompe en 7 segundos, pintan una zona enorme.',g:'Rivales que no atacan de cerca',m:'Brochas'},
+ traca:{n:'Traca',t:'d',c:3,hp:300,life:7,d:'Petardos con cuenta atrás. Si nadie los rompe en 7 segundos, pintan una zona enorme.',g:'Rivales que no atacan de cerca',m:'Brochas'},
  arquera:{n:'Arqueras',t:'u',c:4,air:1,d:'Dos tiradoras a pie. Apuntan primero a lo que vuela y pintan al pasar.',g:'Dragón, globo y fénix',m:'Bomba, mina y gigante'},
  maga:{n:'Maga',t:'u',c:5,air:1,d:'Lanza abanicos de bolas que rebotan. Mejor detrás de otra tropa.',g:'Halcón y campo abierto',m:'Caracol, gigante y brochas'},
  ola:{n:'Gran Ola',t:'h',c:6,s:2.9,d:'Una ola de pintura barre cinco columnas y arrastra lo que va por tierra.',g:'Brochas y grupos en tierra',m:'Rodillo y muro'},
@@ -40,11 +40,11 @@ const CARDS={
  huesos:{n:'Huesitos',t:'u',c:2,d:'Tres esqueletos con brocha. La primera vez que caen se vuelven a montar.',g:'Cañón, ballesta y arqueras',m:'Bomba, pulpo y rociador'},
  tiburon:{n:'Tiburón',t:'u',c:5,d:'Bucea por tu pintura, donde nadie puede darle, y salta a morder al borde del rival.',g:'Defensas pegadas a la frontera',m:'Hielo, muro y minas'},
  pulpo:{n:'Pulpo',t:'u',c:5,air:1,d:'Anda despacio y escupe tinta en ocho direcciones a la vez. Al caer deja una mancha enorme.',g:'Brochas, huesitos y grupos',m:'Sierra, ballesta y dragón'},
- gelatina:{n:'Gelatina',t:'u',c:5,d:'Va a saltos y crece comiendo pintura rival: cada poco suelta una hija que pinta por su cuenta. Si cae, se parte en tres.',g:'Campo rival sin defensas y piezas de un solo tiro',m:'Pulpo, tesla y lluvia'}};
+ gelatina:{n:'Gelatina',t:'u',c:4,d:'Va a saltos y crece comiendo pintura rival: cada poco suelta una hija que pinta por su cuenta. Si cae, se parte en tres.',g:'Campo rival sin defensas y piezas de un solo tiro',m:'Pulpo, tesla y lluvia'}};
 /* Carta estrella: eliges una del mazo y cada tercera vez que la juegas sale brava, con un 25 % más de fuerza y esto además */
 const BRAVA={brochas:'Salen seis soldados',canon:'Dispara un tercio más rápido',rociador:'Dispara un tercio más rápido',dragon:'Escupe fuego casi el doble de rápido',rodillo:'Pinta cinco columnas',bomba:'Explota mucho más grande',muro:'Dos filas de muro',ballesta:'Dispara un tercio más rápido',peonza:'Salen dos',laser:'Dispara un tercio más rápido',globo:'Bombas mucho más grandes',lluvia:'Casi el doble de gotas',halcon:'Salen dos',mina:'Cuatro minas',hielo:'Congela 9 segundos',gigante:'Aterriza de golpe y mancha a su alrededor',surtidor:'Da maná un tercio más rápido',tesla:'Descarga un tercio más rápido',sierra:'Salen dos',colmena:'Saca soldados un tercio más rápido',mortero:'Dispara un tercio más rápido',caracol:'Rastro mucho más ancho',portal:'Aguanta el doble',traca:'Estalla mucho más grande',arquera:'Salen tres',maga:'Abanicos de cinco bolas',ola:'Llega el doble de lejos',prisma:'Dispara un tercio más rápido',fenix:'Renace dos veces',huesos:'Salen cinco',tiburon:'Muerde mucho más ancho',pulpo:'Escupe en doce direcciones',gelatina:'Suelta hasta siete hijas'},CADA=3;
-/* Rareza: c común · r rara · l legendaria · p prismática. Cambia cómo se consigue y se mejora, no da ventaja por sí sola. */
-const RZ={brochas:'c',canon:'c',rodillo:'c',bomba:'c',ballesta:'c',muro:'c',rociador:'c',peonza:'c',mina:'r',hielo:'r',globo:'r',surtidor:'r',halcon:'r',lluvia:'r',caracol:'r',laser:'r',portal:'r',traca:'l',arquera:'r',maga:'l',dragon:'l',tesla:'l',sierra:'l',colmena:'l',gigante:'l',mortero:'l',ola:'p',prisma:'p',fenix:'p',huesos:'c',tiburon:'p',pulpo:'l',gelatina:'p'};
+/* Rareza: c común · r rara · e épica · l legendaria · p prismática. Cambia cómo se consigue y se mejora, no da ventaja por sí sola. */
+const RZ={brochas:'c',canon:'c',rodillo:'c',bomba:'c',ballesta:'c',muro:'c',rociador:'c',peonza:'c',mina:'r',hielo:'r',globo:'r',surtidor:'r',halcon:'r',lluvia:'r',caracol:'r',laser:'r',portal:'r',traca:'e',arquera:'r',maga:'l',dragon:'l',tesla:'e',sierra:'e',colmena:'e',gigante:'l',mortero:'e',ola:'p',prisma:'p',fenix:'p',huesos:'c',tiburon:'p',pulpo:'l',gelatina:'p'};
 for(const k in CARDS)CARDS[k].z=RZ[k];
 const KEYS=Object.keys(CARDS),START=['brochas','canon','dragon','rodillo','bomba','ballesta'];
 const UN={brocha:{hp:18,r:.32},dragon:{hp:81,r:.8,fly:1},rodillo:{hp:146,r:.75},peonza:{hp:60,r:.5},globo:{hp:80,r:.7,fly:1},halcon:{hp:27,r:.45,fly:1},gigante:{hp:250,r:.8},sierra:{hp:134,r:.5},caracol:{hp:125,r:.5},arquera:{hp:38,r:.36},maga:{hp:116,r:.42},fenix:{hp:84,r:.7,fly:1},hueso:{hp:12,r:.32},tiburon:{hp:120,r:.6},pulpo:{hp:140,r:.65},gelatina:{hp:118,r:.62},gelita:{hp:20,r:.34}};
@@ -145,9 +145,15 @@ const libre=(x,y,o)=>{if(G.cg&&Math.abs(x-CGX)<1.4&&Math.abs(y-CGY)<1.4)return f
 const okAt=(k,x,y,o)=>{const c=CARDS[k];o=lado(o);if(!(x>=0&&y>=0&&x<C&&y<R))return false;if(c.t==='h')return true;return c.t==='d'?libre(enc5(x,C),enc5(y,R),o):own(x,y)===o};
 const add=(k,x,y,o,p)=>{const e={i:G.id++,k,x,y,o,q:o,hit:0,frz:0,born:.45,t:rnd(0,6),cd:.3,f:1,a:o?Math.PI/2:-Math.PI/2,...p};e.hp*=e.f;if(G.mod==='duros')e.hp*=1.7;e.max=e.hp;G.en.push(e);return e};
 const lvF=l=>1+.04*((l||1)-1);
+/* al cambiar de coste, cada carta ajusta su vida y su daño para valer lo que cuesta */
+const AJ={ballesta:.74,halcon:.78,sierra:.84,traca:.92,laser:1.26,tesla:1.42,gelatina:.72,peonza:.9};
+/* ¿Es buen sitio? De 0 a 1. Mira cuánto campo rival tiene delante sin muro que lo tape, si está cerca de la frontera y si no va pegada a otra defensa tuya. */
+function sitio(k,x,y,q){const c=CARDS[k],o=lado(q),d=dirY(o);if(c.t==='h'){let n=0,t=0;const r=c.s||2;for(let j=-r;j<=r;j+=.5)for(let i=-r;i<=r;i+=.5){if(Math.hypot(i,j)>r)continue;const w=own(x+i,y+j);if(w<0)continue;t++;if(w===1-o)n++}const e=G.en.filter(z=>z.o!==o&&!z.dead&&Math.hypot(z.x-x,z.y-y)<r+z.r).length;return clamp((k==='hielo'?0:.62*n/Math.max(1,t))+e*(k==='hielo'?.3:.16),0,1)}
+ let ve=0,tot=0;const ab=c.t==='d'?.95:.42;for(let a=-ab;a<=ab+.01;a+=ab/4){for(let s=.6;s<11;s+=.5){tot++;const w=own(x+Math.sin(a)*s,y+Math.cos(a)*s*d);if(w<0)break;if(w===2){if(!c.fly)break;continue}if(w===1-o)ve++}}
+ let v=ve/Math.max(1,tot)*1.45;if(c.t==='d')v-=.13*Math.min(3,G.en.filter(e=>e.b&&e.o===o&&!e.dead&&e.k!=='muro'&&e.k!=='mina'&&Math.hypot(e.x-x,e.y-y)<2).length);for(const t of G.b)if(t.o!==o&&Math.abs(t.x+.5-x)<2.2)v+=.08;return clamp(v,0,1)}
 /* q: asiento que juega la carta. Todo lo que sale de ella lleva su asiento */
 function play(q,i,x,y){const p=G.pl[q],o=lado(q),k=p.hand[i],c=CARDS[k];if(G.pre>0||!c||p.m<c.c||!okAt(k,x,y,o))return false;const e0=G.en.length,z0=G.sp.length;
- DE=q;DK=k;p.ult=k;p.m-=c.c;p.q.push(k);p.hand[i]=p.q.shift();p.used++;p.gm=(p.gm||0)+c.c;(p.cnt=p.cnt||{})[k]=(p.cnt[k]||0)+1;if(c.t==='d')p.def=(p.def||0)+1;const cx=c.t==='u'?clamp(x,.4,C-.4):enc5(x,C),cy=c.t==='u'?clamp(y,.4,R-.4):enc5(y,R),br=k===p.est&&p.cnt[k]%CADA===0||G.mod==='fiera'||p.cx?.includes('bravas')&&p.used%2===0?1:0,f=lvF(p.lv[k]??p.lv.all)*(br?1.25:1);ev('put',k);if(br){ev('brava',k);G.fx.push({ring:1,x:cx,y:cy,r:2.6,l:.5,o})}if((G.coop||G.duos)&&q===2)ev('aliado',k);
+ DE=q;DK=k;p.ult=k;p.m-=c.c;p.q.push(k);p.hand[i]=p.q.shift();p.used++;p.gm=(p.gm||0)+c.c;(p.cnt=p.cnt||{})[k]=(p.cnt[k]||0)+1;if(c.t==='d')p.def=(p.def||0)+1;const cx=c.t==='u'?clamp(x,.4,C-.4):enc5(x,C),cy=c.t==='u'?clamp(y,.4,R-.4):enc5(y,R),br=k===p.est&&p.cnt[k]%CADA===0||G.mod==='fiera'||p.cx?.includes('bravas')&&p.used%2===0?1:0,f=lvF(p.lv[k]??p.lv.all)*(AJ[k]||1)*(br?1.25:1);ev('put',k);if(br){ev('brava',k);G.fx.push({ring:1,x:cx,y:cy,r:2.6,l:.5,o})}if((G.coop||G.duos)&&q===2)ev('aliado',k);
  if(c.t==='h'){if(k==='lluvia')for(let j=0;j<(br?26:15);j++){const a=rnd(0,TAU),r=Math.sqrt(Math.random())*3.6;G.sp.push({k:'gota',o,q,f,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,t:.5+j*(br?.08:.13)})}else if(k==='ola'){const X=clamp(cx,2.5,C-2.5);for(let j=0;j<(br?14:7);j++)G.sp.push({k:'ola',o,q,f,x:X,y:cy+dirY(o)*(j-3),t:.35+j*.11})}else G.sp.push({k,o,q,f,x,y,t:k==='bomba'?.75:.35,...(br?k==='bomba'?{rr:2.75}:{lar:1}:{})})}
  else if(k==='muro'){for(let z=0;z<=br;z++)for(let j=-2;j<=2;j++)if(libre(cx+j,cy-z*dirY(o),o))add('muro',cx+j,cy-z*dirY(o),o,{q,f,br,b:1,r:.5,hp:c.hp,life:c.life||1,ml:c.life||1,perm:c.perm||0});franja(cx,cy+dirY(o)*1.5,5,2,o)}
  else if(k==='mina')for(const j of[0,2,-2,4,-4]){if((p.mn=j?p.mn:0)>=(br?4:2))break;if(libre(cx+j,cy,o)){p.mn++;add(k,cx+j,cy,o,{q,f,b:1,r:.35,hp:c.hp,life:1,ml:1,perm:1,aim:0})}}
@@ -382,7 +388,7 @@ function job(q){const w=JOB[q],p=G.pl[q];if(w.g!==G.gid){JOB[q]=null;return}
 /* ---- Red: el anfitrión simula y manda la foto unas 15 veces por segundo. ----
    En un duelo el invitado la ve girada; en cooperativo la ve igual, pero con los asientos 0 y 2 cambiados: cada uno es el 0 en su pantalla.
    Si se toca el formato hay que subir VER: dos versiones distintas no juegan juntas. */
-const VER=12;
+const VER=13;
 /* sonidos y destellos que el anfitrión cuenta al invitado */
 const SON=['shot','hit','boom','laser','zap','ice','die','break','land','mana','put','double','go','count','last','big','apuro','bote','ola','prisma','renace','dobla','mecha','hechizo','boss','level','aliado','extra','brava','reac'],SONQ=[];
 const oido=(k,v)=>{const i=SON.indexOf(k);if(k==='aliado')return;if(i>=0&&SONQ.length<14&&!SONQ.some(z=>z[0]===i&&i<10))SONQ.push([i,k==='put'||k==='brava'?KEYS.indexOf(v):k==='boss'?Object.keys(POW).findIndex(b=>POW[b][0]===v):+v||0])};
@@ -434,11 +440,11 @@ function viewStep(dt){G.lt=(G.lt||0)+dt;const t=G.lt+(G.of||0)-RETRASO;
  for(const s of G.sh){s.t=(s.t||0)+dt;s.x+=s.vx*dt;s.y+=s.vy*dt;rebota(s)}for(const s of G.sp)s.t=Math.max(0,s.t-dt);bastiones(dt,false);fxStep(dt)}
 /* El anfitrión se ha caído: el invitado sigue la partida con lo que ve. Lo que la foto no cuenta (recargas, daño) se rellena con lo normal de cada carta. */
 const CARTA={brocha:'brochas',huevo:'fenix'};
-function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.k],u=UN[e.k],p=g.pl[e.q]||g.pl[e.o],lv=p.lv||{};e.f=lvF(lv[CARTA[e.k]||e.k]??lv.all);const max=(u?u.hp:e.k==='huevo'?46:c.hp||50)*e.f*(g.mod==='duros'?1.7:1);e.hp=Math.max(1,e.hp/20*max);e.max=max;
+function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.k],u=UN[e.k],p=g.pl[e.q]||g.pl[e.o],lv=p.lv||{};e.f=lvF(lv[CARTA[e.k]||e.k]??lv.all)*(AJ[CARTA[e.k]||e.k]||1);const max=(u?u.hp:e.k==='huevo'?46:c.hp||50)*e.f*(g.mod==='duros'?1.7:1);e.hp=Math.max(1,e.hp/20*max);e.max=max;
    e.aim=0;e.cd=rnd(.3,1);if(e.b){e.ml=e.k==='huevo'?4.5:c.life||1;e.life=e.perm?1:Math.max(.5,e.life/20*e.ml);e.r=e.k==='mina'?.35:e.k==='muro'||e.k==='huevo'?.5:.55;e.gf=e.f;e.go=1}
    if(e.k==='peonza'){const a=rnd(0,TAU);e.vx=Math.cos(a)*5;e.vy=Math.sin(a)*5}e.p=e.g=null;delete e.hs}
  for(const s of g.sh){s.t=0;if(s.b){s.d=4;s.r=.3}else{s.d=14;s.p=1}}
  for(const p of g.duos?g.pl:[g.pl[0]])p.q=[p.q[0],...p.mazo.filter(k=>!p.hand.includes(k)&&k!==p.q[0])].slice(0,DECK-HAND);g.id=id;g.over=null;g.rage=0;g.bt=17}
 /* partida entera entre máquinas, sin sonido ni dibujo. Devuelve el % de campo del asiento 0 */
 function duelaMudo(o){const real=G,e0=ev,d0=DE,k0=DK;ev=()=>{};MEN=true;try{G=newG(o);G.pre=0;let n=0;while(G.over===null&&n++<4000)sim(1/20);return Math.round(G.n[0]/G.N*100)}finally{G=real;ev=e0;MEN=false;DE=d0;DK=k0}}
-if(typeof module!=='undefined')module.exports={duelaMudo,REA,RP,caosDa,C,R,S,CW,NC,RZ,ART_K,UN,lado,CARDS,KEYS,START,MAPS,BRAIN,VER,newG,sim,enc,dec,viewStep,toma,add,play,turn,shuf,oido,bastiones,mios,BRAVA,CADA,set:g=>G=g,get:()=>G};
+if(typeof module!=='undefined')module.exports={duelaMudo,sitio,okAt,REA,RP,caosDa,C,R,S,CW,NC,RZ,ART_K,UN,lado,CARDS,KEYS,START,MAPS,BRAIN,VER,newG,sim,enc,dec,viewStep,toma,add,play,turn,shuf,oido,bastiones,mios,BRAVA,CADA,set:g=>G=g,get:()=>G};

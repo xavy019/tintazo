@@ -14,12 +14,12 @@ function suRuleta(){const m=suP().m,K=shuf(Object.keys(SURE).filter(k=>k!==m.g))
 function suP(){const s=P.su;if(!s||typeof s!=='object')P.su={d:day(),n:0,v:0,m:null};else if(s.d!==day()){s.d=day();s.n=0}return P.su}
 const suLv=j=>Object.fromEntries(j.c.map(k=>[k,SUL[j.e[k]||1]])),suVivos=m=>m.p.map((j,i)=>j.h>0?i:-1).filter(i=>i>=0);
 /* tres cartas: raras de ver al principio, y casi siempre una que ya tienes para subirla */
-function suOferta(j,r,rn=Math.random,n=3){const pes={c:Math.max(2,8-r),r:4,l:Math.min(5,r),p:Math.min(4,r-1)},L=[],re=j.c.filter(k=>(j.e[k]||1)<3);if(re.length&&rn()<.75)L.push(re[rn()*re.length|0]);
+function suOferta(j,r,rn=Math.random,n=3){const pes={c:Math.max(2,8-r),r:4,e:Math.min(5,r+1),l:Math.min(5,r),p:Math.min(4,r-1)},L=[],re=j.c.filter(k=>(j.e[k]||1)<3);if(re.length&&rn()<.75)L.push(re[rn()*re.length|0]);
  const B=KEYS.filter(k=>!j.c.includes(k));while(L.length<n){let t=0;for(const k of B)if(!L.includes(k))t+=pes[RZ[k]];let q=rn()*t;for(const k of B){if(L.includes(k))continue;q-=pes[RZ[k]];if(q<=0){L.push(k);break}}}return shuf(L)}
 /* qué carta sale al entrar una nueva: la de menos estrellas, y a igualdad la más corriente; nunca deja el mazo sin nada contra el aire */
-const suSale=(j,k)=>{const V='crlp',L=[...j.c].sort((a,b)=>(j.e[a]||1)-(j.e[b]||1)||V.indexOf(RZ[a])-V.indexOf(RZ[b])||j.c.indexOf(a)-j.c.indexOf(b)),air=z=>!!CARDS[z].air&&CARDS[z].t!=='h';return L.find(z=>air(k)||j.c.some(q=>q!==z&&air(q)))||L[0]};
+const suSale=(j,k)=>{const V='crelp',L=[...j.c].sort((a,b)=>(j.e[a]||1)-(j.e[b]||1)||V.indexOf(RZ[a])-V.indexOf(RZ[b])||j.c.indexOf(a)-j.c.indexOf(b)),air=z=>!!CARDS[z].air&&CARDS[z].t!=='h';return L.find(z=>air(k)||j.c.some(q=>q!==z&&air(q)))||L[0]};
 function suCoge(j,k){if(j.c.includes(k)){j.e[k]=Math.min(3,(j.e[k]||1)+1);return null}const z=suSale(j,k);j.c[j.c.indexOf(z)]=k;delete j.e[z];return z}
-const suMaq=(j,r,g)=>{const L=suOferta(j,r,Math.random,g==='cuatro'?4:3),d=L.find(k=>j.c.includes(k));suCoge(j,d&&Math.random()<.65?d:[...L].sort((a,b)=>'crlp'.indexOf(RZ[b])-'crlp'.indexOf(RZ[a]))[0])};
+const suMaq=(j,r,g)=>{const L=suOferta(j,r,Math.random,g==='cuatro'?4:3),d=L.find(k=>j.c.includes(k));suCoge(j,d&&Math.random()<.65?d:[...L].sort((a,b)=>'crelp'.indexOf(RZ[b])-'crelp'.indexOf(RZ[a]))[0])};
 const suDano=(a,g)=>Math.round((24+Math.round(Math.abs(a-50)*.8))*(g==='filo'?1.5:1));          // a: % del que gana
 function suNueva(){const R=shuf([...RK]).slice(0,3);return{r:1,f:'elige',t:1,o:null,a:null,p:[{h:100,c:[...SUM],e:{}},...R.map((k,i)=>({k,b:[.2,.34,.48][i],h:100,c:[...SUM],e:{}}))]}}
 /* parejas: a ti te toca cada vez uno distinto si se puede */

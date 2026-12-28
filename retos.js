@@ -4,7 +4,7 @@
 const hoyN=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 
 /* ---- Comodines: copias de la carta que tú elijas. Una prismática pide tres ---- */
-const COMV={c:[1,10],r:[1,4],l:[1,1],p:[3,1]},comodin='<span class="cmd" role="img" aria-label="comodines"></span>';
+const COMV={c:[1,10],r:[1,4],e:[1,2],l:[1,1],p:[3,1]},comodin='<span class="cmd" role="img" aria-label="comodines"></span>';
 function usaCom(k){const[c,n]=COMV[CARDS[k].z];if(P.com<c||lvOf(k)>=MAXL||!P.own.includes(k))return false;P.com-=c;P.cp[k]=(P.cp[k]||0)+n;snd('put');save();return true}
 
 /* ---- Cartas de prueba: tres por semana, las mismas para todos. Se pueden llevar aunque no sean tuyas ---- */
@@ -54,7 +54,7 @@ const retosCab=()=>`${rachaH()}<button class="banner tmb" id="tmb">${avc('bander
 
 /* La maestría sube en todos los modos. Con mazo prestado (evento, último en pie) solo cuentan las cartas que ya tienes. maU: lo jugado en la última partida, para enseñarlo al final */
 let maU={};
-function maSuma(c,gana){const pr=c.type==='ev'||c.type==='su'||c.type==='rd';maU=jugP;jugP={};for(const k in maU){if(pr&&!P.own.includes(k))continue;const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=maU[k];if(!pr&&k===estDe())a[1]+=Math.floor(maU[k]/CADA);if(pr&&gana){const u=P.use[k]=P.use[k]||[0,0];u[0]++;u[1]++}}}
+function maSuma(c,gana){const pr=c.type==='ev'||c.type==='su'||c.type==='rd'||c.type==='so';maU=jugP;jugP={};for(const k in maU){if(pr&&!P.own.includes(k))continue;const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=maU[k];if(!pr&&k===estDe())a[1]+=Math.floor(maU[k]/CADA);if(pr&&gana){const u=P.use[k]=P.use[k]||[0,0];u[0]++;u[1]++}}}
 /* la carta jugada a la que menos le falta para su siguiente paso */
 function maFinH(){let m=null;for(const k in maU){const n=maC(k),q=MA[n];if(!q||!P.own.includes(k))continue;const v=Math.min(q.n,q.v(k)),r=v/q.n;if(!m||r>m.r)m={k,r,v,q}}if(!m)return'';const ya=m.r>=1;return`<div class="maf ${ya?'ya':''}">${avc(m.k,0,'',90)}<span><b>Maestría de ${CARDS[m.k].n}</b>${ya?'<small>¡Paso listo! Cóbralo en su ficha</small>':`<small>${m.q.t(m.q.n)}</small>`}<i><u style="width:${m.r*100}%"></u></i></span><em>${m.v}/${m.q.n}</em></div>`}
 /* ---- Al acabar una partida ---- */
@@ -67,5 +67,5 @@ function retosFin(c,w,nada){const r={mon:0,lines:[],h:''};if(nada||c.type==='2p'
  return r}
 
 /* ---- Mazos de rivales, desde tus últimas partidas ---- */
-function verMazo(g){const L=g.dk.filter(k=>CARDS[k]),f=L.filter(k=>!tengo(k));modal(`<h2>Mazo de ${esc(g.r)}</h2><div class="grid g3">${L.map(k=>cardH(k,'tabindex="-1" style="pointer-events:none"')).join('')}</div>${f.length?`<p>${f.length===1?'Te falta':'Te faltan'} ${f.map(k=>CARDS[k].n).join(', ')}. Se ${f.length===1?'cambia':'cambian'} por ${f.length===1?'una tuya':'tuyas'}.</p>`:''}<button class="gold go" id="ok">Copiar en el mazo 3</button>`);
- $('ok').onclick=()=>{const d=L.filter(tengo);for(const k of shuf(P.own).sort((a,b)=>lvOf(b)-lvOf(a)))if(d.length<DECK&&!d.includes(k))d.push(k);P.decks[2]=d;P.di=2;snd('put');save();close();tab('cartas')}}
+function verMazo(g){const L=g.dk.filter(k=>CARDS[k]),f=L.filter(k=>!tengo(k));modal(`<h2>Mazo de ${esc(g.r)}</h2><div class="grid g3">${L.map(k=>cardH(k,'tabindex="-1" style="pointer-events:none"')).join('')}</div>${f.length?`<p>${f.length===1?'Te falta':'Te faltan'} ${f.map(k=>CARDS[k].n).join(', ')}. Se ${f.length===1?'cambia':'cambian'} por ${f.length===1?'una tuya':'tuyas'}.</p>`:''}<h3>¿En qué mazo lo copias?</h3><div class="cpm">${P.decks.map((d,i)=>`<button data-cm="${i}" class="${i===P.di?'uso':''}"><b>Mazo ${i+1}</b><span>${d.map(k=>avc(k,0,'',64)).join('')}</span>${i===P.di?'<small>El que usas</small>':''}</button>`).join('')}</div><small class="pw">Se borra lo que haya en ese mazo.</small>`);
+ $('modal').querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const m=+b.dataset.cm;const d=L.filter(tengo);for(const k of shuf(P.own).sort((a,b)=>lvOf(b)-lvOf(a)))if(d.length<DECK&&!d.includes(k))d.push(k);P.decks[m]=d;P.di=m;snd('put');save();close();tab('cartas')})}

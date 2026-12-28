@@ -255,7 +255,7 @@ function snd(k,v,x){if(!ac||document.hidden)return;if(k==='win'||k==='lose'||k==
  /* la mecha se va afinando cuando se acelera, y el estallido que la sigue es el de la traca */
  else if(k==='mecha'){popM=q<.5?Math.min(9,popM+1):0;voz('mecha',{r:1+popM*.055,v:.8+popM*.05,x})}
  else if(k==='boom')voz(v===3||v===undefined&&popM>4&&t-(lastS.mecha??-9)<.4?'traca':v===1?'mina':'boom',{r:w,x});
- else if(k==='carta')voz('carta'+('crlp'.includes(v)&&v?v:'c'));
+ else if(k==='carta')voz('carta'+(v==='e'?'r':'crlp'.includes(v)&&v?v:'c'));
  else if(k==='cofre'||k==='tension')voz(k+clamp(Number.isFinite(v)?v|0:1,0,3));
  /* legendarias y prismáticas: el golpe de siempre y, detrás, la voz de esa carta en grave. Cada una se reconoce de oído */
  else if(k==='epica'){voz('epica',{x});if(VOZ[v])voz('voz:'+v,{r:.8,z:.3,v:.9,x})}

@@ -18,7 +18,7 @@ const Guia=(()=>{let L=null,i=0,S=null,cp=null,raf=0,t0=0,cor=0,alFin=null,campo
   {t:'Lo <b>azul</b> es tuyo. Lo <b>rojo</b>, del rival. Vamos a quitárselo.',f:()=>[cq(0,0,C,R)]},
   {t:'Arrastra a los <b>Brochas</b> hasta el círculo.',m:'pon',k:'brochas',x:6,y:11.4},
   {t:'¡Eso es! Pintan todo lo que pisan.',m:'corre',s:3.4},
-  {t:'Cada carta cuesta <b>maná</b>, el número de la gota. Se rellena solo.',f:()=>[de('#h0 .mana'),de('#h0 .cards')]},
+  {t:'Cada carta cuesta <b>maná</b>: el número de la gota. Se rellena solo, pero úsalo bien y no te quedes sin.',f:()=>[de('#h0 .mana'),de('#h0 .cards')]},
   {t:'¡Cuidado, te atacan! Pon un <b>Cañón</b> para defenderte. Las defensas van en <b>tu color</b>.',m:'pon',k:'canon',x:4,y:13,f:()=>[ci(4.2,6.6,1.9)],a(){for(const x of[3.4,4.3,5.2])malo('brocha',x,6.8)}},
   {t:'El Cañón dispara él solo y pinta lo que alcanza.',m:'corre',s:4.6,a(){malo('canon',9,5,{cd:9,hp:400})},z(){for(const e of G.en)if(e.o&&e.k==='canon')e.hp=30}},
   {t:'Ese Cañón rojo molesta. Tira la <b>Bomba</b> encima: los hechizos llegan a <b>cualquier sitio</b>.',m:'pon',k:'bomba',x:9,y:5},
