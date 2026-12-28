@@ -30,7 +30,7 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
  /* ---- Con código ---- */
  async create(modo='duelo',a=0){modo=modo==='coop'?'coop':'duelo';if(!this.room){netSheet('Ahora mismo no hay conexión.',modo,a);return}
   try{await this.leave();this.limpia(modo,aIdx(a),0);await this.abreSala();const c=this.cod;this.central({open:{c,nm:P.name,m:modo,a:this.a,v:VER}});
-   modal(`<h2>${modo==='coop'?'Esperando compañero':'Esperando rival'}</h2>${modo==='coop'?`<p>${esc(tituloA(asalto(this.a)))}</p>`:''}<p>Pásale este código</p><div class="num code">${c}</div>`,{close:()=>{if(!ctx)this.leave()}});this.escucha()}catch(e){this.fail(e)}},
+   modal(`<h2>${modo==='coop'?'Esperando compañero':'Esperando rival'}</h2>${modo==='coop'?`<p>${esc(tituloA(asalto(this.a)))}</p>`:''}<p>Pásale este código</p><div class="num code">${c}</div>${enlBoton()}`,{close:()=>{if(!ctx)this.leave()}});enlPon(c);this.escucha()}catch(e){this.fail(e)}},
  async enter(c){c=String(c).trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){if($('nmsg'))$('nmsg').textContent='El código son cuatro letras.';return}if(!this.room){this.fail();return}
   try{await this.leave();this.limpia(this.modo,this.a,0);this.cod=c;this.r=await this.sala(c);this.role='g';await this.manda(this.me());modal('<h2>Conectando</h2><p>Buscando la partida.</p>',{close:()=>{if(!ctx)this.leave()}});this.escucha();const r=this.r;setTimeout(()=>{if(this.r===r&&!ctx)this.aviso('No hay nadie esperando con ese código.')},9000)}catch(e){this.fail(e)}},
  fail(e){if(e?.message!=='cancelado')this.aviso('No se ha podido conectar. Prueba otra vez.')},
