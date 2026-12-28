@@ -13,6 +13,7 @@ function begin(c){audio();ctx=c;close();const my=deck();let o,wi=0,rv=null;tip='
  else if(c.type==='to'){const t=toP();rv=RV[c.rv];c.nto=t.v;t.pl=1;save();wi=(t.d+t.v)%7;c.name=`Tres vidas, rival ${t.v+1}`;o={decks:[my,rv.dk],lv:[{all:NIV_TO},{all:NIV_TO}],ai:[null,{...BRAIN(DUR_TO[t.v]),st:rv.st}],map:CAM_TO[(t.d+t.v)%7],time:80}}
  else if(c.type==='caos'){rv=RV[c.rv];wi=Math.random()*8|0;c.name='Modo Caos';o={decks:[my,rv.dk],ai:[null,{...BRAIN(clamp(.1+plv(P.xp).l*.025,.1,.8)),st:rv.st}],map:pick(['patio','fabrica','geiseres','torbellino','polvorin','cruce','nidos','llano']),time:100}}
  else if(c.type==='su'){rv=RV[c.rv];wi=(suP().m.r+2)%8;o=suPartida(c)}
+ else if(c.type==='rd'){rv=RV[c.rv];wi=rdHoy().w;c.name='Reto del día';o=rdPartida(c)}
  else if(c.type==='pr'){rv=RV[c.rv];wi=1;o=pvPartida(c)}
  else if(c.type==='2p'){const d=my.length===DECK?my:START;c.name='A dos';o={decks:[d,d],map:pick(['fuentes','columnas','pasillos','patio','cruce','nidos']),time:120};wi=Math.random()*7|0}
  else if(c.type==='coop'){const A=asalto(c.a=aIdx(c.a)),mio={deck:my.length===DECK?my:START,lv:misNiv()};c.ali=c.ali||{...pick(COMPI),maq:1,deck:mazoAliado(mio.deck),lv:{all:A.clv}};wi=A.w;c.map=A.map;c.name=tituloA(A);tip=A.t;o=partidaCoop(c.a,mio,c.ali)}
@@ -21,7 +22,7 @@ function begin(c){audio();ctx=c;close();const my=deck();let o,wi=0,rv=null;tip='
  priAjusta(c,o);/* carta estrella de cada asiento y mapa comprado: el mapa solo cambia lo que ves tú */
  if(c.type!=='duos')o.est=[c.k||(c.type==='su'?o.decks[0].find(k=>(suP().m.p[0].e[k]||1)>1)||o.decks[0][0]:estDe(o.decks[0])),c.type==='net'?c.foe.est:o.decks[1]?.[0],c.type==='coop'?c.ali.est:undefined];if(miMapa()!==null&&c.type!=='lv'&&c.type!=='coop')wi=miMapa();{const a=c.type==='pr'&&aspDe(c.a);if(a?.t==='w')wi=a.w}
  if(MAPS[o.map]?.cg&&!tip&&(P.vpo|0)<3){P.vpo=(P.vpo|0)+1;tip='El barril revienta a la tercera carga, para quien tenga el centro'}
- Guia.quita();marcoPon();V.aspectos(c.type==='pr'?pvAsp(c):misAsp(),c.type==='net'?c.foe.asp:c.type==='duos'?c.jug[1].asp||{}:{});c.w=wi;c.ws=[0,1,2,3,4,5,6,7,3,5,1][wi];jugP={};maU={};REPE.L=[];REPE.fin=0;REPE.u=null;REPE.o={...o};G=newG(o);if(c.type==='pr')pvPon(c);else if(c.type!=='su'){evoPon(c);doPon(c)}if(o.tal||c.type==='coop'&&!c.role)G.pl[0].tal=misTal();ui(c);if(eqp(c))snd('asalto');if(P.first&&c.type==='lv'&&!c.ini)tip='Arrastra una carta a tus casillas'}
+ Guia.quita();marcoPon();V.aspectos(c.type==='pr'?pvAsp(c):misAsp(),c.type==='net'?c.foe.asp:c.type==='duos'?c.jug[1].asp||{}:{});c.w=wi;c.ws=[0,1,2,3,4,5,6,7,3,5,1][wi];jugP={};maU={};REPE.L=[];REPE.fin=0;REPE.u=null;REPE.o={...o};G=newG(o);if(c.type==='pr')pvPon(c);else if(c.type!=='su'&&c.type!=='rd'){evoPon(c);doPon(c)}if(o.tal||c.type==='coop'&&!c.role)G.pl[0].tal=misTal();ui(c);if(eqp(c))snd('asalto');if(P.first&&c.type==='lv'&&!c.ini)tip='Arrastra una carta a tus casillas'}
 /* quién está enfrente, para nombres y retratos */
 /* se juega en pareja */
 const eqp=c=>c?.type==='coop'||c?.type==='duos';
@@ -81,6 +82,7 @@ const rkDe=c=>c.type==='liga'||!!c.rk;
 function finish(force){if(mode==='end')return;const w=force??G.over,[a,b]=pct(),c=ctx;mode='end';sel[0]=sel[1]=null;ptr.clear();
  if(c.type==='pr'){pvFin(c,w);return}
  if(c.type==='su'){suFin(c,w,a);return}
+ if(c.type==='rd'){rdFin(c,w,a);return}
  if(c.type==='2p'){snd('win');modal(`<h2>${w===2?'Empate':w?'Gana rojo':'Gana '+COL[0].n.toLowerCase()}</h2><div id="res" class="num"><span style="color:${COL[0].m}">${a}%</span><span style="color:${COL[1].m}">${b}%</span></div><div class="row"><button class="gold" id="ok">Revancha</button><button id="qt">Inicio</button></div>`,{fix:1});$('ok').onclick=()=>begin({type:'2p'});$('qt').onclick=()=>{close();menu('inicio')};return}
  const win=w===0,as=c.type==='coop',du=c.type==='duos',co=as||du,per=c.type==='net';/* rendirse nada más empezar con un amigo no da premio: si no, sería la forma más rápida de sacar monedas */
  const nada=per&&!rkDe(c)&&G.over===null&&120-G.left<30;const dA=P.streak;let hito='',rep=false,gain=0,gemas=0,tr=0,lines=[],st=0,cofG=null,a0=arenaDe(P.tro);const rk=c.type==='liga'||c.rk;const px=P.xp;

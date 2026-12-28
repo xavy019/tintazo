@@ -54,7 +54,7 @@ const retosCab=()=>`${rachaH()}<button class="banner tmb" id="tmb">${avc('bander
 
 /* La maestría sube en todos los modos. Con mazo prestado (evento, último en pie) solo cuentan las cartas que ya tienes. maU: lo jugado en la última partida, para enseñarlo al final */
 let maU={};
-function maSuma(c,gana){const pr=c.type==='ev'||c.type==='su';maU=jugP;jugP={};for(const k in maU){if(pr&&!P.own.includes(k))continue;const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=maU[k];if(!pr&&k===estDe())a[1]+=Math.floor(maU[k]/CADA);if(pr&&gana){const u=P.use[k]=P.use[k]||[0,0];u[0]++;u[1]++}}}
+function maSuma(c,gana){const pr=c.type==='ev'||c.type==='su'||c.type==='rd';maU=jugP;jugP={};for(const k in maU){if(pr&&!P.own.includes(k))continue;const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=maU[k];if(!pr&&k===estDe())a[1]+=Math.floor(maU[k]/CADA);if(pr&&gana){const u=P.use[k]=P.use[k]||[0,0];u[0]++;u[1]++}}}
 /* la carta jugada a la que menos le falta para su siguiente paso */
 function maFinH(){let m=null;for(const k in maU){const n=maC(k),q=MA[n];if(!q||!P.own.includes(k))continue;const v=Math.min(q.n,q.v(k)),r=v/q.n;if(!m||r>m.r)m={k,r,v,q}}if(!m)return'';const ya=m.r>=1;return`<div class="maf ${ya?'ya':''}">${avc(m.k,0,'',90)}<span><b>Maestría de ${CARDS[m.k].n}</b>${ya?'<small>¡Paso listo! Cóbralo en su ficha</small>':`<small>${m.q.t(m.q.n)}</small>`}<i><u style="width:${m.r*100}%"></u></i></span><em>${m.v}/${m.q.n}</em></div>`}
 /* ---- Al acabar una partida ---- */

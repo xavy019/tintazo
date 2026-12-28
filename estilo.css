@@ -638,3 +638,16 @@ dl dt.cb{background:linear-gradient(100deg,#1597d4,#8a5bff);color:#fff;border-ra
 .cofs.vac .cof{height:44px;padding:0 4px;grid-auto-flow:column;align-content:center;align-items:center;justify-content:center;gap:4px}.cofs.vac .cof canvas{width:34px;height:30px;margin:0}.cofs.vac .cof span{font-size:13.5px}
 .cards .est:not([data-c])::after,.cards .est[data-c="0"]::after{display:none!important}
 #modal:has(.fiesta){background:#0b1238e0}
+
+/* reto del día */
+.mdp .rdb{background:linear-gradient(100deg,#8fe0ff,#8a9bff)}.mdp .rdb small{color:#152a66}
+.rdr{display:flex;align-items:center;gap:8px;width:100%;padding:2px 12px 4px 6px;border:3px solid var(--k);border-radius:15px;background:linear-gradient(#ffd9d4,#ff9d92);text-align:left}.rdr canvas{width:56px;height:56px;flex:none}.rdr b{display:block;font-size:18px;line-height:1.1}.rdr small{font-size:14px;font-weight:700}
+.rdv,.rdm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}.rdv>div{display:grid;justify-items:center;padding:4px 4px 6px;border-radius:13px;background:#17265c;color:#fff}.rdv small{font-size:13.5px;font-weight:700;color:#c4d3ff}.rdv b{font-size:25px;line-height:1.05}
+.rdm>div{display:grid;justify-items:center;padding:5px 4px 6px;border:3px solid var(--k);border-radius:13px;background:#ccd5ea;color:#3a4569;line-height:1.1}.rdm b{font-size:21px}.rdm span{font-size:14px;font-weight:800}.rdm small{display:flex;align-items:center;gap:3px;font-size:14px;font-weight:800}.rdm .ok{color:var(--k)}.rdm .ok.cob{background:linear-gradient(#ffcfa3,#e08a4a)}.rdm .ok.pla{background:linear-gradient(#fff,#b9c8e2)}.rdm .ok.oro{background:linear-gradient(#fff0a0,#ffbe1a)}
+.rds{display:grid;justify-items:center;line-height:1}.rds b{font-size:74px;color:#ffd21a;text-shadow:var(--o),0 6px 0 var(--k)}.rds span{font-size:19px;font-weight:800;margin-top:6px}
+.go small{display:block;font:700 14px "Baloo 2",sans-serif;text-shadow:none}.rdt{width:100%;font:700 15px "Baloo 2",sans-serif;border:3px solid var(--k);border-radius:13px;padding:8px;resize:none;user-select:text}
+
+/* regla del último en pie */
+.surg{display:flex;align-items:center;gap:8px;width:100%;padding:3px 12px 5px 6px;border:3px solid var(--k);border-radius:15px;background:linear-gradient(#e3c8ff,#b48cff);text-align:left}.surg canvas{width:46px;height:46px;flex:none}.surg b{display:block;font:400 18px/1.1 "Lilita One","Baloo 2",sans-serif}.surg small{display:block;font-size:14.5px;line-height:1.15;font-weight:700;color:#2a1650}
+.surl{width:100%;min-height:104px;display:grid;align-items:center}.surl .surg{padding:10px 14px 12px 8px;animation:surl .12s ease-out}.surl .surg canvas{width:74px;height:74px}.surl .surg b{font-size:25px}.surl .surg small{font-size:16px}.surl .fin{background:linear-gradient(#ffe98a,#ffb92e);animation:pop .45s cubic-bezier(.3,1.8,.5,1)}.surl .fin small{color:#4a2a00}@keyframes surl{from{transform:translateY(-26px);opacity:.3}}
+.suo.q4{grid-template-columns:repeat(4,1fr);gap:7px}.suo.q4 small{font-size:12.5px}

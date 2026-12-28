@@ -68,7 +68,7 @@ function enlace(dir){let ws=null,yo='',vivo=false,desde=0,oido=0,pide=0,fallos=0
    // la partida se da por perdida antes que en el móvil del rival (8 s sin ti, 12 s sin noticias): así no ganáis los dos
    else if(!s.vence)s.vence=setTimeout(()=>mata(s,err('upstream_error','Se ha perdido la conexión')),Math.max(0,Math.min(7500,oido+11000-t)))}}
   otra(c)}
- function otra(c){const e=(jugando()?Math.min(1600,250*2**fallos):Math.min(30000,1000*2**fallos))*(.6+Math.random()*.8);fallos++;reint=setTimeout(conecta,c===4008?e+8000:e)}
+ function otra(c){const e=(jugando()?Math.min(1600,250*2**fallos):Math.min(desde?30000:5000,1000*2**fallos))*(.6+Math.random()*.8);fallos++;reint=setTimeout(conecta,c===4008?e+8000:e)}
  // al volver a la app o recuperar la red: probar ya, sin esperar turno
  const ya=()=>{if(fin||typeof document!=='undefined'&&document.hidden)return;if(vivo){pide=ahora();manda(['l'])}else if(reint){fallos=0;conecta()}};
  const reloj=setInterval(()=>{if(!vivo)return;const t=ahora(),p=jugando();if(pide){if(t-pide>(p?2500:12000))cae()}else if(t-oido>(p?2000:25000)){pide=t;manda(['l'])}},1000);
