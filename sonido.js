@@ -6,14 +6,17 @@ let ac=null,mg,mu,rv,nb,mt=0,ms=0,bajoF,bajoM,buses=null;
 const FM=44100,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,hz=m=>440*2**((m-69)/12);
 /* v: volumen que debe tener (dB, como suena en el altavoz de un móvil) · p: prioridad · m: voces a la vez · b: salida (0 seca y se aparta en las explosiones, 1 normal, 2 con sala)
    d: cuánto se aparta la música (1 nada) y h: durante cuánto */
-const CAT={ambiente:{v:-43,p:0,m:2,b:1},fino:{v:-37,p:1,m:4,b:0},tiro:{v:-31,p:2,m:4,b:0},golpe:{v:-28,p:3,m:4,b:0},carta:{v:-25,p:5,m:3,b:1},toque:{v:-28.5,p:6,m:3,b:1},boom:{v:-14.5,p:7,m:3,b:2,d:.3,h:.25},premio:{v:-23,p:8,m:4,b:2,d:.6,h:.35},aviso:{v:-21.5,p:9,m:3,b:1,d:.6,h:.3}};
+const CAT={ambiente:{v:-43,p:0,m:2,b:1},fino:{v:-37,p:1,m:4,b:0},tiro:{v:-31,p:2,m:4,b:0},golpe:{v:-28,p:3,m:4,b:0},carta:{v:-25,p:5,m:3,b:1},toque:{v:-28.5,p:6,m:3,b:1},boom:{v:-14.5,p:7,m:3,b:2,d:.16,h:.34},premio:{v:-23,p:8,m:4,b:2,d:.42,h:.4},aviso:{v:-21.5,p:9,m:3,b:1,d:.6,h:.3}};
 const VOCES=18;
+/* La música respira con la partida: por debajo de los golpes al empezar, un paso más con el maná doble y arriba del todo en los diez últimos segundos */
+const NIVM={menu:.72,juego:.5,doble:.62,final:.95};let nivM='';
+function musNivel(n){if(n===nivM||!ac)return;nivM=n;const t=ac.currentTime,p=mu.gain;p.cancelScheduledValues(t);p.setTargetAtTime(NIVM[n],t,n==='final'?.5:.8)}
 function audio(){if(ac){if(ac.state!=='running')ac.resume?.()?.catch?.(()=>{});return}
  try{ac=new AudioContext();const G1=(v,a)=>{const z=ac.createGain();z.gain.value=v;if(a)z.connect(a);return z};
  /* salida: compresor suave y, al final, una curva que redondea los picos para que nunca recorte */
- const ws=ac.createWaveShaper(),cu=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i-1024)/512,a=Math.abs(x);cu[i]=Math.sign(x)*(a<.7?a:.7+.27*Math.tanh((a-.7)/.27))}ws.curve=cu;ws.connect(ac.destination);
+ const ws=ac.createWaveShaper(),cu=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i-1024)/512,a=Math.abs(x);cu[i]=Math.sign(x)*(a<.6?a:.6+.26*Math.tanh((a-.6)/.26))}/* techo en .86: queda algo más de 1 dB libre para que no cruja en ningún altavoz */ws.curve=cu;ws.connect(ac.destination);
  const cp=ac.createDynamicsCompressor();cp.threshold.value=-9;cp.knee.value=8;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.14;cp.connect(G1(.52,ws));
- mg=G1(1,cp);bajoF=G1(1,cp);bajoM=G1(1,cp);mu=G1(.72,bajoM);const gr=G1(1,cp);
+ mg=G1(1,cp);bajoF=G1(1,cp);bajoM=G1(1,cp);mu=G1(NIVM.menu,bajoM);nivM='menu';const gr=G1(1,cp);
  rv=ac.createConvolver();rv.connect(G1(1,cp));sala(.7,.5);mg.connect(G1(.16,rv));gr.connect(G1(.42,rv));mu.connect(G1(.14,rv));
  /* cinco posiciones fijas de izquierda a derecha por salida: así una voz no necesita su propio paneo */
  buses=[bajoF,mg,gr].map(s=>[-.6,-.3,0,.3,.6].map(p=>{if(!p||!ac.createStereoPanner)return s;const z=ac.createStereoPanner();z.pan.value=p;z.connect(s);return z}));
@@ -254,6 +257,8 @@ function snd(k,v,x){if(!ac||document.hidden)return;if(k==='win'||k==='lose'||k==
  else if(k==='boom')voz(v===3||v===undefined&&popM>4&&t-(lastS.mecha??-9)<.4?'traca':v===1?'mina':'boom',{r:w,x});
  else if(k==='carta')voz('carta'+('crlp'.includes(v)&&v?v:'c'));
  else if(k==='cofre'||k==='tension')voz(k+clamp(Number.isFinite(v)?v|0:1,0,3));
+ /* legendarias y prismáticas: el golpe de siempre y, detrás, la voz de esa carta en grave. Cada una se reconoce de oído */
+ else if(k==='epica'){voz('epica',{x});if(VOZ[v])voz('voz:'+v,{r:.8,z:.3,v:.9,x})}
  else if(k==='copas')voz(v<0?'copasm':'copas');
  else if(k==='last')v===0||voz('last',{r:2**(([0,7,4,2][v]||0)/12),v:v<4?1.2:.9});
  else if(FX[k])voz(k,{r:FX[k][4]?.t?1:w,v:CAT[FX[k][0]].p<4?a:1,x})}
@@ -348,7 +353,7 @@ function paso(z,n,i,t){const c=can,F=c.f,s=z.s*(F?.88:1),up=F?2:0,nf=F?n-F.n:0,r
  else if((n>28||m>=4)&&i%2===0&&x==='.'&&!z.menu&&Math.random()<.09)toca(z.ai,.3,t,q(ch+pick([7,9,11])+(z.r<48?7:0)-(z.r>60?7:0)),.2,1)}
 const h12=(z,g)=>gradoM(z,g)+(z.ol||0)>76;
 /* La llama el bucle del juego en partida y un temporizador el resto del tiempo */
-function music(){if(!ac)return;const enP=mode==='play'&&G,q=!P.set.mus||document.hidden?null:mode==='menu'?'menu':enP?G.pre>0?null:'p'+G.gid:null,z=mode==='menu'?MENU:SONG[ctx?.ws||0]||SONG[0];
+function music(){if(!ac)return;const enP=mode==='play'&&G;musNivel(!enP||G.over!==null?'menu':G.left<=10&&G.pre<=0?'final':G.dbl?'doble':'juego');const q=!P.set.mus||document.hidden?null:mode==='menu'?'menu':enP?G.pre>0?null:'p'+G.gid:null,z=mode==='menu'?MENU:SONG[ctx?.ws||0]||SONG[0];
  const pr=mode==='menu'?'menu':enP?'p'+G.gid:null;if(pr&&pr!==preparado){preparado=pr;prepara()}
  if(!q){if(can?.on){can.on=0;calla2()}return}
  if(!can?.on||can.id!==q){if(!hecho['ins:'+z.bi]||!hecho['ins:'+z.l])return;arranca(q,z)}

@@ -16,7 +16,7 @@ const sueltoDe=d=>{const g=(d.gem||0)+(d.cofre!=null?COFRES[d.cofre].precio:0),p
 const premioL=d=>`<div class="bot">${d.asp?`<div class="bt gr2"><canvas width="240" height="200" data-sk="${d.asp}"></canvas><b>${aspDe(d.asp).n}</b></div>`:''}${d.gem?`<div class="bt">${avc('gema',0,'',170,140)}<b>${fmt(d.gem)}</b></div>`:''}${d.cofre!=null?`<div class="bt">${avc('cofre'+d.cofre,0,'',170,140)}<b>${COFRES[d.cofre].n}</b></div>`:''}${d.com?`<div class="bt"><span class="cmd gr"></span><b>×${d.com}</b></div>`:''}</div>`;
 /* ---- cuándo salen ---- El de bienvenida, tras la tercera victoria y durante 72 horas. El de arena, al llegar a una nueva, 48 horas */
 function ofertaV(){if(Pagos.cerrada)return null;const h=Date.now();
- if(!P.bv&&P.wins>=3){P.bv={t:h,ya:0,v:0};save()}
+ if(!P.bv&&P.wins>=5){P.bv={t:h,ya:0,v:0};save()}
  if(P.bv&&!P.bv.ya&&h-P.bv.t<BVH*HORAO)return{l:loteDe('pack_bienvenida'),r:P.bv,f:P.bv.t+BVH*HORAO,ti:'Solo una vez por jugador'};
  const a=arenaDe(P.top);if(!P.oa)P.oa={a,t:0,ya:1,v:1};if(a>P.oa.a){P.oa={a,t:h,ya:0,v:0};save()}
  if(!P.oa.ya&&h-P.oa.t<48*HORAO)return{l:loteDe('pack_arena'),r:P.oa,f:P.oa.t+48*HORAO,ti:`Has llegado a ${ARENAS[a].n}`};return null}
@@ -27,8 +27,10 @@ function ofertaSheet(){const o=ofertaV();if(!o)return;const l=o.l,s=sueltoDe(l.d
  $('ocp').onclick=()=>compraLote(l)}
 async function compraLote(l,luego){if(!await Pagos.comprar(l.id,()=>compraPrueba(l)))return;daLote(l);snd('level');marcoPon();V.aspectos(misAsp());const c=l.da.cofre,y=()=>{tab(cur);luego?.()};
  modal(`<h2>¡Todo tuyo!</h2>${l.da.pase?'<p>El camino dorado ya está abierto. Puedes cobrar también los pasos que ya tenías.</p>':premioL(l.da)}<button class="gold go" id="ok">${c!=null?'Abrir el cofre':'¡Bien!'}</button>`,{fix:1});pintaAsp($('modal'));$('ok').onclick=()=>{close();if(c!=null)abrir(c,arenaDe(P.tro),y);else y()}}
-/* se enseña sola una vez, al volver a la portada; después queda el botón */
-function ofertaAsoma(){const o=ofertaV();if(o&&!o.r.v&&!evoG())setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))ofertaSheet()},900)}
+/* se enseña sola una vez; después queda el botón */
+/* nunca al abrir el juego: solo al volver a la portada después de ganar */
+let ofGana=false;
+function ofertaAsoma(){const g=ofGana;ofGana=false;const o=g?ofertaV():null;if(o&&!o.r.v&&!evoG())setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))ofertaSheet()},900)}
 
 /* ---- Pase de temporada: un segundo premio en cada paso. Todo es para presumir o para ir más rápido, nada pega más fuerte ---- */
 const TP=Array.from({length:TEN},(_,i)=>{const n=i+1;return n===1?{asp:'gigante_aurora'}:n===30?{asp:'dragon_aurora'}:n===15?{asp:'marco_aurora'}:n%10===0?{cofre:3}:n%5===0?{cofre:2}:n%3===0?{com:2}:n%2===0?{gem:25}:{mon:200+n*15}});

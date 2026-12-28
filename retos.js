@@ -52,11 +52,16 @@ function camTemp(){temporada();const x=P.te.x,p=tePaso(),q=x>=TEP*TEN?0:TEP-x%TE
  S.querySelectorAll('[data-te]').forEach(b=>b.onclick=()=>{const i=+b.dataset.te,pa=b.dataset.pa==='1',z=(pa?TP:TE)[i],H=pa?P.te.cp=P.te.cp||[]:P.te.c;if(i>=tePaso()||pa&&!P.te.pa||H.includes(i))return;H.push(i);if(z.cofre!=null){save();abrir(z.cofre,arenaDe(P.top),()=>{tab(cur);camTemp()});return}if(z.ink)daTinta();else if(pa)daTP(z);else daP(z);marcoPon();V.aspectos(misAsp());snd(z.ink||z.asp?'level':'buy');save();tab(cur);camTemp()})}
 const retosCab=()=>`${rachaH()}<button class="banner tmb" id="tmb">${avc('bandera',0,'bn',220)}<span><b>Temporada</b><small>Paso ${tePaso()} de ${TEN}</small></span><em>${teN()+tpN()?`Cobrar ${teN()+tpN()}`:'Ver'}</em></button>`;
 
+/* La maestría sube en todos los modos. Con mazo prestado (evento, último en pie) solo cuentan las cartas que ya tienes. maU: lo jugado en la última partida, para enseñarlo al final */
+let maU={};
+function maSuma(c,gana){const pr=c.type==='ev'||c.type==='su';maU=jugP;jugP={};for(const k in maU){if(pr&&!P.own.includes(k))continue;const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=maU[k];if(!pr&&k===estDe())a[1]+=Math.floor(maU[k]/CADA);if(pr&&gana){const u=P.use[k]=P.use[k]||[0,0];u[0]++;u[1]++}}}
+/* la carta jugada a la que menos le falta para su siguiente paso */
+function maFinH(){let m=null;for(const k in maU){const n=maC(k),q=MA[n];if(!q||!P.own.includes(k))continue;const v=Math.min(q.n,q.v(k)),r=v/q.n;if(!m||r>m.r)m={k,r,v,q}}if(!m)return'';const ya=m.r>=1;return`<div class="maf ${ya?'ya':''}">${avc(m.k,0,'',90)}<span><b>Maestría de ${CARDS[m.k].n}</b>${ya?'<small>¡Paso listo! Cóbralo en su ficha</small>':`<small>${m.q.t(m.q.n)}</small>`}<i><u style="width:${m.r*100}%"></u></i></span><em>${m.v}/${m.q.n}</em></div>`}
 /* ---- Al acabar una partida ---- */
 let jugP={};
 const apuntaJ=k=>{if(P.set.vib)try{navigator.vibrate?.(k==="bomba"||k==="traca"||k==="dragon"?22:10)}catch{}jugP[k]=(jugP[k]||0)+1};
 function retosFin(c,w,nada){const r={mon:0,lines:[],h:''};if(nada||c.type==='2p')return r;temporada();
- if(c.type!=='ev')for(const k in jugP){const a=P.ma[k]=P.ma[k]||[0,0,0];a[0]+=jugP[k];if(k===estDe())a[1]+=Math.floor(jugP[k]/CADA)}jugP={};
+ maSuma(c,w===0);
  const p0=tePaso();P.te.x+=w===0?3:1;if(tePaso()>p0)r.h=`Temporada: ya estás en el paso ${tePaso()}`;
  const q=racha();if(q){r.mon+=q.mon;r.lines.push([P.ra.n===1?'Primera partida del día':`${P.ra.n} días seguidos`,q.mon]);const ex=[q.com&&'un comodín',q.gem&&q.gem+' gemas'].filter(Boolean).join(' y ');if(ex)r.h=`¡${P.ra.n} días seguidos! Ganas ${ex}`;else if(q.sal)r.h=`Un escudo ha salvado tu racha de ${P.ra.n} días`}
  return r}

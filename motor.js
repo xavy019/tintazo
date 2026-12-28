@@ -130,7 +130,7 @@ function reac(e,d){if(G.sinR)return d;const o=1-e.o,di=i=>{if(!MEN){G.rx=G.rx||[
  if(e.moj>0&&estalla2(DK,1)){e.moj=0;di(1);let n=0;for(const z of G.en)if(n<2&&z!==e&&z.o===e.o&&z.moj>0&&!z.dead&&Math.hypot(z.x-e.x,z.y-e.y)<4){n++;z.moj=0;hurt(z,RP[1]);G.fx.push({zap:1,x:e.x,y:e.y,x2:z.x,y2:z.y,l:.28,o})}return d+RP[1]}
  if(moja(DK)){e.moj=MOJA}return d}
 const RP=[1.45,16,3,18];
-function hurt(e,d,yo){if(e.dead||!yo&&hondo(e))return;if(!yo)d=reac(e,d);if(e.dead)return;if(e.k==='hueso'&&e.hp-d<=0&&!e.re&&!(e.born>0)){e.re=1;e.hp=e.max*.8;e.born=1.7;e.caido=1;if(!MEN)splat(e.x,e.y,e.o,8,3);ev('die');return}if(e.caido&&e.born>0)return;e.hp-=d;if(!yo)e.rd=(e.rd||0)+d;e.hit=.1;if(e.hp<=0){e.dead=1;if(e.o===1){if(e.fly)G.vd=(G.vd||0)+1;if(e.b&&e.k!=='huevo'&&e.k!=='mina')G.bd=(G.bd||0)+1}splat(e.x,e.y,e.o,14);if(e.k==='pulpo')blot(e.x,e.y,2.7,e.o);if(e.k==='gelatina'){blot(e.x,e.y,1.3,e.o);for(let j=0;j<(e.br?5:3);j++)gelita(e,j*2.1)}if(e.evo&&e.k==='brocha')blot(e.x,e.y,1.25,e.o);if(G.caos&&G.pl[e.q]?.cx?.includes('caidos'))blot(e.x,e.y,e.k==='brocha'||e.k==='muro'||e.k==='hueso'?1.5:2.8,e.o);if(e.k!=='brocha'){for(let i=0;i<9;i++){const a=rnd(0,TAU),v=rnd(1.5,4.5);G.fx.push({chip:1,x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.7),r:rnd(.09,.2),o:e.o,c:i%3})}G.fx.push({ring:1,x:e.x,y:e.y,r:e.r*2.6,l:.3,o:e.o});if(e.r>.5)G.shake=Math.max(G.shake,.1);ev('break')}else ev('die');
+function hurt(e,d,yo){if(e.dead||!yo&&hondo(e))return;if(!yo)d=reac(e,d);if(e.dead)return;if(e.k==='hueso'&&e.hp-d<=0&&!e.re&&!(e.born>0)){e.re=1;e.hp=e.max*.8;e.born=1.7;e.caido=1;if(!MEN)splat(e.x,e.y,e.o,8,3);ev('die');return}if(e.caido&&e.born>0)return;e.hp-=d;if(!yo){e.rd=(e.rd||0)+d;e.hit=.1}/* gastarse al pintar no es un golpe: no destella */if(e.hp<=0){e.dead=1;if(e.o===1){if(e.fly)G.vd=(G.vd||0)+1;if(e.b&&e.k!=='huevo'&&e.k!=='mina')G.bd=(G.bd||0)+1}splat(e.x,e.y,e.o,14);if(e.k==='pulpo')blot(e.x,e.y,2.7,e.o);if(e.k==='gelatina'){blot(e.x,e.y,1.3,e.o);for(let j=0;j<(e.br?5:3);j++)gelita(e,j*2.1)}if(e.evo&&e.k==='brocha')blot(e.x,e.y,1.25,e.o);if(G.caos&&G.pl[e.q]?.cx?.includes('caidos'))blot(e.x,e.y,e.k==='brocha'||e.k==='muro'||e.k==='hueso'?1.5:2.8,e.o);if(e.k!=='brocha'){for(let i=0;i<9;i++){const a=rnd(0,TAU),v=rnd(1.5,4.5);G.fx.push({chip:1,x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.7),r:rnd(.09,.2),o:e.o,c:i%3})}G.fx.push({ring:1,x:e.x,y:e.y,r:e.r*2.6,l:.3,o:e.o});if(e.r>.5)G.shake=Math.max(G.shake,.1);ev('break')}else ev('die');
  if(e.k==='mina'){boom(e);return}
  if(e.k==='fenix'&&(e.re||0)<(e.br?2:1)){add('huevo',clamp(e.x,.5,C-.5),clamp(e.y,.5,R-.5),e.o,{q:e.q,f:1,r:.5,hp:46*e.f,gf:e.f,gr:(e.re||0)+1,br:e.br,life:4.5,ml:4.5,b:1,aim:0});ev('land')}
  if(e.b)for(const[a,b]of[[-.25,-.25],[.25,-.25],[-.25,.25],[.25,.25]]){const x=e.x+a,y=e.y+b;if(own(x,y)!==e.o)continue;const i=ix(x,y);G.tl[i]=1-e.o;G.fl[i]=0;G.n[1-e.o]++;G.n[e.o]--;G.dirty=1}}}
@@ -201,7 +201,7 @@ function walk(e,v,dt,dmg,rate){
  if(!e.p||!e.p.length)return;const g=e.p[0],dx=g[0]-e.x,dy=g[1]-e.y,d=Math.hypot(dx,dy);if(d<.12){e.p.shift();return}
  const b=bAt(e.x+dx/d*.6,e.y+dy/d*.6);if(b&&b.o!==e.o&&b.k!=='mina'){if(e.cd<=0){e.cd=rate;hurt(b,dmg*e.f);e.kick=.15}return}
  e.x+=dx/d*v*dt;e.y+=dy/d*v*dt}
-function fight(e,z,v,dt,dmg,rate){const d=Math.hypot(z.x-e.x,z.y-e.y);if(d>z.r+e.r+.15){const nx=e.x+(z.x-e.x)/d*v*dt,ny=e.y+(z.y-e.y)/d*v*dt;if(!e.fly&&own(nx,ny)===2)return false;e.x=nx;e.y=ny}else if(e.cd<=0){e.cd=rate;hurt(z,dmg*e.f);e.kick=.15}return true}
+function fight(e,z,v,dt,dmg,rate){const d=Math.hypot(z.x-e.x,z.y-e.y);if(d>z.r+e.r+.15){/* con un muro en medio lo rodea un rato, en vez de quedarse yendo y viniendo */if(e.rod>0){e.rod-=dt;return false}const nx=e.x+(z.x-e.x)/d*v*dt,ny=e.y+(z.y-e.y)/d*v*dt;if(!e.fly&&own(nx,ny)===2){e.rod=1.3;return false}e.x=nx;e.y=ny}else if(e.cd<=0){e.cd=rate;hurt(z,dmg*e.f);e.kick=.15}return true}
 function beam(e){const dx=e.aim,dy=e.aim?0:dirY(e.o);let q=.75,n=9;for(;n>0;q+=.5){const x=e.x+dx*q,y=e.y+dy*q,w=own(x,y);if(w<0||w===2)break;const b=bAt(x,y);if(b&&b.o!==e.o&&b.lz!==e.t){b.lz=e.t;hurt(b,45*e.f);n-=3}for(const j of[-.25,.25])if(flip(x+(dx?0:j),y+(dx?j:0),e.o))n-=1/SS}
  const x2=e.x+dx*q,y2=e.y+dy*q;for(const z of G.en)if(z.o!==e.o&&!z.b&&!z.dead){const u=(z.x-e.x)*dx+(z.y-e.y)*dy,l=Math.abs((z.x-e.x)*dy)+Math.abs((z.y-e.y)*dx);if(u>0&&u<q&&l<.5+z.r)hurt(z,46*e.f)}
  G.fx.push({beam:1,x:e.x,y:e.y,x2,y2,l:.3,o:e.o});ev('laser')}
@@ -294,6 +294,8 @@ function regla(){if(G.mod==='oleada'){G.rt=9;const x=rnd(1.5,C-1.5);for(const o 
  G.rt=11;const o=G.n[0]<=G.n[1]?0:1,x=rnd(2.5,C-2.5),y=o?rnd(R*.45,R-4):rnd(4,R*.55);for(let j=0;j<11;j++){const a=rnd(0,TAU),r=Math.sqrt(Math.random())*3;G.sp.push({k:'gota',o,q:o,f:1,x:x+Math.cos(a)*r,y:y+Math.sin(a)*r,t:.5+j*.11})}}
 const wells=o=>G.w.reduce((s,[x,y])=>s+(own(x,y)===o?1:0),0);
 function fxStep(dt){if(MEN){G.fx.length=0;return}G.shake=Math.max(0,G.shake-dt);for(const f of G.fx){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.l>0);for(let i=0;i<G.fl.length;i++)if(G.fl[i]<9)G.fl[i]+=dt}
+/* las tropas de a pie del mismo bando se hacen sitio: se empujan un poco hasta no pisarse */
+function aparta(dt){const L=G.en.filter(e=>!e.b&&!e.fly&&!e.dead&&!(e.born>0)&&!(e.frz>0)),v=.9*dt;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.o!==b.o)continue;const q=a.r+b.r+.16;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=q)continue;if(d<.02){dx=i&1?1:-1;dy=.2;d=1}const m=Math.min(v,(q-d)/2)/d;for(const[e,s]of[[a,-m],[b,m]]){const x=e.x+dx*s,y=e.y+dy*s;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2&&!bAt(x,y)){e.x=x;e.y=y}}}}
 /* Bolas de pintura: vuelan bajas, rebotan en bandas y piedra, cruzan tu color sin gastarse y estallan en la primera casilla rival.
    Un portal tuyo las duplica una vez. h y vh son la altura del bote (solo se ve, no cambia la regla). */
 const TOPE_B=110;
@@ -319,6 +321,7 @@ function sim(dt){
  if(G.boss){const b0=G.bt;G.bt-=dt;if(b0>2&&G.bt<=2)ev('boss',POW[G.boss][0]);if(G.bt<=0){G.bt=G.boss==='tuerca'||G.boss==='nube'?22:27;power(G.boss)}G.rage=Math.max(0,G.rage-dt)}
  if(G.cg)polvora(dt);if(G.gy.length)geiseres(dt);if(G.cm)for(const e of G.en)if(!e.b&&!e.fly&&!e.dead&&!(e.born>0)){const f=enCinta(e.x,e.y);if(f){const x=e.x+f[0]*CINTA*dt,y=e.y+f[1]*CINTA*dt;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2){e.x=x;e.y=y;e.p=null}}}
  for(const e of[...G.en])if(!e.dead){DE=e.q;DK=e.k;if(e.moj>0)e.moj-=dt;ent(e,dt);if(G.mod==='prisa'&&!e.b&&!e.dead)ent(e,dt*.6);if(G.rage>0&&e.o&&e.b&&!e.dead){e.life+=dt;ent(e,dt)}}
+ aparta(dt);
  for(const e of G.en)if(e.fly){if(e._lx!==undefined){e._vx=(e.x-e._lx)/dt;e._vy=(e.y-e._ly)/dt}e._lx=e.x;e._ly=e.y}
  const por=G.en.filter(e=>e.k==='portal');for(const s of G.sh){s.t+=dt;if(s.dead)continue;DE=s.q;DK=s.ok;if(s.b){rueda(s,dt,por);continue}s.x+=s.vx*dt;s.y+=s.vy*dt;
   if(s.z!==undefined){const h=G.en.find(e=>e.i===s.z&&!e.dead);if(h){s.gx=h.x;s.gy=h.y}const dx=s.gx-s.x,dy=s.gy-s.y,q=Math.hypot(dx,dy);if(q<.4||s.t>2.5){s.x=s.gx;s.y=s.gy;s.dead=1;if(h)hurt(h,s.d);cuadro(s.x,s.y,s.o);splat(s.x,s.y,s.o,10,4);G.fx.push({ring:1,x:s.x,y:s.y,r:1.1,l:.25,o:s.o});ev('hit')}else{s.vx=dx/q*8.5;s.vy=dy/q*8.5}continue}
@@ -435,4 +438,6 @@ function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.
    if(e.k==='peonza'){const a=rnd(0,TAU);e.vx=Math.cos(a)*5;e.vy=Math.sin(a)*5}e.p=e.g=null;delete e.hs}
  for(const s of g.sh){s.t=0;if(s.b){s.d=4;s.r=.3}else{s.d=14;s.p=1}}
  for(const p of g.duos?g.pl:[g.pl[0]])p.q=[p.q[0],...p.mazo.filter(k=>!p.hand.includes(k)&&k!==p.q[0])].slice(0,DECK-HAND);g.id=id;g.over=null;g.rage=0;g.bt=17}
-if(typeof module!=='undefined')module.exports={REA,RP,caosDa,C,R,S,CW,NC,RZ,ART_K,UN,lado,CARDS,KEYS,START,MAPS,BRAIN,VER,newG,sim,enc,dec,viewStep,toma,add,play,turn,shuf,oido,bastiones,mios,BRAVA,CADA,set:g=>G=g,get:()=>G};
+/* partida entera entre máquinas, sin sonido ni dibujo. Devuelve el % de campo del asiento 0 */
+function duelaMudo(o){const real=G,e0=ev,d0=DE,k0=DK;ev=()=>{};MEN=true;try{G=newG(o);G.pre=0;let n=0;while(G.over===null&&n++<4000)sim(1/20);return Math.round(G.n[0]/G.N*100)}finally{G=real;ev=e0;MEN=false;DE=d0;DK=k0}}
+if(typeof module!=='undefined')module.exports={duelaMudo,REA,RP,caosDa,C,R,S,CW,NC,RZ,ART_K,UN,lado,CARDS,KEYS,START,MAPS,BRAIN,VER,newG,sim,enc,dec,viewStep,toma,add,play,turn,shuf,oido,bastiones,mios,BRAVA,CADA,set:g=>G=g,get:()=>G};

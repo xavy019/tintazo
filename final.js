@@ -1,0 +1,13 @@
+/* ================= Final de partida =================
+   Lo que importa, a la vista: tu mejor carta celebrándolo, el reparto del campo y los premios. Lo demás (racha, maestría, desglose) va en «Ver detalles». */
+const fesMancha=c=>{const n=22,L=Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2,r=i%2?60+(i*7%11):82+(i*13%17);return[150+Math.cos(a)*r*1.5,100+Math.sin(a)*r]}),md=(p,q)=>`${((p[0]+q[0])/2).toFixed(1)} ${((p[1]+q[1])/2).toFixed(1)}`;let d='M'+md(L[n-1],L[0]);L.forEach((p,i)=>{d+=`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${md(p,L[(i+1)%n])}`});return`<svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="${d}Z" fill="#fff"/><g fill="#fff"><circle cx="66" cy="52" r="11"/><circle cx="236" cy="142" r="14"/><circle cx="224" cy="44" r="7"/><circle cx="84" cy="156" r="7"/></g></svg>`};
+function finFiesta(c,r){const S=$('modal').querySelector('.sheet'),q=s=>S.querySelector(s);if(!S||!q('#res'))return;S.classList.add('fiesta',r.w===2?'emp':r.win?'gana':'pier');S.style.setProperty('--f1',COL[r.w===1?1:0].m);S.style.setProperty('--f2',COL[r.w===1?1:0].e||COL[r.w===1?1:0].m);
+ const k=mejorDe(0),kk=k&&CARDS[k[0]]?k[0]:null,u=kk||(r.win?'trofeo':null),R=q('#res');
+ if(u)R.insertAdjacentHTML('beforebegin',`<div class="fes ${r.win?'':'no'}">${fesMancha(r.w===1?COL[1]:COL[0])}${avc(u,0,'',520,420)}${kk?`<b>${CARDS[kk].n}: ${k[1]} % de tu pintura</b>`:''}</div>`);
+ R.insertAdjacentHTML('afterend',`<div class="rep2" style="--re:${COL[1].m}" aria-hidden="true"><i style="width:${r.a}%"></i></div>`);
+ const T=[`<div>${avc('moneda',0,'',150,126)}<b>+${r.gain}</b><small>Monedas</small></div>`];if(r.rk)T.push(`<div class="${r.tr<0?'men':''}">${avc('trofeo',0,'',150,126)}<b>${r.tr>0?'+':r.tr<0?'−':''}${Math.abs(r.tr)}</b><small>${r.sube?'¡Nueva arena!':fmt(P.tro)+' copas'}</small></div>`);if(r.cof!=null)T.push(`<div>${avc('cofre'+r.cof,0,'',150,126)}<b>Cofre</b><small>${COFRES[r.cof].n.replace('Cofre ','')}</small></div>`);if(r.gem)T.push(`<div>${avc('gema',0,'',150,126)}<b>+${r.gem}</b><small>Gemas</small></div>`);
+ const pre=document.createElement('div');pre.className='pre3';pre.innerHTML=T.join('');q('.rep2').after(pre);
+ /* al cajón de detalles, en este orden */
+ const D=document.createElement('details');D.className='det';D.innerHTML='<summary>Ver detalles</summary><div></div>';const X=D.lastChild,L=[...S.children].filter(e=>e.matches('dl,.dorr,.maf,.mvp')||e.matches('p')&&e.textContent.startsWith('Tu mejor momento'));for(const e of L){if(e.matches('.mvp')){e.remove();continue}X.append(e)}
+ for(const e of S.querySelectorAll('.cpr,.cofg'))if(e.matches('.cpr')&&r.rk||e.matches('.cofg')&&r.cof!=null)e.remove();
+ S.querySelector('.row').before(D);paint(S)}
