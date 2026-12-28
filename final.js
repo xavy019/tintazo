@@ -6,7 +6,7 @@ function finFiesta(c,r){const S=$('modal').querySelector('.sheet'),q=s=>S.queryS
  if(u)R.insertAdjacentHTML('beforebegin',`<div class="fes ${r.win?'':'no'}">${fesMancha(r.w===1?COL[1]:COL[0])}${avc(u,0,'',520,420)}${kk?`<b>${CARDS[kk].n}: ${k[1]} % de tu pintura</b>`:''}</div>`);
  R.insertAdjacentHTML('afterend',`<div class="rep2" style="--re:${COL[1].m}" aria-hidden="true"><i style="width:${r.a}%"></i></div>`);
  const T=[`<div>${avc('moneda',0,'',150,126)}<b>+${r.gain}</b><small>Monedas</small></div>`];if(r.rk)T.push(`<div class="${r.tr<0?'men':''}">${avc('trofeo',0,'',150,126)}<b>${r.tr>0?'+':r.tr<0?'−':''}${Math.abs(r.tr)}</b><small>${r.sube?'¡Nueva arena!':fmt(P.tro)+' copas'}</small></div>`);if(r.cof!=null)T.push(`<div>${avc('cofre'+r.cof,0,'',150,126)}<b>Cofre</b><small>${COFRES[r.cof].n.replace('Cofre ','')}</small></div>`);if(r.gem)T.push(`<div>${avc('gema',0,'',150,126)}<b>+${r.gem}</b><small>Gemas</small></div>`);
- const pre=document.createElement('div');pre.className='pre3';pre.innerHTML=T.join('');q('.rep2').after(pre);
+ const pre=document.createElement('div');pre.className='pre3';pre.innerHTML=T.join('');q('.rep2').after(pre);if(q('.ser'))q('.rep2').after(q('.ser'));
  /* al cajón de detalles, en este orden */
  const D=document.createElement('details');D.className='det';D.innerHTML='<summary>Ver detalles</summary><div></div>';const X=D.lastChild,L=[...S.children].filter(e=>e.matches('dl,.dorr,.maf,.mvp')||e.matches('p')&&e.textContent.startsWith('Tu mejor momento'));for(const e of L){if(e.matches('.mvp')){e.remove();continue}X.append(e)}
  for(const e of S.querySelectorAll('.cpr,.cofg'))if(e.matches('.cpr')&&r.rk||e.matches('.cofg')&&r.cof!=null)e.remove();

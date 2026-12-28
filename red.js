@@ -12,12 +12,12 @@ const CAIDA=8,CALLADO=10;             // segundos: alguien que ha salido de la s
 function parejas(L){const o=[...L].sort((x,y)=>x.t-y.t||(x.c<y.c?-1:1)),R=[],g=new Map();for(const z of o){const q=g.get(z.a);if(q){R.push([q,z,1]);g.delete(z.a)}else g.set(z.a,z)}
  const s=o.filter(z=>g.get(z.a)===z);for(let i=0;i+1<s.length;i+=2)R.push([s[i],s[i+1],0]);return R}
 const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',rk:0,par:0,tk:0,foe:null,foeId:'',gone:false,fuera:0,callado:0,recon:false,acts:[],n:0,seen:0,tc:-1,t:0,lat:0,kn:0,mia:null,suya:null,
- async init(){if(this.room||this.abre)return;this.abre=true;try{const m=await Conexion.abrir();if(m){this.room=m;this.int=0;m.onPeers(()=>{if($('nets'))this.list()},()=>{if(this.room!==m)return;this.room=null;if($('nets'))this.list();/* el servidor propio ya se reconecta solo; si cierra es para siempre */if(Conexion.tipo==='servidor')return;Conexion._p=null;this.reabre()})}else if(this.int)this.reabre()}catch{if(this.int)this.reabre()}finally{this.abre=false}},
+ async init(){if(this.room||this.abre)return;this.abre=true;try{const m=await Conexion.abrir();if(m){this.room=m;this.int=0;rvPresenta();m.onPeers(()=>{if($('nets'))this.list();rvOye()},()=>{if(this.room!==m)return;this.room=null;if($('nets'))this.list();/* el servidor propio ya se reconecta solo; si cierra es para siempre */if(Conexion.tipo==='servidor')return;Conexion._p=null;this.reabre()})}else if(this.int)this.reabre()}catch{if(this.int)this.reabre()}finally{this.abre=false}},
  /* la sala central se ha cerrado: se vuelve a llamar cada vez más despacio */
  reabre(){this.int=Math.min(6,(this.int||0)+1);setTimeout(()=>this.init(),1500*this.int)},
- me(){const d=deck().length===DECK?deck():START,lv={};for(const k of d)lv[k]=lvOf(k);return{pv:VER,id:YO,nm:P.name,av:P.av,tro:P.tro,deck:d,lv,est:estDe(d),ev:evoT(estDe(d)),asp:misAsp()}},
+ me(){const d=deck().length===DECK?deck():START,lv={};for(const k of d)lv[k]=lvOf(k);return{pv:VER,id:YO,u:uidDe(),nm:P.name,av:P.av,tro:P.tro,deck:d,lv,est:estDe(d),ev:evoT(estDe(d)),asp:misAsp()}},
  clean(p){const d=Array.isArray(p.deck)?[...new Set(p.deck)].filter(k=>tiene(CARDS,k)):[],dk=d.length===DECK?d:START,lv={};for(const k of dk)lv[k]=clamp(Number.isFinite(+p.lv?.[k])?p.lv[k]|0:1,1,MAXL);
-  return{nm:(typeof p.nm==='string'&&p.nm.trim()||(this.modo==='coop'?'Compañero':'Rival')).slice(0,14),av:tiene(CARDS,p.av)?p.av:'canon',tro:clamp(p.tro|0,0,99999),deck:dk,lv,est:dk.includes(p.est)?p.est:dk[0],ev:p.ev===true,asp:limpiaAsp(p.asp)}},
+  return{nm:(typeof p.nm==='string'&&p.nm.trim()||(this.modo==='coop'?'Compañero':'Rival')).slice(0,14),av:tiene(CARDS,p.av)?p.av:'canon',tro:clamp(p.tro|0,0,99999),deck:dk,lv,est:dk.includes(p.est)?p.est:dk[0],ev:p.ev===true,asp:limpiaAsp(p.asp),u:uidOk(p.u)?p.u:''}},
  juega(){return!!(this.r||this.recon)&&!!ctx?.role&&mode==='play'},
  manda(p){try{return Promise.resolve(this.r?.presence(p)).catch(()=>{})}catch{return Promise.resolve()}},
  central(p){try{return Promise.resolve(this.room?.presence(p)).catch(()=>{})}catch{return Promise.resolve()}},
@@ -53,7 +53,7 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
   if(d.go!==yo){if(d.go&&!this.cola)this.aviso('Esa partida ya está completa.');return false}
   this.modo=d.m==='coop'?'coop':'duelo';this.peer=peer;this.foeId=String(d.id||'');this.foe=this.clean(d);return true},
  lee(d){
-  if(this.role==='g'&&Number.isInteger(d.par)&&d.par!==this.par&&d.st&&(!ctx||mode==='end')){this.par=d.par;this.tc=-1;this.a=aIdx(d.a);this.mia=this.suya=null;this.central({open:null,cola:null,q:null});
+  if(this.role==='g'&&Number.isInteger(d.par)&&d.par!==this.par&&d.st&&(!ctx||mode==='end')){this.par=d.par;this.tc=-1;this.a=aIdx(d.a);this.mia=this.suya=null;this.central({open:null,cola:null,q:null,reta:null});
    begin(this.modo==='coop'?{type:'coop',a:this.a,role:'g',ali:this.foe}:{type:'net',role:'g',rk:this.rk,foe:this.foe,map:tiene(MAPS,d.map)?d.map:'llano'})}
   if(Array.isArray(d.lst)&&d.lst[0]===this.par&&mode==='end'&&!this.suya){this.suya={a:aIdx(d.lst[1])};const e=$('esp');if(e&&!this.mia)e.textContent=this.foe.nm+' quiere seguir.';this.quizas();return}
   if(!this.juega()||!G)return;
@@ -63,7 +63,7 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
    if(Array.isArray(d.acts)){const s=ctx.type==='coop'?2:1;for(const a of d.acts.slice(-8)){if(!Array.isArray(a)||!Number.isInteger(a[0])||a[0]<=this.seen||!Array.isArray(a[1]))continue;this.seen=a[0];this.callado=0;const z=a[1];
     if(z[0]===1)turn(s,+z[1],+z[2]);else{const i=z[1]|0;if(i>=0&&i<HAND&&G.pl[s].hand[i]===KEYS[z[2]|0])play(s,i,+z[3],+z[4])}}}}
   else if(d.st&&d.par===this.par&&d.st.c>this.tc){this.tc=d.st.c;this.callado=0;if(Array.isArray(d.mv)&&d.mv[2]===this.par&&KEYS[d.mv[0]|0]&&Number.isFinite(d.mv[1]))G.mv=[KEYS[d.mv[0]|0],clamp(Math.round(d.mv[1]),1,100)];dec(d.st,G)}},
- start(){this.par++;this.mia=this.suya=null;SONQ.length=0;const co=this.modo==='coop',map=this.map=co?asalto(this.a).map:pick(this.rk?ARENAS[arenaDe(P.tro)].m:Object.keys(MAPS));this.central({open:null,cola:null,q:null});
+ start(){this.par++;this.mia=this.suya=null;SONQ.length=0;const co=this.modo==='coop',map=this.map=co?asalto(this.a).map:pick(this.rk?ARENAS[arenaDe(P.tro)].m:Object.keys(MAPS));this.central({open:null,cola:null,q:null,reta:null});
   begin(co?{type:'coop',a:this.a,role:'h',ali:this.foe}:{type:'net',role:'h',rk:this.rk,foe:this.foe,map});G.pre=4.7;this.callado=0;this.manda(this.foto())},
  foto(){return{go:this.peer,m:this.modo,a:this.a,map:this.map,par:this.par,lst:null,st:enc()}},
  act(a){this.acts=[...this.acts,[++this.n,a]].slice(-6);this.manda({acts:this.acts})},
@@ -97,7 +97,7 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
   if(!this.sigue()){this.sinPareja();return}$('esp').textContent=`Esperando a ${this.foe.nm}`;this.manda({lst:[this.par,a]});this.quizas()},
  quizas(){if(this.role!=='h'||!this.mia||!this.suya)return;this.a=Math.min(this.mia.a,this.suya.a);this.start()},
  sinPareja(){const e=$('esp');if(!e)return;e.textContent=`${this.foe?.nm||'La otra persona'} se ha ido.`;const b=$('espb');if(b&&this.modo==='coop'&&!b.firstChild){const z=document.createElement('button'),a=this.mia?.a??this.a;z.className='gold';z.textContent='Seguir con la máquina';z.onclick=()=>{this.leave();begin({type:'coop',a:Math.min(a,P.coA)})};b.append(z)}},
- async leave(){this.tk++;this.off.forEach(f=>{try{f()}catch{}});this.off=[];const r=this.r;Object.assign(this,{r:null,peer:null,gone:false,recon:false,cola:0,mia:null,suya:null});try{this.central({open:null,cola:null,q:null});await r?.leave()}catch{}}};
+ async leave(){this.tk++;this.off.forEach(f=>{try{f()}catch{}});this.off=[];const r=this.r;Object.assign(this,{r:null,peer:null,gone:false,recon:false,cola:0,mia:null,suya:null});try{this.central({open:null,cola:null,q:null,reta:null});await r?.leave()}catch{}}};
 /* ---- Cola ---- Cada persona abre su sala; quien va segundo en la pareja entra en la del primero. mirar() se llama cada medio segundo. */
 net.buscar=async function(modo='duelo',a=0){modo=modo==='coop'?'coop':'duelo';if(!this.room)throw Error('sin conexión');await this.leave();this.limpia(modo,modo==='coop'?aIdx(a):0,modo==='duelo'?1:0);this.cola=1;this.aq=this.a;const k=this.tk,t=Date.now();
  const abre=async()=>{await this.abreSala();await this.central({open:null,cola:{c:this.cod,t,v:VER,m:modo,a:this.a}});this.escucha()};await abre();let f=0,con='',sin=0,oc=false;
