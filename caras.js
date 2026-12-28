@@ -1,0 +1,44 @@
+/* ================= Caras: frases con dibujo =================
+   Una gota de tinta con catorce humores, dibujada aquí mismo. Se sueltan en la partida tocando tu retrato y salen del color de cada bando.
+   Por la red solo viaja 100 + su número en esta lista: no cambiar el orden, añadir siempre al final.
+   P.cr={o conseguidas con gemas o vídeos, e las cuatro puestas, v vídeos vistos} */
+const CARA=[
+ {k:'risa',n:'Me parto',a:'rie'},{k:'llora',n:'Qué pena',a:'llo'},{k:'enfado',n:'Echando humo',a:'tie'},{k:'guino',n:'Guiño',a:'sal'},
+ {k:'susto',n:'¡Ay, ay!',a:'tie',ok:()=>P.wins>=10,f:'Gana 10 partidas'},{k:'sueno',n:'Me duermo',a:'dor',ok:()=>P.wins>=25,f:'Gana 25 partidas'},{k:'fiesta',n:'Fiestón',a:'sal',ok:()=>(P.al?.p.length||0)>=3||P.al?.v>1,f:'Cobra 3 páginas del álbum'},
+ {k:'amor',n:'Con cariño',a:'lat',vi:3},{k:'gafas',n:'Ni sudo',a:'dor',g:60},{k:'fuego',n:'En llamas',a:'tie',g:90},{k:'hielo',n:'Helado',a:'tie',g:90},{k:'mecha',n:'Con mecha',a:'lat',g:120},{k:'rey',n:'Aquí mando yo',a:'dor',g:150},{k:'rico',n:'Forrado',a:'rie',g:200}];
+const crP=()=>{const c=P.cr;if(!c||!Array.isArray(c.o)||!Array.isArray(c.e))P.cr={o:[],e:['risa','llora','enfado','guino'],v:0};return P.cr},caDe=k=>CARA.find(z=>z.k===k),caMia=z=>!z.g&&!z.vi&&!z.ok||!!z.ok?.()||crP().o.includes(z.k),caPu=()=>crP().e.filter(k=>caDe(k)&&caMia(caDe(k))).slice(0,4);
+/* ---- dibujo ---- */
+const caSvg=(k,c)=>{const T='#1c2036',s=(d,w=5,col=T)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,f=(d,col,w=4)=>`<path d="${d}" fill="${col}" stroke="${T}" stroke-width="${w}" stroke-linejoin="round"/>`,o=(x,y,r,col='#fff',w=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" ${w?`stroke="${T}" stroke-width="${w}"`:''}/>`,
+ ojo=(x,y,r=10,dx=0,dy=1)=>o(x,y,r,'#fff',3.5)+o(x+dx,y+dy,r*.52,T,0)+o(x+dx-2,y+dy-2.5,r*.2,'#fff',0),lag=(x,y,z=1)=>f(`M${x} ${y-9*z}C${x+8*z} ${y+1*z} ${x+7*z} ${y+9*z} ${x} ${y+9*z}S${x-8*z} ${y+1*z} ${x} ${y-9*z}Z`,'#a8f0ff',3),
+ est=(x,y,R,col)=>f('M'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.48:R;return`${(x+Math.cos(a)*r).toFixed(1)} ${(y+Math.sin(a)*r).toFixed(1)}`}).join('L')+'Z',col,3),cor=(x,y,z)=>f(`M${x} ${y+11*z}C${x-19*z} ${y-2*z} ${x-9*z} ${y-15*z} ${x} ${y-5*z}C${x+9*z} ${y-15*z} ${x+19*z} ${y-2*z} ${x} ${y+11*z}Z`,'#ff3f6c',3),
+ boca=(d,l=1)=>f(d,'#6b1230')+(l?`<ellipse cx="50" cy="77" rx="9" ry="5" fill="#ff7a96"/>`:'');
+ const C=k==='hielo'?{m:'#8fdcff',l:'#e6faff',d:'#3f9fd8'}:k==='mecha'?{m:'#434a68',l:'#8b95ba',d:'#252a42'}:c,cu=k==='mecha'?'M50 20C76 20 90 38 90 58S74 94 50 94S10 78 10 58S24 20 50 20Z':'M53 7C56 22 88 38 88 62C88 82 72 94 50 94S12 82 12 62C12 40 42 30 53 7Z';
+ const D={risa:s('M24 54Q33 42 41 54')+s('M59 54Q67 42 76 54')+boca('M28 64H72Q70 88 50 88T28 64Z')+lag(16,66,1.1)+lag(84,66,1.1),
+  llora:ojo(35,53,11,0,3)+ojo(65,53,11,0,3)+s('M22 39L39 34',4.5)+s('M78 39L61 34',4.5)+s('M38 81Q50 69 62 81')+`<path d="M29 63V90M35 64V92M65 64V92M71 63V90" stroke="#a8f0ff" stroke-width="5" stroke-linecap="round"/>`,
+  enfado:ojo(35,57,9,2,1)+ojo(65,57,9,-2,1)+s('M21 41L43 51',7)+s('M79 41L57 51',7)+f('M31 75H69V86H31Z','#fff')+s('M41 75V86M50 75V86M59 75V86',3)+[[8,26],[91,26]].map(([x,y])=>o(x,y,7,'#fff',3)+o(x+(x>50?-7:7),y-9,5,'#fff',3)).join(''),
+  guino:ojo(34,54,11,1,1)+s('M57 55Q66 47 77 53',6)+boca('M31 67Q50 74 71 63Q70 85 52 86T31 67Z')+est(87,27,11,'#ffd23a'),
+  susto:ojo(33,52,14,0,0)+ojo(67,52,14,0,0)+f('M50 70C59 70 61 88 50 88S41 70 50 70Z','#6b1230')+lag(88,38,1)+lag(12,42,.8),
+  sueno:s('M24 55Q33 62 42 55')+s('M58 55Q67 62 76 55')+o(50,75,6,'#6b1230')+`<circle cx="66" cy="72" r="11" fill="#c8f6ffcc" stroke="${T}" stroke-width="3"/>`+s('M72 24H84L72 37H84',4.5,'#fff')+s('M88 7H96L88 16H96',3.5,'#fff'),
+  fiesta:f('M34 24L55 -2L68 27Z','#ff5ac8')+s('M42 15L62 14M37 22L66 22',3,'#ffe45c')+o(55,1,5,'#ffe45c',3)+s('M24 55Q33 43 41 55')+s('M59 55Q67 43 76 55')+boca('M31 66H69Q67 86 50 86T31 66Z')+[[8,20,'#ffe45c'],[88,18,'#7dffd0'],[94,42,'#ff8af0'],[6,46,'#8fe9ff']].map(([x,y,q])=>`<rect x="${x-3}" y="${y-3}" width="8" height="8" rx="1.5" fill="${q}" stroke="${T}" stroke-width="2.5" transform="rotate(${x*3} ${x} ${y})"/>`).join(''),
+  amor:cor(33,53,.95)+cor(67,53,.95)+boca('M34 69Q50 75 66 69Q64 85 50 85T34 69Z')+cor(88,20,.7)+cor(12,28,.5),
+  gafas:f('M15 45H85L81 60Q79 66 69 66T54 58L51 53H49L46 58Q42 66 31 66T19 60Z',T)+s('M25 51L33 59M63 51L71 59',4,'#8fe9ff')+s('M35 77Q54 85 67 72'),
+  fuego:ojo(35,58,9,2,1)+ojo(65,58,9,-2,1)+s('M22 43L42 51',6)+s('M78 43L58 51',6)+f('M29 71Q50 78 71 71Q68 88 50 88T29 71Z','#fff')+s('M40 74V85M50 75V88M60 74V85',3),
+  hielo:s('M24 48L38 55L24 61')+s('M76 48L62 55L76 61')+s('M31 77L38 72L44 79L50 72L56 79L62 72L69 77',4.5)+['M18 80L23 97L30 86','M70 87L77 97L82 79'].map(d=>f(d+'Z','#e6faff',3)).join('')+s('M20 36L30 30M70 30L78 38',4,'#fff'),
+  mecha:ojo(35,54,11,2,-3)+ojo(65,54,11,-2,-3)+s('M34 78Q50 66 66 78')+f('M41 12H59V23H41Z','#8b95ba')+s('M50 12C50 2 62 4 66 -1',4.5,'#d9a860')+est(70,-3,11,'#ffb02e'),
+  rey:f('M25 30L20 4L37 17L50 -2L63 17L80 4L75 30Z','#ffd23a')+o(50,20,4.5,'#ff3f6c',3)+s('M24 53H42',6)+s('M58 53H76',6)+o(35,58,4.5,T,0)+o(65,58,4.5,T,0)+s('M36 77Q56 82 65 70'),
+  rico:o(33,53,12,'#ffd23a')+o(67,53,12,'#ffd23a')+est(33,53,6.5,'#fff3b0')+est(67,53,6.5,'#fff3b0')+boca('M29 69H71Q69 88 50 88T29 69Z')+f('M40 69H60V74H40Z','#ffd23a',2.5)}[k];
+ const de=k==='fuego'?f('M16 60C0 40 14 30 12 12C24 18 26 26 30 28C30 10 44 4 48 -8C60 4 60 14 66 24C72 18 74 10 84 6C82 24 100 40 86 62Z','#ff7a1f')+f('M26 50C18 36 30 34 34 20C42 26 46 12 50 6C58 18 60 28 70 26C80 36 78 48 74 54Z','#ffd23a',0):'';
+ return`<svg viewBox="-6 -14 112 114" aria-hidden="true">${de}${f(cu,C.m,5)}<path d="M20 66C22 84 38 90 52 90C70 90 82 80 84 64C78 78 66 84 50 84S24 78 20 66Z" fill="${C.d}" opacity=".55"/><path d="M26 44C30 36 38 32 43 27" fill="none" stroke="${C.l}" stroke-width="7" stroke-linecap="round" opacity=".9"/>${D}</svg>`};
+const caH=(k,o=0,x='')=>`<span class="cara ca-${caDe(k).a} ${x}" role="img" aria-label="${caDe(k).n}">${caSvg(k,COL[o===1?1:0])}</span>`;
+/* ---- en la partida ---- */
+let caMudo=false;
+const caPanel=()=>`<div class="cap">${caPu().map(k=>`<button data-e="${100+CARA.findIndex(z=>z.k===k)}" aria-label="${caDe(k).n}">${caH(k)}</button>`).join('')}</div>`,caMudoB=()=>eqp(ctx)?'':`<button class="mud" data-mudo="1" aria-pressed="${caMudo}">${caMudo?'Volver a oír al rival':'Silenciar al rival'}</button>`;
+/* la máquina contesta con cara la mitad de las veces */
+const caMaq=i=>Math.random()<.5?100+({0:[0,3],1:[1,4],2:[3],3:[2,3]}[i]||[3])[Math.random()*({0:2,1:2,3:2}[i]||1)|0]:i;
+/* ---- colección ---- */
+function carasSheet(){const c=crP(),e=caPu();modal(`<h2>Tus caras</h2><p class="don">Llevas cuatro a cada partida. Toca tu retrato mientras juegas para soltarlas.</p><div class="cap pu">${[0,1,2,3].map(i=>e[i]?`<span>${caH(e[i])}</span>`:'<span></span>').join('')}</div><div class="cag">${CARA.map(z=>{const m=caMia(z),p=e.includes(z.k);return`<button data-ca="${z.k}" class="${p?'on':''} ${m?'':'no'}" aria-pressed="${p}">${caH(z.k)}<b>${z.n}</b><small>${m?p?'Puesta':'Poner':z.g?gem+z.g:z.vi?Pagos.cerrada?gem+60:`▶ ${c.v||0} de ${z.vi}`:z.f}</small></button>`}).join('')}</div>`,{cl:'lar'});
+ $('modal').querySelectorAll('[data-ca]').forEach(b=>b.onclick=()=>{const z=caDe(b.dataset.ca);snd('ui');if(!caMia(z))return caFicha(z);let L=caPu();if(L.includes(z.k)){if(L.length<2)return;L=L.filter(k=>k!==z.k)}else{if(L.length>3)L.shift();L.push(z.k)}c.e=L;save();const m=$('modal'),y=m.scrollTop;carasSheet();m.scrollTop=y})}
+function caFicha(z){const c=crP(),g=z.g||(z.vi&&Pagos.cerrada?60:0),vi=z.vi&&!Pagos.cerrada;modal(`<h2>${z.n}</h2>${caH(z.k,0,'xl')}${g?`<button class="gold go" id="cag" ${P.gem>=g?'':'disabled'}>${gem}${g}</button><small class="pw">Tienes ${fmt(P.gem)}. Es para siempre.</small>`:vi?`<button class="vd" id="cav" ${vidOk('cara')?'':'disabled'}>▶ Ver un vídeo</button><small class="pw">Llevas ${c.v||0} de ${z.vi}. ${vidOk('cara')?'Uno al día.':'Mañana, otro.'}</small>`:`<p>${z.f}</p>`}<button id="cab">Volver</button>`);
+ const da=()=>{if(!c.o.includes(z.k))c.o.push(z.k);const L=caPu().filter(k=>k!==z.k);if(L.length>3)L.shift();c.e=[...L,z.k];save();snd('level');head();carasSheet();Brillo.en($('modal').querySelector('.pu'),(x,y)=>Brillo.estalla(x,y,['#ffe45c','#ffffff',COL[0].l],24,.6,5))};
+ $('cab').onclick=carasSheet;if($('cag'))$('cag').onclick=()=>{if(caMia(z)||P.gem<g)return;P.gem-=g;da()};if($('cav'))$('cav').onclick=async()=>{if(caMia(z)||!await vidPide('cara'))return;c.v=(c.v||0)+1;save();c.v>=z.vi?da():caFicha(z)}}
+const carasBn=()=>`<button class="banner cabn" id="cabn"><span class="bn">${caH('gafas')}</span><span><b>Caras</b><small>${CARA.filter(caMia).length} de ${CARA.length}. Para picar al rival</small></span><em>Ver</em></button>`;

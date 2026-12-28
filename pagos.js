@@ -22,7 +22,7 @@
        anuncio:async(motivo,{personal})=>({ok:true}),   // vídeo con premio, siempre voluntario
        intermedio:async({personal})=>{} }               // anuncio entre partidas: hoy no se usa
    Pasos en PUBLICAR.md. */
-const PACKS=[{id:'gemas_80',g:80,eur:'0,99 €',num:.99,mon:'EUR',n:'Puñado'},{id:'gemas_450',g:450,eur:'4,99 €',num:4.99,mon:'EUR',n:'Bote'},{id:'gemas_1000',g:1000,eur:'9,99 €',num:9.99,mon:'EUR',n:'Cubo'}];
+const PACKS=[{id:'gemas_80',g:80,eur:'0,99 €',num:.99,mon:'EUR',n:'Puñado'},{id:'gemas_450',g:450,eur:'4,99 €',num:4.99,mon:'EUR',n:'Bote'},{id:'gemas_1000',g:1000,eur:'9,99 €',num:9.99,mon:'EUR',n:'Cubo'},{id:'gemas_2200',g:2200,eur:'19,99 €',num:19.99,mon:'EUR',n:'Barril'},{id:'gemas_6000',g:6000,eur:'49,99 €',num:49.99,mon:'EUR',n:'Carro'},{id:'gemas_13000',g:13000,eur:'99,99 €',num:99.99,mon:'EUR',n:'Montaña'}];
 /* Se compran una vez y son para siempre. "Sin anuncios" quita los que saltan solos; los de premio siguen estando para quien los quiera */
 const UNICOS=[{id:'sin_anuncios',eur:'3,99 €',num:3.99,mon:'EUR',n:'Sin anuncios'}];
 const FALLOS={cancelada:'',ocupado:'',
@@ -37,16 +37,16 @@ const FALLOS={cancelada:'',ocupado:'',
  consentimiento:'No se han podido preparar los anuncios. Prueba más tarde.',
  desconocido:'Algo ha fallado. Si se te ha cobrado, lo tendrás al volver a abrir el juego.'};
 const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||window.Capacitor?.isNativePlatform?.()),ocupado:false,fallo:null,permiso:null,mias:new Set,
- TOPE:6,                       // vídeos con premio al día
+ TOPE:12,                      // vídeos con premio al día
  CADA:10*6e4,TOPEI:4,          // los que saltan solos, si algún día los hay: uno cada 10 minutos y 4 al día
  get prueba(){return!this.puente&&!this.app},
  get cerrada(){return!this.puente&&this.app},   // app sin pagos (así puede ser la primera versión): la tienda esconde euros y vídeos
  get sinAnuncios(){return this.mias.has('sin_anuncios')},
  get vendeSinAnuncios(){return!!this.puente?.intermedio&&!this.sinAnuncios},   // no se vende si no hay nada que quitar
  enEuros(g){const p=PACKS[0];return p.num?(Math.ceil(g/p.g*p.num*100-1e-6)/100).toLocaleString('es-ES',{style:'currency',currency:p.mon||'EUR'}):''},
- async cargar(){try{const q=await this.puente?.precios?.();if(q)for(const p of[...PACKS,...UNICOS]){const z=q[p.id];if(!z)continue;p.eur=z.txt||String(z);p.num=+z.num||0;p.mon=z.mon||'EUR'}}catch{}},
+ async cargar(){try{const q=await this.puente?.precios?.();if(q)for(const p of[...PACKS,...UNICOS,...LOTES]){const z=q[p.id];if(!z)continue;p.eur=z.txt||String(z);p.num=+z.num||0;p.mon=z.mon||'EUR'}}catch{}},
 
- async comprar(id,preguntar){const uno=UNICOS.some(p=>p.id===id);if(this.ocupado)return this.falla('ocupado');if(!uno&&!PACKS.some(p=>p.id===id))return this.falla('no_disponible');if(this.mias.has(id))return this.falla('ya_tuya');
+ async comprar(id,preguntar){const uno=UNICOS.some(p=>p.id===id);if(this.ocupado)return this.falla('ocupado');if(!uno&&![...PACKS,...LOTES].some(p=>p.id===id))return this.falla('no_disponible');if(this.mias.has(id))return this.falla('ya_tuya');
   return this.turno(async()=>{if(this.prueba)return!preguntar?this.falla('prueba'):await preguntar()===true;
    if(!this.puente?.comprar||id==='sin_anuncios'&&!this.vendeSinAnuncios)return this.falla('no_disponible');
    const r=this.lee(await this.puente.comprar(id),'cancelada');if(!r.ok)return this.falla(r.cod);
@@ -68,7 +68,7 @@ const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||windo
  async restaurar(){if(this.prueba)return this.falla('prueba');if(this.ocupado)return this.falla('ocupado');if(!this.puente?.restaurar)return this.falla('no_disponible');
   return this.turno(async()=>{await this.mira();const g=await this.entrega();this.avisar(this.mias.size||g?'Compras recuperadas':'Nada que recuperar',g?`Has recibido ${g} gemas que tenías pagadas.`:this.mias.size?UNICOS.filter(p=>this.mias.has(p.id)).map(p=>p.n).join(', '):'Las gemas ya gastadas no se recuperan.');return true},'sin_red')},
  async mira(){const L=await this.puente.restaurar();if(!Array.isArray(L))return;this.mias=new Set(L.filter(i=>UNICOS.some(p=>p.id===i)));this.apunta()},   // manda la tienda: si se devolvió, se quita
- async entrega(){let n=0;for(const c of await this.puente.pendientes?.()||[]){const p=PACKS.find(z=>z.id===c?.id);if(!p||!c.recibo)continue;if(!this.lista('tintazo_recibos').includes(c.recibo)){P.gem+=p.g;n+=p.g;save()}await this.cierra(c.recibo)}
+ async entrega(){let n=0;for(const c of await this.puente.pendientes?.()||[]){const p=PACKS.find(z=>z.id===c?.id),lo=LOTES.find(z=>z.id===c?.id);if(!p&&!lo||!c.recibo)continue;if(!this.lista('tintazo_recibos').includes(c.recibo)){if(lo){daLote(lo);if(lo.da.cofre!=null)recibe(abrirCofre(lo.da.cofre,arenaDe(P.tro),P));n+=lo.da.gem||0}else{P.gem+=p.g;n+=p.g}save()}await this.cierra(c.recibo)}
   if(n&&mode==='menu')head();return n},
  async cierra(r){const L=this.lista('tintazo_recibos');if(!L.includes(r))this.guarda('tintazo_recibos',[...L,r].slice(-60));try{await this.puente.consumir?.(r)}catch{}},   // si falla, sale otra vez en pendientes y no se da dos veces
  async arrancar(){if(!this.puente||this.ocupado)return;await this.turno(async()=>{await this.mira().catch(()=>{});const g=await this.entrega();if(g)this.avisar(`+${g} gemas`,'Tenías una compra pagada sin entregar.');return true},'cancelada')},

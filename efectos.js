@@ -50,7 +50,7 @@ const Brillo=(()=>{let cv=null,x=null,L=[],on=false,ant=0;const TAU=Math.PI*2,al
 const luz=c=>{if(dibujos[c])return dibujos[c];const d=document.createElement('canvas');d.width=d.height=64;const g=d.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.22,c);r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,64,64);return dibujos[c]=d};
 const estrella=(q,s,r)=>{x.save();x.translate(q.x,q.y);x.rotate(r);x.beginPath();for(let i=0;i<8;i++){const a=i*TAU/8,R=i%2?s*.2:s;x.lineTo(Math.cos(a)*R,Math.sin(a)*R)}x.fillStyle='#fff';x.fill();x.restore()};
 function paso(n){if(!L.length){cv.remove();cv=null;on=false;return}requestAnimationFrame(paso);const dt=Math.min(.04,(n-ant)/1000);ant=n;x.clearRect(0,0,innerWidth,innerHeight);x.globalCompositeOperation='lighter';
- L=L.filter(q=>(q.t+=dt)<q.l);for(const q of L){if(q.t<0)continue;const u=q.t/q.l;x.globalAlpha=Math.min(1,(1-u)*1.8);
+ /* con una ventana delante, los destellos no tapan lo que se lee */const M=document.getElementById('modal'),ven=M&&!M.hidden;L=L.filter(q=>(q.t+=dt)<q.l);for(const q of L){if(q.t<0||ven&&q.onda)continue;const u=q.t/q.l;x.globalAlpha=Math.min(1,(1-u)*1.8)*(ven?.4:1);
   if(q.onda){x.strokeStyle=q.c;x.lineWidth=q.w*(1-u);x.beginPath();x.arc(q.x,q.y,q.onda*(1-(1-u)**3),0,TAU);x.stroke();continue}
   if(q.haz){x.save();x.translate(q.x,q.y);x.rotate(q.r+u*q.vr);const R=q.haz*Math.min(1,u*5),g=x.createLinearGradient(0,0,R,0);g.addColorStop(0,q.c);g.addColorStop(1,q.c+'00');x.globalAlpha=.55*Math.sin(Math.min(1,u*1.15)*Math.PI);x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(R,-R*q.w);x.lineTo(R,R*q.w);x.fill();x.restore();continue}
   if(q.ax!==undefined){const k=u*u;q.x=q.x0+(q.ax-q.x0)*k;q.y=q.y0+(q.ay-q.y0)*k}else{const f=Math.exp(-q.f*dt);q.vx*=f;q.vy=q.vy*f+q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}
@@ -59,8 +59,8 @@ function arranca(){if(!cv){cv=document.createElement('canvas');cv.style.cssText=
 const no=()=>typeof V!=='undefined'&&V.calm;
 /* estallido: n chispas de los colores cs, con fuerza f (1 normal) y haces de luz si es algo grande */
 const seis=c=>c.length===4?'#'+[...c.slice(1)].map(z=>z+z).join(''):c;
-function estalla(a,b,cs,n=30,f=1,haces=0){if(no())return;cs=cs.map(seis);for(let i=0;i<n;i++){const g=al(0,TAU),v=al(.25,1)*620*f;L.push({t:-al(0,.06),l:al(.55,1.15),x:a,y:b,vx:Math.cos(g)*v,vy:Math.sin(g)*v-120*f,g:520,f:2.6,s:al(5,15)*Math.sqrt(f),c:cs[i%cs.length],e:i%3===0,r:al(0,3),vr:al(-6,6)})}
- L.push({t:0,l:.55,x:a,y:b,onda:210*f,w:20,c:cs[0]},{t:-.1,l:.6,x:a,y:b,onda:290*f,w:9,c:'#ffffff'},{t:0,l:.28,x:a,y:b,vx:0,vy:0,g:0,f:0,s:130*f,c:cs[0],r:0,vr:0});for(let i=0;i<haces;i++)L.push({t:-al(0,.15),l:al(1.1,1.7),x:a,y:b,haz:Math.max(innerWidth,innerHeight)*.7,w:al(.03,.075),r:i*TAU/haces+al(-.15,.15),vr:.5,c:cs[i%cs.length]});arranca()}
+function estalla(a,b,cs,n=30,f=1,haces=0,sinAro=0){if(no())return;cs=cs.map(seis);for(let i=0;i<n;i++){const g=al(0,TAU),v=al(.25,1)*620*f;L.push({t:-al(0,.06),l:al(.55,1.15),x:a,y:b,vx:Math.cos(g)*v,vy:Math.sin(g)*v-120*f,g:520,f:2.6,s:al(5,15)*Math.sqrt(f),c:cs[i%cs.length],e:i%3===0,r:al(0,3),vr:al(-6,6)})}
+ if(!sinAro)L.push({t:0,l:.55,x:a,y:b,onda:210*f,w:20,c:cs[0]},{t:-.1,l:.6,x:a,y:b,onda:290*f,w:9,c:'#ffffff'});L.push({t:0,l:.28,x:a,y:b,vx:0,vy:0,g:0,f:0,s:130*f,c:cs[0],r:0,vr:0});for(let i=0;i<haces;i++)L.push({t:-al(0,.15),l:al(1.1,1.7),x:a,y:b,haz:Math.max(innerWidth,innerHeight)*.7,w:al(.03,.075),r:i*TAU/haces+al(-.15,.15),vr:.5,c:cs[i%cs.length]});arranca()}
 /* luces que acuden al centro antes de abrir */
 function junta(a,b,cs,s=.55,n=26){if(no())return;cs=cs.map(seis);for(let i=0;i<n;i++){const g=al(0,TAU),R=al(120,260);L.push({t:-al(0,s*.5),l:s*al(.5,.8),x0:a+Math.cos(g)*R,y0:b+Math.sin(g)*R,x:-99,y:-99,ax:a,ay:b,s:al(5,11),c:cs[i%cs.length],e:i%4===0,r:0,vr:5})}arranca()}
 const en=(el,f)=>{const r=el?.getBoundingClientRect();if(r&&r.width)f(r.left+r.width/2,r.top+r.height/2)};
