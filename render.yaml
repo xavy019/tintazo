@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tintazo-salas
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: servidor
+    buildCommand: npm ci --omit=dev
+    startCommand: node servidor.js
+    healthCheckPath: /salud
+    envVars:
+      - key: ORIGENES
+        value: https://xavy019.github.io
