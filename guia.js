@@ -14,10 +14,9 @@ const Guia=(()=>{let L=null,i=0,S=null,cp=null,raf=0,t0=0,cor=0,alFin=null,campo
  const flojo=(d,mr)=>{const p=G.pl[1];p.ai={...BRAIN(d),r:0,st:{}};p.m=0;p.mr=mr;p.th=5};
  const malo=(k,x,y,o={})=>add(k,x,y,1,{q:1,f:.5,...(UN[k]||{b:1,r:.55,hp:40,life:99,ml:99}),...o});
  const L1=[
-  {t:'¡Hola! Soy Gota. Esto va de pintar: gana quien tenga <b>más campo de su color</b>.',f:()=>[de('#bar')],c:'guino'},
-  {t:'Lo <b>azul</b> es tuyo. Lo <b>rojo</b>, del rival. Vamos a quitárselo.',f:()=>[cq(0,0,C,R)]},
-  {t:'Arrastra a los <b>Brochas</b> hasta el círculo.',m:'pon',k:'brochas',x:6,y:11.4},
+  {t:'¡Hola! Soy Gota. Arrastra a los <b>Brochas</b> hasta el círculo.',m:'pon',k:'brochas',x:6,y:11.4,c:'guino'},
   {t:'¡Eso es! Pintan todo lo que pisan.',m:'corre',s:3.4},
+  {t:'Lo <b>azul</b> es tuyo y lo <b>rojo</b>, suyo. Gana quien tenga <b>más campo de su color</b>.',f:()=>[de('#bar')]},
   {t:'Cada carta cuesta <b>maná</b>: el número de la gota. Se rellena solo, pero úsalo bien y no te quedes sin.',f:()=>[de('#h0 .mana'),de('#h0 .cards')]},
   {t:'¡Cuidado, te atacan! Pon un <b>Cañón</b> para defenderte. Las defensas van en <b>tu color</b>.',m:'pon',k:'canon',x:4,y:13,f:()=>[ci(4.2,6.6,1.9)],a(){for(const x of[3.4,4.3,5.2])malo('brocha',x,6.8)}},
   {t:'El Cañón dispara él solo y pinta lo que alcanza.',m:'corre',s:4.6,a(){malo('canon',9,5,{cd:9,hp:400})},z(){for(const e of G.en)if(e.o&&e.k==='canon')e.hp=30}},
@@ -33,6 +32,7 @@ const Guia=(()=>{let L=null,i=0,S=null,cp=null,raf=0,t0=0,cor=0,alFin=null,campo
   {t:'¡Es tuyo! Ahora esa torre pinta para ti.',m:'corre',s:3},
   {t:'Pon un <b>Cañón</b> aquí.',m:'pon',k:'canon',x:6,y:12.5},
   {t:'Toca el Cañón para <b>girarlo</b> y que apunte a otro lado.',m:'gira',x:6,y:12.5},
+  {t:'¿Ves la mancha a rayas? Está <b>cercada</b>: rodeada de azul y sin salida. En nada será tuya.',m:'corre',s:4.6,a(){blot(6,16.6,1.35,1);blot(3,16.4,.9,1)}},
   {t:'En los <b>últimos 30 segundos</b> tienes maná doble. Guarda algo para ese momento y ¡a ganar!',f:()=>[de('#time')],c:'guino',a(){G.left=45},z(){flojo(.03,.24)}}];
  const PASEO=[
   {t:'¡Carta nueva! Vamos a verla. Toca <b>Cartas</b>.',m:'clic',f:'[data-t="cartas"]',c:'risa'},
@@ -70,7 +70,7 @@ const Guia=(()=>{let L=null,i=0,S=null,cp=null,raf=0,t0=0,cor=0,alFin=null,campo
   puesta(){if(campo&&S?.m==='pon')sig()},
   girada(){if(campo&&S?.m==='gira')sig()},gira:()=>campo&&S?.m==='gira',
   empieza(c){if(c.type!=='lv')return;if(c.ini)arranca(L1,true,()=>{});else if(c.tu===2)arranca(L2,true,()=>{})},
-  ajusta(c,o){if(c.type!=='lv'||!(c.ini||c.tu===2))return;o.decks=[[...MAZO0],[...MZR]];o.lv=[{all:c.ini?2:Math.max(2,lvOf('canon'))},{all:1}];o.ai=[null,null];o.boss=null;o.mod=null;o.pre=0;o.map=c.ini?'llano':'escuela';o.mr=c.ini?[1.3,.35]:[1.25,.45];o.time=60},
+  ajusta(c,o){if(c.type!=='lv'||!(c.ini||c.tu===2))return;o.decks=[[...MAZO0],[...MZR]];o.lv=[{all:c.ini?2:Math.max(2,lvOf('canon'))},{all:1}];o.ai=[null,null];o.boss=null;o.mod=null;o.sinB=1;o.pre=0;o.map=c.ini?'llano':'escuela';o.mr=c.ini?[1.3,.35]:[1.25,.45];o.time=60},
   fin(c){if(c.type!=='lv')return;if(c.ini)sube(1);else if(c.tu===2)sube(3);if(L)quita()},
   paseo(f){if(tu().b!==1)return false;arranca(PASEO,false,f);return true},
   repite(){close();P.tu={b:0};save();empezar({type:'lv',l:1,ini:1,rep:1})},

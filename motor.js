@@ -47,7 +47,7 @@ const BRAVA={brochas:'Salen seis soldados',canon:'Dispara un tercio más rápido
 const RZ={brochas:'c',canon:'c',rodillo:'c',bomba:'c',ballesta:'c',muro:'c',rociador:'c',peonza:'c',mina:'r',hielo:'r',globo:'r',surtidor:'r',halcon:'r',lluvia:'r',caracol:'r',laser:'r',portal:'r',traca:'e',arquera:'r',maga:'l',dragon:'l',tesla:'e',sierra:'e',colmena:'e',gigante:'l',mortero:'e',ola:'p',prisma:'p',fenix:'p',huesos:'c',tiburon:'p',pulpo:'l',gelatina:'p'};
 for(const k in CARDS)CARDS[k].z=RZ[k];
 const KEYS=Object.keys(CARDS),START=['brochas','canon','dragon','rodillo','bomba','ballesta'];
-const UN={brocha:{hp:18,r:.32},dragon:{hp:81,r:.8,fly:1},rodillo:{hp:146,r:.75},peonza:{hp:60,r:.5},globo:{hp:80,r:.7,fly:1},halcon:{hp:27,r:.45,fly:1},gigante:{hp:250,r:.8},sierra:{hp:134,r:.5},caracol:{hp:125,r:.5},arquera:{hp:38,r:.36},maga:{hp:116,r:.42},fenix:{hp:84,r:.7,fly:1},hueso:{hp:12,r:.32},tiburon:{hp:120,r:.6},pulpo:{hp:140,r:.65},gelatina:{hp:118,r:.62},gelita:{hp:20,r:.34}};
+const UN={brocha:{hp:18,r:.32},dragon:{hp:81,r:.8,fly:1},rodillo:{hp:160,r:.75},peonza:{hp:60,r:.5},globo:{hp:80,r:.7,fly:1},halcon:{hp:27,r:.45,fly:1},gigante:{hp:250,r:.8},sierra:{hp:134,r:.5},caracol:{hp:125,r:.5},arquera:{hp:38,r:.36},maga:{hp:116,r:.42},fenix:{hp:84,r:.7,fly:1},hueso:{hp:12,r:.32},tiburon:{hp:120,r:.6},pulpo:{hp:140,r:.65},gelatina:{hp:118,r:.62},gelita:{hp:20,r:.34}};
 const ART_K=['brocha','canon','rociador','dragon','rodillo','muro','ballesta','peonza','laser','globo','halcon','mina','gigante','surtidor','tesla','sierra','colmena','mortero','caracol','prisma','fenix','huevo','portal','traca','arquera','maga','hueso','tiburon','pulpo','gelatina','gelita'];
 
 /* Campos: s = piedra, w = fuentes de maná. Siempre simétricos por giro. */
@@ -89,6 +89,16 @@ const deBast=t=>{let a=0,b=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const w=ow
 function bastiones(dt,tira){for(const t of G.b){t.g=(t.g||0)+dt;t.kick=(t.kick||0)-dt;t.a=dirY(t.o)*Math.PI/2+Math.sin(G.ck*.8+t.x)*1.15;
  if((t.m=(t.m||0)-dt)<=0){t.m=.2;const v=deBast(t),o=v>=.66?1:v<=.34?0:t.o;if(o!==t.o){t.o=o;t.g=0;t.cd=1;ev('bastion',o);splat(t.x+.5,t.y+.5,o,22,6);if(!MEN)G.fx.push({ring:1,x:t.x+.5,y:t.y+.5,r:2,l:.4,o})}}
  if((t.cd-=dt)>0)continue;t.cd=BAST;t.kick=.12;if(!tira)continue;const d=DE,k=DK;DE=t.o;DK='bastion';bola({k:'bastion',o:t.o,q:t.o,f:1,x:t.x+.5,y:t.y+.5},t.a,6.2,{d:3,r:.3});DE=d;DK=k}}
+/* Cercar: una mancha sin salida (rodeada del otro color, sin tocar el borde del campo y sin nadie de los suyos dentro) se rinde a los CERCO segundos.
+   G.ce lleva, por casilla, cuánto tiempo lleva aislada: cualquier gota nueva dentro pone la mancha entera a cero */
+const CERCO=3.5,CEMAX=64,CEV=new Uint8Array(NC),CEQ=new Int16Array(NC);
+function cercos(dt,tira){if((G.cet=(G.cet||0)-dt)>0)return;G.cet=.25;const ce=G.ce||(G.ce=new Float32Array(NC)),T=G.tl;CEV.fill(0);const oc=[new Set,new Set];for(const e of G.en)if(!e.dead&&!e.fly)oc[e.o]?.add((e.y*S|0)*CW+(e.x*S|0));
+ for(let a=0;a<NC;a++){const o=T[a];if(o>1||CEV[a])continue;let n=1,h=0,libre=0,m=1e9;CEQ[0]=a;CEV[a]=1;while(h<n){const i=CEQ[h++],x=i%CW;if(x<1||x>CW-2||i<CW||i>=NC-CW||oc[o].has(i))libre=1;if(ce[i]<m)m=ce[i];
+   for(const k of[x?i-1:-1,x<CW-1?i+1:-1,i-CW,i+CW])if(k>=0&&k<NC&&!CEV[k]&&T[k]===o){CEV[k]=1;CEQ[n++]=k}}
+  if(libre||n>CEMAX){for(let j=0;j<n;j++)ce[CEQ[j]]=0;continue}
+  m+=.25;for(let j=0;j<n;j++)ce[CEQ[j]]=m;if(m<CERCO||!tira)continue;
+  let u=0,v=0;for(let j=0;j<n;j++){u+=CEQ[j]%CW;v+=CEQ[j]/CW|0}u=(u/n+.5)/S;v=(v/n+.5)/S;let rm=0;for(let j=0;j<n;j++)rm=Math.max(rm,Math.hypot((CEQ[j]%CW+.5)/S-u,((CEQ[j]/CW|0)+.5)/S-v));const d=DE,k=DK,g=1-o;DE=g;DK='cerco';for(let j=0;j<n;j++){const i=CEQ[j],x=(i%CW+.5)/S,y=((i/CW|0)+.5)/S;if(flip(x,y,g))G.fl[i]=-(rm-Math.hypot(x-u,y-v))*.2;ce[i]=0}DE=d;DK=k;
+  if(n>=8&&!MEN){splat(u,v,g,14,5);G.fx.push({ring:1,x:u,y:v,r:Math.sqrt(n/SS/Math.PI)+.7,l:.4,o:g});G.shake=Math.max(G.shake,.14);ev('cerco',g,n)}}}
 const mios=o=>G.b.reduce((s,t)=>s+(t.o===o?1:0),0);
 
 let ev=()=>{};                       // la interfaz pone aquí sus sonidos y avisos
@@ -98,7 +108,7 @@ const mkP=(deck,lv,ai,mr,est)=>{const q=shuf(deck);return{est:deck.includes(est)
 /* decks, lv, ai y mr: listas de 2 a 4, una entrada por asiento */
 function newG(o){const mp=MAPS[o.map||'llano'],tl=Array.from({length:NC},(_,i)=>i<NC/2?1:0);for(const[x,y]of mp.s)for(let j=0;j<S;j++)for(let i=0;i<S;i++)tl[(y*S+j)*CW+x*S+i]=2;
  const n=[0,0];for(const t of tl)if(t<2)n[t]++;
- return{id:1,gid:Math.random(),pre:o.pre??3,left:o.time||80,tl,fl:Array(NC).fill(9),w:mp.w,b:(mp.b||[]).map(([x,y])=>({x,y,o:y<R/2?1:0,cd:1,a:y<R/2?Math.PI/2:-Math.PI/2})),en:[],sh:[],fx:[],sp:[],n,N:n[0]+n[1],pl:o.decks.filter(Boolean).slice(0,4).map((d,i)=>mkP(d,o.lv?.[i]||{},o.ai?.[i]||null,o.mr?.[i]||1,o.est?.[i])),cz:mp.z||[],cm:mp.z?.length?Object.fromEntries(mp.z.map(([x,y,a,b])=>[y*C+x,[a,b]])):null,gy:mp.g||[],cg:mp.cg?{o:2,n:0,t:0,f:0,d:0}:null,coop:o.coop?1:0,duos:o.duos?1:0,si:o.si||0,ck:0,dbl:false,boss:o.boss||null,mod:o.mod||null,rt:6,bt:17,rage:0,over:null,shake:0,dirty:1}}
+ return{id:1,gid:Math.random(),sinB:o.sinB||0,pre:o.pre??3,left:o.time||80,tl,fl:Array(NC).fill(9),w:mp.w,b:(mp.b||[]).map(([x,y])=>({x,y,o:y<R/2?1:0,cd:1,a:y<R/2?Math.PI/2:-Math.PI/2})),en:[],sh:[],fx:[],sp:[],n,N:n[0]+n[1],pl:o.decks.filter(Boolean).slice(0,4).map((d,i)=>mkP(d,o.lv?.[i]||{},o.ai?.[i]||null,o.mr?.[i]||1,o.est?.[i])),cz:mp.z||[],cm:mp.z?.length?Object.fromEntries(mp.z.map(([x,y,a,b])=>[y*C+x,[a,b]])):null,gy:mp.g||[],cg:mp.cg?{o:2,n:0,t:0,f:0,d:0}:null,coop:o.coop?1:0,duos:o.duos?1:0,si:o.si||0,ck:0,dbl:false,boss:o.boss||null,mod:o.mod||null,rt:6,bt:17,rage:0,over:null,shake:0,dirty:1}}
 const ix=(x,y)=>(y*S|0)*CW+(x*S|0);
 const own=(x,y)=>x<0||y<0||x>=C||y>=R?-1:G.tl[ix(x,y)];
 const dirY=o=>o?1:-1;
@@ -203,7 +213,9 @@ const PV=new Int16Array(NC),PQ=new Int16Array(NC);
 function path(e){const s=clamp(e.y*S|0,0,RH-1)*CW+clamp(e.x*S|0,0,CW-1),pv=PV.fill(-1),q=PQ;q[0]=s;pv[s]=s;let t=1;const D=shuf([[1,0],[-1,0],[0,1],[0,-1]]);
  for(let h=0;h<t;h++){const c=q[h],x=c%CW,y=c/CW|0;if(c!==s&&G.tl[c]===1-e.o){const r=[];for(let z=c;z!==s;z=pv[z])r.push([(z%CW+.5)/S,((z/CW|0)+.5)/S]);r.reverse();return r.length>4?r.filter((_,i)=>i%2||i===r.length-1):r}
   for(const[a,b]of D){const X=x+a,Y=y+b,n=Y*CW+X;if(X<0||Y<0||X>=CW||Y>=RH||pv[n]>=0||G.tl[n]===2)continue;pv[n]=c;q[t++]=n}}return null}
-function walk(e,v,dt,dmg,rate){
+/* a pie se corre más por la pintura propia y algo menos por la del rival: abrir camino también sirve para llegar antes */
+const PISA=[1.16,.95];
+function walk(e,v,dt,dmg,rate){const pi=own(e.x,e.y);v*=pi===e.o?PISA[0]:pi===1-e.o?PISA[1]:1;
  if(!e.p||!e.p.length||(e.pt=(e.pt||0)-dt)<0){e.p=path(e);e.pt=1.2}
  if(!e.p||!e.p.length)return;const g=e.p[0],dx=g[0]-e.x,dy=g[1]-e.y,d=Math.hypot(dx,dy);if(d<.12){e.p.shift();return}
  const b=bAt(e.x+dx/d*.6,e.y+dy/d*.6);if(b&&b.o!==e.o&&b.k!=='mina'){if(e.cd<=0){e.cd=rate;hurt(b,dmg*e.f);e.kick=.15}return}
@@ -233,7 +245,7 @@ function ent(e,dt){
    for(let j=0;j<14&&q<2;j++){const a=rnd(0,TAU),d=rnd(1,2.9),X=e.x+Math.cos(a)*d,Y=e.y+Math.sin(a)*d;if(own(X,Y)===1-e.o&&blot(X,Y,.52,e.o)){q++;if(!zs.length)G.fx.push({zap:1,x:e.x,y:e.y,x2:X,y2:Y,l:.2,o:e.o})}}
    for(const z of zs){hurt(z,14*e.f);G.fx.push({zap:1,x:e.x,y:e.y,x2:z.x,y2:z.y,l:.3,o:e.o})}if(zs.length||q){e.cd=1.15;ev('zap')}else e.cd=.2}break;
  case'colmena':if(e.cd<=0){e.cd=6;add('brocha',e.x,clamp(e.y+dirY(e.o)*.9,.4,R-.4),e.o,{q:e.q,f:e.f,...UN.brocha});e.kick=.15;ev('put')}break;
- case'mortero':if(e.cd<=0){const L=blancos(e),z=e.mk&&L.find(z=>z.i===e.mk)||L[0],q=z?[z.x,z.y]:seek(e,5);if(q){e.cd=3.3;e.kick=.15;e.a=Math.atan2(q[1]-e.y,q[0]-e.x);G.sp.push({k:'bomba',ok:'mortero',o:e.o,q:e.q,f:.42*e.f,rr:1.35,x:q[0]+rnd(-.4,.4),y:q[1]+rnd(-.4,.4),t:1.1});ev('shot')}else e.cd=.4}break;
+ case'mortero':if(e.cd<=0){const L=blancos(e),z=e.mk&&L.find(z=>z.i===e.mk)||L[0],q=z?[z.x,z.y]:seek(e,5);if(q){e.cd=3.3;e.kick=.15;e.a=Math.atan2(q[1]-e.y,q[0]-e.x);G.sp.push({k:'bomba',ok:'mortero',o:e.o,q:e.q,f:.45*e.f,rr:1.45,x:q[0]+rnd(-.4,.4),y:q[1]+rnd(-.4,.4),t:1.1});ev('shot')}else e.cd=.4}break;
  case'gelatina':{walk(e,1.1,dt,11,.7);const q=blot(e.x,e.y,.85,e.o);e.hp-=q*1.7+1.4*dt;e.tr=(e.tr||0)+q;if(e.tr>=4.5&&(e.nh||0)<(e.br?7:4)){e.tr=0;e.nh=(e.nh||0)+1;e.kick=.15;gelita(e,rnd(0,TAU));splat(e.x,e.y,e.o,9,4);ev('land')}if(e.hp<=0)hurt(e,1,1);break}
  case'gelita':{walk(e,1.75,dt,5,.6);e.hp-=blot(e.x,e.y,.52,e.o)*2.1+1.1*dt;if(e.hp<=0)hurt(e,1,1);break}
  case'caracol':{e.hp-=1.6*dt;walk(e,.95,dt,8,.8);e.hp-=blot(e.x,e.y,e.br?1.5:.98,e.o)*(e.br?1.15:1.7);if(e.hp<=0)hurt(e,1,1);break}
@@ -267,7 +279,7 @@ function ent(e,dt){
    if(!z&&(!e.g||Math.hypot(e.g[0]-e.x,e.g[1]-e.y)<1.3||(e.gt-=dt)<0)){e.g=seek(e,3.2);e.gt=2.5}
    const m=z?[z.x,z.y]:e.g;if(m){const ta=Math.atan2(m[1]-e.y,m[0]-e.x);e.a+=clamp(Math.atan2(Math.sin(ta-e.a),Math.cos(ta-e.a)),-4*dt,4*dt)}
    if(!z||d>4.2){e.x=clamp(e.x+Math.cos(e.a)*1.6*dt,.6,C-.6);e.y=clamp(e.y+Math.sin(e.a)*1.6*dt,.6,R-.6)}
-   if(z&&d<5.2&&e.cd<=0){e.cd=1.4;e.kick=.15;shoot(e,Math.atan2(z.y-e.y,z.x-e.x),8.5,{p:1,d:DRG,alto:1,z:z.i,gx:z.x,gy:z.y});const s=G.sh[G.sh.length-1];if(d>2){s.x+=Math.cos(e.a)*.9;s.y+=Math.sin(e.a)*.9}ev('shot')}break}
+   if(z&&d<5.2&&e.cd<=0){e.cd=1.4;e.kick=.15;shoot(e,Math.atan2(z.y-e.y,z.x-e.x),8.5,{p:1,d:DRG,alto:1,z:z.i,gx:z.x,gy:z.y});const s=G.sh[G.sh.length-1];/* sale de la boca, no de la nuca */const m=Math.min(1.9,Math.max(.4,d-.7));s.x=e.x+Math.cos(e.a)*m;s.y=e.y+Math.sin(e.a)*m;ev('shot')}break}
  case'fenix':{if(!e.g||Math.hypot(e.g[0]-e.x,e.g[1]-e.y)<.9||(e.gt-=dt)<0){e.g=seek(e,2.4);e.gt=2}
    if(e.g){const ta=Math.atan2(e.g[1]-e.y,e.g[0]-e.x);e.a+=clamp(Math.atan2(Math.sin(ta-e.a),Math.cos(ta-e.a)),-3.2*dt,3.2*dt)}
    e.x=clamp(e.x+Math.cos(e.a)*2.1*dt,.5,C-.5);e.y=clamp(e.y+Math.sin(e.a)*2.1*dt,.5,R-.5);
@@ -290,10 +302,12 @@ function power(k){if(k==='gran')k=pick(['pepa','tuerca','nube','apisona','bum'])
    A la tercera se enciende la mecha y, al acabar, revienta para quien tenga el recuadro en ese instante. Luego descansa 5 s.
    cg={o dueño (2 nadie), n carga, t segundos con el mismo dueño, f mecha, d descanso} */
 const CGX=C/2,CGY=R/2,CGM=3,CGS=9,CGF=1.6,CGR=3.4;
+/* Barril final: a falta de 30 segundos cae uno en el centro (si el mapa no trae el suyo y hay sitio). Quien lo tenga rodeado 4 + 4 segundos lo revienta; solo hay uno */
+const centroLibre=()=>{if(G.cg||G.boss||G.coop||G.sinB)return false;for(let j=-1;j<1;j++)for(let i=-1;i<1;i++)if(own(CGX+i+.5,CGY+j+.5)===2)return false;return!G.b.some(t=>Math.abs(t.x+.5-CGX)<1.6&&Math.abs(t.y+.5-CGY)<1.6)&&!G.gy.some(g=>Math.abs(g[0]+.5-CGX)<1.6&&Math.abs(g[1]+.5-CGY)<1.6)};
 const cgDe=()=>{let a=0,b=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const w=own(CGX-.75+i*.5,CGY-.75+j*.5);if(w===1)b++;else if(w===0)a++}return b>=11?1:a>=11?0:-1};
-function polvora(dt){const g=G.cg,q=cgDe();if(q>=0&&q!==g.o){const n=g.o<2;g.o=q;g.t=0;if(n&&g.d<=0&&!(g.f>0)&&g.n<CGM){g.n++;ev('mana')}}
- if(g.d>0){g.d-=dt;return}if(g.f>0){if((g.f-=dt)>0)return;const o=g.o;DE=o;DK='polvorin';const n=blot(CGX,CGY,CGR,o);area(CGX,CGY,CGR-.3,42,o);splat(CGX,CGY,o,44,10);for(const r of[1.8,CGR])G.fx.push({ring:1,x:CGX,y:CGY,r,l:.45,o});G.shake=.3;ev('boom');if(n>=8)ev('big',o);g.n=0;g.t=0;g.d=5;return}
- if(g.o<2&&g.n<CGM&&(g.t+=dt)>=CGS){g.t=0;g.n++;ev('mana')}if(g.n>=CGM&&g.o<2){g.f=CGF;ev('mecha')}}
+function polvora(dt){const g=G.cg,q=cgDe();if(q>=0&&q!==g.o){const n=g.o<2&&!g.fin;g.o=q;g.t=0;if(g.fin)g.n=1;if(n&&g.d<=0&&!(g.f>0)&&g.n<CGM){g.n++;ev('mana')}}
+ if(g.d>0){if((g.d-=dt)<=0&&g.fin){area(CGX,CGY,1.1,45,0);area(CGX,CGY,1.1,45,1);G.fx.push({ring:1,x:CGX,y:CGY,r:1.6,l:.35,o:2});G.shake=.22;ev('land')}return}if(g.f>0){if((g.f-=dt)>0)return;const o=g.o;DE=o;DK='polvorin';const n=blot(CGX,CGY,CGR,o);area(CGX,CGY,CGR-.3,42,o);splat(CGX,CGY,o,44,10);for(const r of[1.8,CGR])G.fx.push({ring:1,x:CGX,y:CGY,r,l:.45,o});G.shake=.3;ev('boom');if(n>=8)ev('big',o);if(g.fin){G.cg=null;return}g.n=0;g.t=0;g.d=5;return}
+ if(g.o<2&&g.n<CGM&&(g.t+=dt)>=(g.fin?4:CGS)){g.t=0;g.n++;ev('mana')}if(g.n>=CGM&&g.o<2){g.f=CGF;ev('mecha')}}
 const CINTA=1.5,GEI=9;
 function geiseres(dt){if(Math.floor((G.ck||0)/GEI)<=Math.floor(((G.ck||0)-dt)/GEI)||G.ck<GEI)return;for(const[x,y]of G.gy){const o=own(x+.5,y+.5);if(o!==0&&o!==1)continue;DE=o;DK='geiser';const n=blot(x+.5,y+.5,2.3,o);area(x+.5,y+.5,1.8,26,o,0);splat(x+.5,y+.5,o,26,7);G.fx.push({ring:1,x:x+.5,y:y+.5,r:2.2,l:.35,o});if(n)ev('boom')}}
 /* Reglas de evento y torre que se repiten. oleada: dos soldados gratis por bando · marea: le cae pintura a favor a quien va perdiendo */
@@ -302,7 +316,7 @@ function regla(){if(G.mod==='oleada'){G.rt=9;const x=rnd(1.5,C-1.5);for(const o 
 const wells=o=>G.w.reduce((s,[x,y])=>s+(own(x,y)===o?1:0),0);
 function fxStep(dt){if(MEN){G.fx.length=0;return}G.shake=Math.max(0,G.shake-dt);for(const f of G.fx){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.l>0);for(let i=0;i<G.fl.length;i++)if(G.fl[i]<9)G.fl[i]+=dt}
 /* las tropas de a pie del mismo bando se hacen sitio: se empujan un poco hasta no pisarse */
-function aparta(dt){const L=G.en.filter(e=>!e.b&&!e.fly&&!e.dead&&!(e.born>0)&&!(e.frz>0)),v=.9*dt;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.o!==b.o)continue;const q=a.r+b.r+.16;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=q)continue;if(d<.02){dx=i&1?1:-1;dy=.2;d=1}const m=Math.min(v,(q-d)/2)/d;for(const[e,s]of[[a,-m],[b,m]]){const x=e.x+dx*s,y=e.y+dy*s;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2&&!bAt(x,y)){e.x=x;e.y=y}}}}
+function aparta(dt){const L=G.en.filter(e=>!e.b&&!e.fly&&!e.dead&&!(e.born>0)&&!(e.frz>0)),v=1.7*dt,CH={brocha:.13,hueso:.13,gelita:.08};for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.o!==b.o)continue;const q=a.r+b.r+.16+(CH[a.k]||0)+(CH[b.k]||0);let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=q)continue;if(d<.02){dx=i&1?1:-1;dy=.2;d=1}const m=Math.min(v,(q-d)/2)/d;for(const[e,s]of[[a,-m],[b,m]]){const x=e.x+dx*s,y=e.y+dy*s;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2&&!bAt(x,y)){e.x=x;e.y=y}}}}
 /* Bolas de pintura: vuelan bajas, rebotan en bandas y piedra, cruzan tu color sin gastarse y estallan en la primera casilla rival.
    Un portal tuyo las duplica una vez. h y vh son la altura del bote (solo se ve, no cambia la regla). */
 const TOPE_B=110;
@@ -317,10 +331,10 @@ function rueda(s,dt,por){const px=s.x,py=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;
 function sim(dt){
  if(G.over!==null)return;
  if(G.pre>0){const a=Math.ceil(G.pre);G.pre-=dt;if(G.pre<=0)ev('go');else if(Math.ceil(G.pre)!==a)ev('count');return}
- const s0=Math.ceil(G.left);G.left-=dt;if(s0<=10&&s0>0&&Math.ceil(G.left)!==s0)ev('last',Math.ceil(G.left));if(!G.dbl&&G.left<=30){G.dbl=true;ev('double')}
+ const s0=Math.ceil(G.left);G.left-=dt;if(s0<=10&&s0>0&&Math.ceil(G.left)!==s0)ev('last',Math.ceil(G.left));if(!G.dbl&&G.left<=30){G.dbl=true;ev('double');if(!MEN&&centroLibre()){G.cg={o:2,n:1,t:0,f:0,d:1.3,fin:1};ev('barril')}}
  /* prórroga: si acaban casi iguales, un rato más, una sola vez */
  if(G.left<=0&&!G.ext&&!MEN&&Math.abs(G.n[0]-G.n[1])<G.N*.05){G.ext=1;G.left=EXTRA;ev('extra')}
- G.ck+=dt;if(G.caos&&!MEN)caosPaso(dt);bastiones(dt,true);
+ G.ck+=dt;if(G.caos&&!MEN)caosPaso(dt);bastiones(dt,true);if(!MEN)cercos(dt,true);
  /* con dos cerebros o menos cada uno va por su cuenta; con más, solo uno hace cuentas en cada paso y se turnan */
  const nq=G.pl.length;let toca=-1;if(nq>2)for(let j=1;j<=nq&&toca<0;j++){const q=((G.vez||0)+j)%nq,p=G.pl[q];if(p.ai&&(JOB[q]||p.th<=dt))toca=G.vez=q}
  G.pl.forEach((p,q)=>{const o=lado(q),ap=G.n[o]<G.N*.35;if(ap&&!p.ap&&q<2)ev('apuro',o);p.ap=ap;p.m=Math.min(10,p.m+dt*p.mr*(1+.15*wells(o)+(ap?.25:0))/(G.dbl?.95:1.75));if(!p.ai)return;if(nq>2&&q!==toca){if(!JOB[q])p.th-=dt;return}if(JOB[q])job(q);else if((p.th-=dt)<=0){p.th=rnd(.6,1.4)*p.ai.w;think(q,p.ai)}});
@@ -341,7 +355,7 @@ function sim(dt){
   if(s.k==='bomba'){if(s.evo)G.sp.push({k:'bomba',ok:'bomba',o:s.o,q:s.q,f:.6*s.f,rr:2.4,x:s.x,y:s.y,t:1});const q=blot(s.x,s.y,s.rr||1.85,s.o);if(q>=8)ev('big',s.o);area(s.x,s.y,s.rr||1.9,54*s.f,s.o);splat(s.x,s.y,s.o,30,8);G.fx.push({ring:1,x:s.x,y:s.y,r:2.6,l:.35,o:s.o});G.shake=.25;ev('boom')}
   else if(s.k==='ola'){franja(s.x,s.y,5,1,s.o);for(let i=-2;i<=2;i++)if(Math.random()<.5)splat(s.x+i,s.y,s.o,2,4);for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.fly&&Math.abs(e.x-s.x)<2.6+e.r*.5&&Math.abs(e.y-s.y)<.55+e.r*.5){hurt(e,16*s.f);if(!e.b&&!e.dead)e.y=clamp(e.y+dirY(s.o)*.7,.4,R-.4)}ev('ola')}
   else if(s.k==='gota'){blot(s.x,s.y,.85,s.o);area(s.x,s.y,.8,12*s.f,s.o);splat(s.x,s.y,s.o,5)}
-  else{for(const e of G.en)if(e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<2.8+e.r){e.frz=s.lar?9:5;hurt(e,38*s.f)}G.fx.push({ring:1,x:s.x,y:s.y,r:2.9,l:.5,o:2});ev('ice')}}}
+  else{for(const e of G.en)if(e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<2.8+e.r){e.frz=s.lar?9:5;hurt(e,32*s.f)}G.fx.push({ring:1,x:s.x,y:s.y,r:2.9,l:.5,o:2});ev('ice')}}}
  fxStep(dt);for(const k of['en','sh','sp'])G[k]=G[k].filter(e=>!e.dead);
  const lim=G.N*.9;if(G.left<=0||G.n[0]>=lim||G.n[1]>=lim)G.over=G.n[0]===G.n[1]?2:G.n[0]>G.n[1]?0:1}
 
@@ -388,9 +402,9 @@ function job(q){const w=JOB[q],p=G.pl[q];if(w.g!==G.gid){JOB[q]=null;return}
 /* ---- Red: el anfitrión simula y manda la foto unas 15 veces por segundo. ----
    En un duelo el invitado la ve girada; en cooperativo la ve igual, pero con los asientos 0 y 2 cambiados: cada uno es el 0 en su pantalla.
    Si se toca el formato hay que subir VER: dos versiones distintas no juegan juntas. */
-const VER=13;
+const VER=15;
 /* sonidos y destellos que el anfitrión cuenta al invitado */
-const SON=['shot','hit','boom','laser','zap','ice','die','break','land','mana','put','double','go','count','last','big','apuro','bote','ola','prisma','renace','dobla','mecha','hechizo','boss','level','aliado','extra','brava','reac'],SONQ=[];
+const SON=['shot','hit','boom','laser','zap','ice','die','break','land','mana','put','double','go','count','last','big','apuro','bote','ola','prisma','renace','dobla','mecha','hechizo','boss','level','aliado','extra','brava','reac','cerco','barril'],SONQ=[];
 const oido=(k,v)=>{const i=SON.indexOf(k);if(k==='aliado')return;if(i>=0&&SONQ.length<14&&!SONQ.some(z=>z[0]===i&&i<10))SONQ.push([i,k==='put'||k==='brava'?KEYS.indexOf(v):k==='boss'?Object.keys(POW).findIndex(b=>POW[b][0]===v):+v||0])};
 const SPK=['bomba','gota','hielo','ola'];
 /* Cada número va en una o dos letras de estas 64. Una pieza son 11 letras y un disparo 7. */
@@ -404,7 +418,7 @@ function enc(){let t='';for(let i=0;i<NC;i+=4){let v=0;for(let j=0;j<4;j++)v=v*2
  const s={t,c:Math.round(G.ck*1000),pr:+Math.max(0,G.pre).toFixed(1),l:+G.left.toFixed(1),o:G.over,p:G.pl.map(p=>+p.m.toFixed(1)),b:G.pl.map(p=>Math.round(p.bl)),...(G.pl.length>2?{hs:G.duos?G.pl.map(mano):[mano(G.pl[0]),0,mano(yo)]}:{h:mano(yo)[0],q:mano(yo)[1],w:mano(yo)[2]}),
   e:G.en.slice(0,110).map(e=>c2(e.i&4095)+c1(ART_K.indexOf(e.k))+c2(e.x*FINO)+c2(e.y*FINO)+c1(vuelta(e.a)/TAU*63)+c1(Math.ceil(clamp(e.hp/e.max,0,1)*20)+(e.moj>0?21:0))+c1(e.b?(e.perm?21:Math.ceil(e.life/e.ml*20)):0)+c1(e.o+(e.frz>0?2:0)+(e.born>0?4:0)+(e.q>1?8:0)+(e.br?16:0)+(e.sf>0||e.caido?32:0))).join(''),
   z:G.sp.slice(0,18).map(z=>[SPK.indexOf(z.k)*2+z.o,r(z.x),r(z.y),Math.round(z.t*20),z.rr?1:0])};
- if(G.cg)s.cg=[G.cg.o,G.cg.n,+G.cg.f.toFixed(1),+G.cg.d.toFixed(1)];
+ if(G.cg)s.cg=[G.cg.o,G.cg.n,+G.cg.f.toFixed(1),+G.cg.d.toFixed(1),G.cg.fin?1:0];
  s.n=SONQ.splice(0);if(G.coop&&G.pl[0].used!==G.avi){G.avi=G.pl[0].used;if(G.avi)s.n.push([SON.indexOf('aliado'),KEYS.indexOf(G.pl[0].ult)])}
  s.f=G.fx.filter(f=>(f.beam||f.zap||f.plus)&&!f.env).slice(0,10).map(f=>{f.env=1;return[f.beam?(f.pr?2+f.pr:0):f.zap?1:2,f.o,r(f.x),r(f.y),r(f.x2||0),r(f.y2||0)]});
  /* la sala no admite mensajes de más de 4 KB: si no cabe todo, se quedan fuera los disparos más viejos */
@@ -429,15 +443,15 @@ function dec(s,g){if(!s||typeof s!=='object')return;if(!g.rep)ULT=s;const si=g.r
  const D=typeof s.s==='string'?s.s:'';g.sh=[];for(let i=0;i+DZ<=D.length&&g.sh.length<400;i+=DZ){const f=n1(D,i+6),m=gi?-1:1,b=f&4;const z={x:X(n2(D,i)*FQ),y:Y(n2(D,i+2)*FQ),vx:m*(n1(D,i+4)-32)/2.25,vy:m*(n1(D,i+5)-32)/2.25,o:L(f),q:Q(f&1,f&32),bolt:f&2,b,air:f&8,alto:f&16?1:0,t:.3};z.x+=z.vx*ade;z.y+=z.vy*ade;rebota(z);g.sh.push(z)}
  g.sp=lista(s.z,18).filter(a=>Array.isArray(a)&&SPK[a[0]>>1]).map(a=>({k:SPK[a[0]>>1],o:L(a[0]),q:L(a[0]),f:1,x:X(num(a[1],0,999)),y:Y(num(a[2],0,999)),t:num(a[3],0,200)/20,...(a[4]?{rr:1.35}:{})}));
  for(const a of lista(s.f,10)){if(!Array.isArray(a))continue;const p={x:X(num(a[2],0,999)),y:Y(num(a[3],0,999)),x2:X(num(a[4],0,999)),y2:Y(num(a[5],0,999)),o:L(a[1])};g.fx.push(a[0]===2?{plus:1,l:.8,...p}:a[0]===1?{zap:1,l:.3,...p}:{beam:1,l:.3,pr:a[0]>2?num(a[0],3,5)-2:0,...p})}
- for(const a of lista(s.n,16)){const k=Array.isArray(a)&&de(SON,a[0]),v=k&&num(a[1],-1,99);if(!k)continue;if(k==='boss'){const b=Object.values(POW)[v];if(b)ev(k,b[0])}else ev(k,k==='put'||k==='brava'||k==='aliado'?KEYS[v]:k==='big'||k==='apuro'?L(v):k==='reac'?(clamp(v,0,7)>>1)*2+L(v&1):v)}
- if(g.cg){const a=lista(s.cg,4);g.cg.o=a[0]===0||a[0]===1?L(a[0]):2;g.cg.n=num(a[1],0,CGM)|0;g.cg.f=num(a[2],0,9);g.cg.d=num(a[3],0,9)}
+ for(const a of lista(s.n,16)){const k=Array.isArray(a)&&de(SON,a[0]),v=k&&num(a[1],-1,99);if(!k)continue;if(k==='boss'){const b=Object.values(POW)[v];if(b)ev(k,b[0])}else ev(k,k==='put'||k==='brava'||k==='aliado'?KEYS[v]:k==='big'||k==='apuro'||k==='cerco'?L(v):k==='reac'?(clamp(v,0,7)>>1)*2+L(v&1):v)}
+ if(Array.isArray(s.cg)&&s.cg[4]===1&&!g.cg)g.cg={o:2,n:1,t:0,f:0,d:1.3,fin:1};if(g.cg?.fin&&!s.cg)g.cg=null;if(g.cg){const a=lista(s.cg,5);g.cg.o=a[0]===0||a[0]===1?L(a[0]):2;g.cg.n=num(a[1],0,CGM)|0;g.cg.f=num(a[2],0,9);g.cg.d=num(a[3],0,9)}
  g.over=s.o===2?2:s.o===0||s.o===1?L(s.o):null}
 const rebota=s=>{if(!s.b)return;if(s.x<0||s.x>C){s.vx*=-1;s.x=clamp(s.x<0?-s.x:2*C-s.x,0,C)}if(s.y<0||s.y>R){s.vy*=-1;s.y=clamp(s.y<0?-s.y:2*R-s.y,0,R)}};
 /* Un fotograma del invitado: cada pieza va por donde estaba hace RETRASO segundos, entre las dos últimas fotos que la rodean */
 function viewStep(dt){G.lt=(G.lt||0)+dt;const t=G.lt+(G.of||0)-RETRASO;
  for(const e of G.en){e.t+=dt;e.hit-=dt;const H=e.hs;if(!H||!H.length)continue;while(H.length>2&&H[1][0]<=t)H.shift();const a=H[0],b=H[1];
   if(!b){e.x=a[1];e.y=a[2];e.a=a[3];continue}const k=clamp((t-a[0])/(b[0]-a[0]),0,2);e.x=clamp(a[1]+(b[1]-a[1])*k,0,C);e.y=clamp(a[2]+(b[2]-a[2])*k,0,R);e.a=a[3]+Math.atan2(Math.sin(b[3]-a[3]),Math.cos(b[3]-a[3]))*Math.min(1,k)}
- for(const s of G.sh){s.t=(s.t||0)+dt;s.x+=s.vx*dt;s.y+=s.vy*dt;rebota(s)}for(const s of G.sp)s.t=Math.max(0,s.t-dt);bastiones(dt,false);fxStep(dt)}
+ for(const s of G.sh){s.t=(s.t||0)+dt;s.x+=s.vx*dt;s.y+=s.vy*dt;rebota(s)}for(const s of G.sp)s.t=Math.max(0,s.t-dt);bastiones(dt,false);cercos(dt,false);fxStep(dt)}
 /* El anfitrión se ha caído: el invitado sigue la partida con lo que ve. Lo que la foto no cuenta (recargas, daño) se rellena con lo normal de cada carta. */
 const CARTA={brocha:'brochas',huevo:'fenix'};
 function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.k],u=UN[e.k],p=g.pl[e.q]||g.pl[e.o],lv=p.lv||{};e.f=lvF(lv[CARTA[e.k]||e.k]??lv.all)*(AJ[CARTA[e.k]||e.k]||1);const max=(u?u.hp:e.k==='huevo'?46:c.hp||50)*e.f*(g.mod==='duros'?1.7:1);e.hp=Math.max(1,e.hp/20*max);e.max=max;

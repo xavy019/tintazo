@@ -23,3 +23,14 @@ const priBoton=()=>priV()?`<button class="fl prb" id="prb">${avc('estrella',0,'i
 function priAsoma(){if(Guia.estado().b===1&&(!P.pa||P.pa.c.includes(0))){setTimeout(()=>{if(mode==='menu'&&$('modal').hidden&&!$('abre')&&!Guia.activa())Guia.paseo()},400);return true}
  if(!priV())return false;if(!P.pa.c.includes(0)&&PRI[0].ok()){setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))priCobra(0,()=>{tab('inicio');Guia.paseo()||priSheet()})},500);return true}
  if(Guia.estado().b===3){P.tu.b=4;save();setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))priSheet()},500);return true}return false}
+
+/* Novedades: una hoja que sale una sola vez a quien ya había jugado, al volver después de una versión con cosas que se notan. P.nov = última que ha visto.
+   A quien empieza se le da por vista. También está en Ajustes */
+const NOVN=125,nvS=d=>`<svg viewBox="0 0 96 76" aria-hidden="true"><rect x="2" y="2" width="92" height="72" rx="13" fill="#2f7fe8" stroke="#1c2036" stroke-width="4"/>${d}</svg>`,
+ NOVD=[[()=>nvS('<path d="M4 15A11 11 0 0 1 15 4H81A11 11 0 0 1 92 15V34C82 29 77 42 66 37C55 31 50 45 38 40C27 35 18 46 4 38Z" fill="#ff4a4a"/><path d="M4 38C18 46 27 35 38 40C50 45 55 31 66 37C77 42 82 29 92 34" fill="none" stroke="#fff" stroke-width="4"/>'),'Pintura líquida','Adiós a la cuadrícula: ahora el campo son manchas de verdad.'],
+ [()=>nvS('<clipPath id="nvc"><path d="M26 26C36 12 62 14 70 28C78 44 64 60 46 60C28 60 17 42 26 26Z"/></clipPath><g clip-path="url(#nvc)"><rect width="96" height="76" fill="#ff4a4a"/><path d="M10 60L50 10M26 70L66 20M44 74L84 24" stroke="#fff" stroke-width="7" opacity=".85"/></g><path d="M26 26C36 12 62 14 70 28C78 44 64 60 46 60C28 60 17 42 26 26Z" fill="none" stroke="#fff" stroke-width="4"/>'),'Cercar','Rodea una mancha rival sin dejarle salida y se vuelve tuya.'],
+ [()=>nvS('<path d="M30 18H66C74 30 74 48 66 60H30C22 48 22 30 30 18Z" fill="#dfe5f7" stroke="#1c2036" stroke-width="4"/><path d="M26 28H70M26 50H70" stroke="#ffb92e" stroke-width="7"/><circle cx="48" cy="39" r="6" fill="#ff4a4a" stroke="#1c2036" stroke-width="3"/>'),'Barril final','A falta de 30 segundos cae uno en el centro. Rodéalo tú.'],
+ [()=>avc('dragon',0,'',190,150),'Cartas que cambian al subir','De taller, cobre, oro y maestro: cada nivel se nota.'],
+ [()=>suIns(3,70),'El último en pie','Elige ayudante y gana insignias cada mes.']];
+function novedades(){modal(`<h2>Novedades</h2><div class="novl">${NOVD.map(([d,t,x],i)=>`<div style="--i:${i}">${d()}<span><b>${t}</b><small>${x}</small></span></div>`).join('')}</div><button class="gold go" id="ok">¡A probarlo!</button>`);$('ok').onclick=()=>{snd('ui');close()}}
+function novAsoma(){if((P.nov|0)>=NOVN)return false;const ve=!P.first&&jugadas()>2;P.nov=NOVN;save();if(!ve)return false;setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre')&&!Guia.activa())novedades()},700);return true}

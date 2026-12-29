@@ -6,6 +6,7 @@ const YO=Math.random().toString(36).slice(2,9)+Date.now().toString(36);
 const LETRAS=[...'ABCDEFGHJKLMNPRSTUVXYZ'],codigo=()=>Array.from({length:4},()=>pick(LETRAS)).join('');
 const tiene=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k),aIdx=a=>clamp(Number.isFinite(+a)?a|0:0,0,JSEM);
 const espera=ms=>new Promise(r=>setTimeout(r,ms)),conTope=(p,ms)=>Promise.race([p,espera(ms).then(()=>{throw Error('tarda')})]);
+const rgOk=g=>typeof g==='string'&&SUMO.includes(g)?g:undefined;
 const CAIDA=8,CALLADO=10;             // segundos: alguien que ha salido de la sala · alguien que sigue en ella pero no dice nada
 /* Quién juega con quién en la cola. Todos ven la misma lista, así que a todos les sale lo mismo. Va por orden de llegada para que
    los que entran no descoloquen a los de delante. Primero los que buscan el mismo asalto; los que sobran, entre ellos. */
@@ -24,7 +25,7 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
  /* entra en una sala; si mientras tanto se ha cancelado, sale sin hacer ruido */
  async sala(c){const k=this.tk,r=await conTope(this.room.join('t-'+c.toLowerCase()),8000);if(k!==this.tk){try{r.leave()}catch{}throw Error('cancelado')}return r},
  async abreSala(){this.cod=codigo();this.r=await this.sala(this.cod);this.role='h';await this.manda({...this.me(),host:1,m:this.modo,a:this.a})},
- list(){const b=$('nets');if(!b)return;const no=x=>{for(const i of['mk','jn'])if($(i))$(i).disabled=x};if(!this.room){b.textContent=window.TINTAZO_SERVIDOR?performance.now()<12e4?'Encendiendo el juego en línea. La primera vez tarda como mucho un par de minutos.':'Sin conexión. Se reintenta sola.':window.TINTAZO_APP?'Sin conexión.':'Sin conexión. Abre el juego desde su enlace, con tu cuenta de Claude y una invitación.';no(true);return}
+ list(){const b=$('nets');if(!b)return;const no=x=>{for(const i of['mk','jn'])if($(i))$(i).disabled=x};if(!this.room){b.textContent=window.TINTAZO_SERVIDOR?performance.now()<12e4?'Encendiendo el juego en línea. La primera vez tarda como mucho un par de minutos.':'Sin conexión. Se reintenta sola.':window.TINTAZO_APP?'Sin conexión.':'Sin conexión. Para jugar en línea, abre la web del juego.';no(true);return}
   no(false);b.textContent='';const g=this.room.peers().filter(p=>{const o=p.presence?.open;return!p.sameTab&&o&&typeof o.c==='string'&&/^[A-Z]{4}$/.test(o.c)&&o.v===VER&&(!this.ver||(o.m==='coop'?'coop':'duelo')===this.ver)}).slice(0,12);if(!g.length){b.textContent=this.ver==='coop'?'Nadie espera compañero ahora mismo.':'Nadie espera rival ahora mismo.';return}
   for(const p of g){const o=p.presence.open,z=document.createElement('button'),nm=String(o.nm||'alguien').slice(0,14);z.textContent=o.m==='duos'?'2 contra 2 con '+nm:o.m==='coop'?`${aIdx(o.a)>=JSEM?'Jefe de la semana':'Asalto '+(aIdx(o.a)+1)} con ${nm}`:'Jugar contra '+nm;z.onclick=()=>o.m==='duos'?duos.entra(o.c):this.enter(o.c);b.append(z)}},
  /* ---- Con código ---- */
@@ -54,8 +55,8 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
   this.modo=d.m==='coop'?'coop':'duelo';this.peer=peer;this.foeId=String(d.id||'');this.foe=this.clean(d);return true},
  lee(d){
   if(this.role==='g'&&Number.isInteger(d.par)&&d.par!==this.par&&d.st&&(!ctx||mode==='end')){this.par=d.par;this.tc=-1;this.a=aIdx(d.a);this.mia=this.suya=null;this.central({open:null,cola:null,q:null,reta:null});
-   begin(this.modo==='coop'?{type:'coop',a:this.a,role:'g',ali:this.foe}:{type:'net',role:'g',rk:this.rk,foe:this.foe,map:tiene(MAPS,d.map)?d.map:'llano'})}
-  if(Array.isArray(d.lst)&&d.lst[0]===this.par&&mode==='end'&&!this.suya){this.suya={a:aIdx(d.lst[1])};const e=$('esp');if(e&&!this.mia)e.textContent=this.foe.nm+' quiere seguir.';this.quizas();return}
+   begin(this.modo==='coop'?{type:'coop',a:this.a,role:'g',ali:this.foe}:{type:'net',role:'g',rk:this.rk,foe:this.foe,map:tiene(MAPS,d.map)?d.map:'llano',mod:rgOk(d.mod)})}
+  if(Array.isArray(d.lst)&&d.lst[0]===this.par&&mode==='end'&&!this.suya){this.suya={a:aIdx(d.lst[1]),g:rgOk(d.lst[2])};const e=$('esp');if(e&&!this.mia)e.textContent=this.foe.nm+' quiere seguir.';this.quizas();return}
   if(!this.juega()||!G)return;
   if(Array.isArray(d.em)&&Number.isInteger(d.em[0])&&d.em[0]!==this.em){this.em=d.em[0];emote(ctx.type==='coop'?2:1,d.em[1]|0)}
   if(d.bye!==undefined&&d.bye===this.par){this.seVa('ha ido');return}
@@ -63,9 +64,9 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
    if(Array.isArray(d.acts)){const s=ctx.type==='coop'?2:1;for(const a of d.acts.slice(-8)){if(!Array.isArray(a)||!Number.isInteger(a[0])||a[0]<=this.seen||!Array.isArray(a[1]))continue;this.seen=a[0];this.callado=0;const z=a[1];
     if(z[0]===1)turn(s,+z[1],+z[2]);else{const i=z[1]|0;if(i>=0&&i<HAND&&G.pl[s].hand[i]===KEYS[z[2]|0])play(s,i,+z[3],+z[4])}}}}
   else if(d.st&&d.par===this.par&&d.st.c>this.tc){this.tc=d.st.c;this.callado=0;if(Array.isArray(d.mv)&&d.mv[2]===this.par&&KEYS[d.mv[0]|0]&&Number.isFinite(d.mv[1]))G.mv=[KEYS[d.mv[0]|0],clamp(Math.round(d.mv[1]),1,100)];dec(d.st,G)}},
- start(){this.par++;this.mia=this.suya=null;SONQ.length=0;const co=this.modo==='coop',map=this.map=co?asalto(this.a).map:pick(this.rk?ARENAS[arenaDe(P.tro)].m:Object.keys(MAPS));this.central({open:null,cola:null,q:null,reta:null});
-  begin(co?{type:'coop',a:this.a,role:'h',ali:this.foe}:{type:'net',role:'h',rk:this.rk,foe:this.foe,map});G.pre=4.7;this.callado=0;this.manda(this.foto())},
- foto(){return{go:this.peer,m:this.modo,a:this.a,map:this.map,par:this.par,lst:null,st:enc()}},
+ start(){this.par++;/* en la revancha manda la regla de quien perdió */this.mod=this.modo!=='coop'&&!this.rk?rgOk(this.res===1?this.mia?.g:this.res===0?this.suya?.g:0):undefined;this.res=undefined;this.mia=this.suya=null;SONQ.length=0;const co=this.modo==='coop',map=this.map=co?asalto(this.a).map:pick(this.rk?ARENAS[arenaDe(P.tro)].m:Object.keys(MAPS));this.central({open:null,cola:null,q:null,reta:null});
+  begin(co?{type:'coop',a:this.a,role:'h',ali:this.foe}:{type:'net',role:'h',rk:this.rk,foe:this.foe,map,mod:this.mod});G.pre=4.7;this.callado=0;this.manda(this.foto())},
+ foto(){return{go:this.peer,m:this.modo,a:this.a,map:this.map,mod:this.mod||null,par:this.par,lst:null,st:enc()}},
  act(a){this.acts=[...this.acts,[++this.n,a]].slice(-6);this.manda({acts:this.acts})},
  /* Lo que hace el invitado va en coordenadas del anfitrión: giradas en el duelo, tal cual en cooperativo */
  xy(a,b){return ctx.type==='coop'?[+a.toFixed(2),+b.toFixed(2)]:[+(C-a).toFixed(2),+(R-b).toFixed(2)]},
@@ -93,8 +94,10 @@ const net={room:null,r:null,off:[],peer:null,role:null,modo:'duelo',a:0,cod:'',r
  quit(){const r=this.r;this.manda({bye:this.par});this.r=null;this.leave();if(r)setTimeout(()=>{try{r.leave()}catch{}},1500)},
  /* Otra con la misma persona: empieza cuando los dos lo han pedido. Si cada uno pide un asalto, el más bajo. */
  sigue(){return!!(this.r&&this.peer&&!this.gone&&!this.rk)},
- otra(a=0){this.mia={a};modal(`<h2>${this.modo==='coop'?'Otro asalto':'Revancha'}</h2><p id="esp" aria-live="polite"></p><div class="row" id="espb"></div><button id="qt">Inicio</button>`,{fix:1});$('qt').onclick=()=>{close();menu('inicio')};
-  if(!this.sigue()){this.sinPareja();return}$('esp').textContent=`Esperando a ${this.foe.nm}`;this.manda({lst:[this.par,a]});this.quizas()},
+ otra(a=0,g){if(g===undefined&&this.modo!=='coop'&&this.res===1&&this.sigue()){this.regla(a);return}this.mia={a,g};modal(`<h2>${this.modo==='coop'?'Otro asalto':'Revancha'}</h2><p id="esp" aria-live="polite"></p><div class="row" id="espb"></div><button id="qt">Inicio</button>`,{fix:1});$('qt').onclick=()=>{close();menu('inicio')};
+  if(!this.sigue()){this.sinPareja();return}$('esp').textContent=this.modo!=='coop'&&this.res===0&&!this.suya?`${this.foe.nm} ha perdido: elige la regla de la revancha`:`Esperando a ${this.foe.nm}`;this.manda({lst:[this.par,a,g||0]});this.quizas()},
+ /* quien pierde contra un amigo elige una regla para la siguiente: tres a suertes o ninguna. Vale igual para los dos */
+ regla(a){const K=shuf([...SUMO]).slice(0,3);modal(`<h2>Tú eliges la regla</h2><p>Has perdido, así que la revancha es a tu manera. Vale para los dos.</p><div class="suay">${K.map(k=>`<button data-rg="${k}">${avc(SURE[k][2],0,'',150)}<span><b>${SURE[k][0]}</b><small>${SURE[k][1]}</small></span></button>`).join('')}</div><button id="sinrg">Sin regla</button>`,{fix:1});const va=g=>{snd('level');this.otra(a,g)};$('modal').querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>va(b.dataset.rg));$('sinrg').onclick=()=>va('')},
  quizas(){if(this.role!=='h'||!this.mia||!this.suya)return;this.a=Math.min(this.mia.a,this.suya.a);this.start()},
  sinPareja(){const e=$('esp');if(!e)return;e.textContent=`${this.foe?.nm||'La otra persona'} se ha ido.`;const b=$('espb');if(b&&this.modo==='coop'&&!b.firstChild){const z=document.createElement('button'),a=this.mia?.a??this.a;z.className='gold';z.textContent='Seguir con la máquina';z.onclick=()=>{this.leave();begin({type:'coop',a:Math.min(a,P.coA)})};b.append(z)}},
  async leave(){this.tk++;this.off.forEach(f=>{try{f()}catch{}});this.off=[];const r=this.r;Object.assign(this,{r:null,peer:null,gone:false,recon:false,cola:0,mia:null,suya:null});try{this.central({open:null,cola:null,q:null,reta:null});await r?.leave()}catch{}}};
