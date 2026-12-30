@@ -33,7 +33,7 @@ function soPaso(){const s=G.so,p=G.pl[1];if(!s||G.over!==null||G.pre>0)return;
 function soPartida(c){const s=c.s;c.map=s.map;c.name=`La sombra de ${s.nm}`;return{decks:[deck(),s.dk],lv:[{},{all:SONIV}],map:s.map,time:SOT}}
 const soMia=s=>s.u!=='0'&&s.u===P.uid;
 /* ---- mandar y recibir ---- */
-const soWeb=()=>/^https:/.test(location.href)&&/github\.io$/.test(location.hostname)||ENL,soDir=q=>soWeb()?location.origin+location.pathname+'#sombra='+q:q;
+const soWeb=()=>/^https:/.test(location.href)&&/github\.io$/.test(location.hostname)||ENL,soDir=q=>soWeb()?WEB+'#sombra='+q:q;
 /* la hoja de compartir del móvil; si no hay, se copia; si tampoco, se enseña el texto en lugar del botón */
 async function compart(t,b){snd('ui');try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);if(b?.isConnected)b.textContent='Copiado. Pégalo en el chat'}catch{if(b?.isConnected){const a=document.createElement('textarea');a.className='rdt';a.readOnly=true;a.rows=3;a.value=t;a.setAttribute('aria-label','Texto para tu amigo');b.replaceWith(a);a.focus();a.select()}}}

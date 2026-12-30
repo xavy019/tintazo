@@ -2,7 +2,7 @@
    Con servidor propio, crear una partida da también un enlace (?sala=ABCD). Quien lo abre entra directo, aunque no haya jugado nunca. */
 const ENL=!!window.TINTAZO_SERVIDOR;if(ENL)ABRE.ami=0;
 let enlSala='';if(ENL)try{const u=new URL(location.href),c=(u.searchParams.get('sala')||'').toUpperCase();if(/^[A-Z]{4}$/.test(c))enlSala=c;if(u.searchParams.has('sala')){u.searchParams.delete('sala');history.replaceState(null,'',u)}}catch{}
-const enlDe=c=>location.origin+location.pathname+'?sala='+c,enlBoton=()=>ENL?'<button class="gold go" id="inv">Mandar enlace</button>':'';
+const WEB=window.TINTAZO_APP?'https://xavy019.github.io/tintazo/':location.origin+location.pathname,enlDe=c=>WEB+'?sala='+c,enlBoton=()=>ENL?'<button class="gold go" id="inv">Mandar enlace</button>':'';
 async function enlManda(c){const t=`${P.name} te reta en Tintazo. Entra y jugamos: ${enlDe(c)}`,b=$('inv');snd('ui');try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);if(b)b.textContent='Copiado. Pégalo en el chat'}catch{if(b){const a=document.createElement('textarea');a.className='rdt';a.readOnly=true;a.rows=3;a.value=t;a.setAttribute('aria-label','Texto con el enlace');b.replaceWith(a);a.focus();a.select()}}}
 function enlPon(c){if($('inv'))$('inv').onclick=()=>enlManda(c)}

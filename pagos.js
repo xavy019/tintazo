@@ -20,7 +20,7 @@
        restaurar:async()=>['sin_anuncios'],             // compras para siempre que tiene esta cuenta
        consentimiento:async({revisar})=>({puede:true,personal:false}),   // obligatorio para enseñar anuncios
        anuncio:async(motivo,{personal})=>({ok:true}),   // vídeo con premio, siempre voluntario
-       intermedio:async({personal})=>{} }               // anuncio entre partidas: hoy no se usa
+       intermedio:async({personal})=>{} }               // anuncio entre partidas (app.js pone AdMob)
    Pasos en PUBLICAR.md. */
 const PACKS=[{id:'gemas_80',g:80,eur:'0,99 €',num:.99,mon:'EUR',n:'Puñado'},{id:'gemas_450',g:450,eur:'4,99 €',num:4.99,mon:'EUR',n:'Bote'},{id:'gemas_1000',g:1000,eur:'9,99 €',num:9.99,mon:'EUR',n:'Cubo'},{id:'gemas_2200',g:2200,eur:'19,99 €',num:19.99,mon:'EUR',n:'Barril'},{id:'gemas_6000',g:6000,eur:'49,99 €',num:49.99,mon:'EUR',n:'Carro'},{id:'gemas_13000',g:13000,eur:'99,99 €',num:99.99,mon:'EUR',n:'Montaña'}];
 /* Se compran una vez y son para siempre. "Sin anuncios" quita los que saltan solos; los de premio siguen estando para quien los quiera */
@@ -40,9 +40,10 @@ const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||windo
  TOPE:12,                      // vídeos con premio al día
  CADA:10*6e4,TOPEI:4,          // los que saltan solos, si algún día los hay: uno cada 10 minutos y 4 al día
  get prueba(){return!this.puente&&!this.app},
- get cerrada(){return!this.puente&&this.app},   // app sin pagos (así puede ser la primera versión): la tienda esconde euros y vídeos
+ get cerrada(){return this.app&&!this.puente?.anuncio},   // app sin anuncios: no se enseñan vídeos
+ get sinEuros(){return this.app&&!this.puente?.comprar},   // app sin pagos: no se enseñan euros
  get sinAnuncios(){return this.mias.has('sin_anuncios')},
- get vendeSinAnuncios(){return!!this.puente?.intermedio&&!this.sinAnuncios},   // no se vende si no hay nada que quitar
+ get vendeSinAnuncios(){return!!this.puente?.comprar&&!!this.puente?.intermedio&&!this.sinAnuncios},   // no se vende si no hay nada que quitar
  enEuros(g){const p=PACKS[0];return p.num?(Math.ceil(g/p.g*p.num*100-1e-6)/100).toLocaleString('es-ES',{style:'currency',currency:p.mon||'EUR'}):''},
  async cargar(){try{const q=await this.puente?.precios?.();if(q)for(const p of[...PACKS,...UNICOS,...LOTES]){const z=q[p.id];if(!z)continue;p.eur=z.txt||String(z);p.num=+z.num||0;p.mon=z.mon||'EUR'}}catch{}},
 
@@ -56,7 +57,7 @@ const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||windo
  async anuncio(motivo){if(this.ocupado)return this.falla('ocupado');
   return this.turno(async()=>{if(this.prueba)return await this.cartel();if(!this.puente?.anuncio)return this.falla('sin_anuncio');if(!await this.consentir())return false;
    const r=this.lee(await this.puente.anuncio(motivo,{personal:this.permiso.personal}),'a_medias');return r.ok||this.falla(r.cod)},'sin_anuncio')},
- /* Entre partidas. El juego no lo llama: hoy solo hay vídeos voluntarios. No sale en prueba, ni a quien ha comprado "sin anuncios" */
+ /* Entre partidas: al seguir desde la pantalla final, con tope por tiempo y por día. No sale en prueba, ni a quien ha comprado "sin anuncios" */
  async intermedio(){if(this.ocupado||!this.puente?.intermedio||this.sinAnuncios)return false;const d=new Date().toDateString(),v=this.lista('tintazo_inter')[0]||{},n=v.d===d?v.n:0;if(n>=this.TOPEI||Date.now()-(v.t||0)<this.CADA)return false;
   return this.turno(async()=>{if(!await this.consentir(false,true))return false;await this.puente.intermedio({personal:this.permiso.personal});this.guarda('tintazo_inter',[{d,n:n+1,t:Date.now()}]);return true},'cancelada')},
  /* Decir que no a los anuncios personalizados no quita ningún premio */
@@ -83,4 +84,4 @@ const Pagos={puente:window.TINTAZO_PUENTE||null,app:!!(window.TINTAZO_APP||windo
  cartel(){return new Promise(ok=>{const d=document.createElement('div');d.id='cartel';let n=5;d.innerHTML='<div><b>Aquí irá un anuncio</b><p>Versión de prueba: no hay anuncios de verdad.</p><i class="num">5</i><button hidden>Cobrar premio</button></div>';document.body.append(d);
   const b=d.querySelector('button'),i=setInterval(()=>{n--;d.querySelector('i').textContent=n;if(n<=0){clearInterval(i);d.querySelector('i').remove();b.hidden=false;b.focus()}},1000);b.onclick=()=>{d.remove();ok(true)}})}};
 /* Los precios, cuanto antes. Lo pendiente, unos segundos después: antes hay que tener cargada la partida de la nube, que si no la pisa */
-if(Pagos.puente){Pagos.mias=new Set(Pagos.lista('tintazo_compras').filter(i=>UNICOS.some(p=>p.id===i)));Pagos.cargar();addEventListener('load',()=>setTimeout(()=>Pagos.arrancar(),5000))}
+if(Pagos.puente){Pagos.mias=new Set(Pagos.lista('tintazo_compras').filter(i=>UNICOS.some(p=>p.id===i)));addEventListener('load',()=>{Pagos.cargar();setTimeout(()=>Pagos.arrancar(),5000)})}
