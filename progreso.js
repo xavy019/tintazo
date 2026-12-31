@@ -5,7 +5,7 @@ const day=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*
 
 /* ================= Progreso guardado ================= */
 /* Nivel de jugador que abre cada carta. Al llegar, la carta es tuya: no se compra ni sale al azar. */
-const REQ={rodillo:2,portal:3,mina:3,hielo:4,globo:5,arquera:5,surtidor:6,laser:7,halcon:8,lluvia:9,tesla:10,sierra:12,colmena:14,gigante:16,traca:11,maga:13,mortero:18,caracol:20,huesos:3,pulpo:15};
+const REQ={rodillo:2,refresco:4,remolino:8,portal:3,mina:3,hielo:4,globo:5,arquera:5,surtidor:6,laser:7,halcon:8,lluvia:9,tesla:10,sierra:12,colmena:14,gigante:16,traca:11,maga:13,mortero:18,caracol:20,huesos:3,pulpo:15};
 const UPC=[0,80,120,180,260,370,520,700,920,1200],MAXL=10,PMAX=40;
 const need=l=>50+25*(l-1);                       // experiencia para pasar del nivel l al siguiente
 const plv=x=>{let l=1;while(l<PMAX&&x>=need(l)){x-=need(l);l++}return{l,x,n:l<PMAX?need(l):0}};
@@ -71,13 +71,13 @@ const contra=(r,own)=>own.map(x=>[x,(VS[r][x]||0)+(lvOf(x)-1)*1.5]).sort((a,b)=>
 function mazoContra(r){const l=contra(r,P.own).map(z=>z[0]),m=[],n=z=>m.filter(k=>CARDS[k].t===z).length;const u=l.filter(k=>CARDS[k].t==='u').slice(0,2),d=l.filter(k=>CARDS[k].t==='d').slice(0,1);m.push(...u,...d);for(const k of l)if(m.length<DECK&&!m.includes(k)&&(CARDS[k].t!=='h'||n('h')<2))m.push(k);return m}
 
 /* ================= Misiones ================= */
-const MS=[{k:'win',n:3,t:'Gana 3 partidas'},{k:'win',n:1,t:'Gana una partida'},{k:'tiles',n:500,t:'Pinta 500 casillas'},{k:'def',n:12,t:'Coloca 12 defensas'},{k:'cards',n:40,t:'Juega 40 cartas'},{k:'star',n:3,t:'Consigue 3 estrellas en niveles'},{k:'play',n:4,t:'Termina 4 partidas'},{k:'ev',n:1,t:'Gana el evento de hoy'},{k:'cerco',n:5,t:'Cerca 5 manchas del rival'},{k:'emo',n:3,t:'Dile 3 frases a tu rival'},{k:'moment',n:1,t:'Gana un 15 % de campo en 4 segundos'},{k:'three',n:1,t:'Gana con el 80 % del campo'}];
+const MS=[{k:'win',n:3,t:'Gana 3 partidas'},{k:'win',n:1,t:'Gana una partida'},{k:'tiles',n:500,t:'Pinta 500 casillas'},{k:'def',n:12,t:'Coloca 12 defensas'},{k:'cards',n:40,t:'Juega 40 cartas'},{k:'star',n:3,t:'Consigue 3 estrellas en niveles'},{k:'play',n:4,t:'Termina 4 partidas'},{k:'ev',n:1,t:'Gana el evento de hoy'},{k:'cerco',n:5,t:'Cerca 5 manchas del rival'},{k:'emo',n:3,t:'Dile 3 frases a tu rival'},{k:'moment',n:1,t:'Gana un 15 % de campo en 4 segundos'},{k:'three',n:1,t:'Gana con el 80 % del campo'},{k:'zona',n:1,t:'Gana en la Zona dorada'},{k:'repa',n:1,t:'Gana en el Reparto'},{k:'hech',n:6,t:'Lanza 6 hechizos'},{k:'tiles',n:1500,t:'Pinta 1.500 casillas'},{k:'cards',n:80,t:'Juega 80 cartas'}];
 /* Retos de la semana: empiezan cada lunes */
-const WK=[{k:'win',n:12,t:'Gana 12 partidas'},{k:'tiles',n:4000,t:'Pinta 4.000 casillas'},{k:'boss',n:1,t:'Gana a un jefe'},{k:'cards',n:250,t:'Juega 250 cartas'},{k:'star',n:9,t:'Consigue 9 estrellas'},{k:'def',n:60,t:'Coloca 60 defensas'}];
+const WK=[{k:'win',n:12,t:'Gana 12 partidas'},{k:'tiles',n:4000,t:'Pinta 4.000 casillas'},{k:'boss',n:1,t:'Gana a un jefe'},{k:'cards',n:250,t:'Juega 250 cartas'},{k:'star',n:9,t:'Consigue 9 estrellas'},{k:'def',n:60,t:'Coloca 60 defensas'},{k:'zona',n:5,t:'Gana 5 veces en la Zona dorada'},{k:'repa',n:5,t:'Gana 5 veces en el Reparto'},{k:'hech',n:40,t:'Lanza 40 hechizos'}];
 const week=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
-function daily(){temporada();limpiaMazos();if(P.wd!==week()){P.wd=week();P.wk=shuf(WK).slice(0,3).map(m=>({...m,p:0,c:0}));save()}
+function daily(){temporada();limpiaMazos();if(P.wd!==week()){P.wd=week();P.wk=shuf(WK).slice(0,4).map(m=>({...m,p:0,c:0}));save()}
  /* y un reto de equipo, aparte de los tres */
- if(!P.wk.some(m=>m.k.startsWith('eq'))){P.wk.push({...pick(RETOS_EQ),p:0,c:0});save()}if(P.md!==day()){P.md=day();P.ms=shuf(MS).filter((m,i,a)=>a.findIndex(z=>z.k===m.k)===i).slice(0,3).map(m=>({...m,p:0,c:0}));save()}}
+ if(!P.wk.some(m=>m.k.startsWith('eq'))){P.wk.push({...pick(RETOS_EQ),p:0,c:0});save()}if(P.md!==day()){P.md=day();P.ms=shuf(MS).filter((m,i,a)=>a.findIndex(z=>z.k===m.k)===i).slice(0,4).map(m=>({...m,p:0,c:0}));save()}}
 const prog=(k,n)=>{if(k==='win')Clubes.gana();for(const m of[...P.ms,...P.wk])if(m.k===k)m.p=Math.min(m.n,m.p+n)};
 
 /* ================= Cooperativo ================= */

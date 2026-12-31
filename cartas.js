@@ -37,6 +37,8 @@ const E={
  huesos:{s:'noche',c:['#0c2a66','#2fc48e','#1f4a4a'],m:{gr:[[-.48,.24,'ataca',6,1,.2],[.48,.3,'anda',3,1,-.2],[0,-.4,'fiesta',7,1.1,0]],ry:.25,el:.08},z:1.16,f:['niebla','brillo']},
  tiburon:{s:'mar',c:['#e82a55','#ffa94a','#ff8a5c'],m:{act:['ataca',8],ry:.55,el:.02,rx:-.32},z:1.2,f:['espuma','gotas']},
  pulpo:{s:'mar',c:['#f23c24','#ffb84e','#e8553f'],m:{act:['ataca',6],ry:.22,el:.06},z:1.12,f:['tinta','burbujas']},
+ remolino:{s:'taller',c:['#35d0e8','#c6f6ff','#1f6f9e'],m:{ry:.2,el:.3},z:1.05,y:0,f:['burbujas','brillo']},
+ refresco:{s:'taller',c:['#53d86a','#e2ffd0','#1f7a44'],m:{ry:.35,el:.12},z:1.05,y:0,f:['burbujas','brillo']},
  gelatina:{s:'taller',c:['#ff4f98','#ffd98a','#b04a86'],m:{ry:.22,el:.12},z:1.1,y:-.02,f:['burbujas','brillo']}};
 /* dónde cae la boca de cada una en su dibujo, por galón: [x, y, y hacia dónde dispara]. Lo mide pruebas/anclas.py */
 /* cuánto crece cada galón respecto al de fábrica, para que en el dibujo la pieza no encoja al ganar corona o banderas */
