@@ -14,14 +14,19 @@ const Guia=(()=>{let L=null,i=0,S=null,cp=null,raf=0,t0=0,cor=0,alFin=null,campo
  const flojo=(d,mr)=>{const p=G.pl[1];p.ai={...BRAIN(d),r:0,st:{}};p.m=0;p.mr=mr;p.th=5};
  const malo=(k,x,y,o={})=>add(k,x,y,1,{q:1,f:.5,...(UN[k]||{b:1,r:.55,hp:40,life:99,ml:99}),...o});
  const L1=[
-  {t:'¡Hola! Soy Gota. Arrastra a los <b>Brochas</b> hasta el círculo.',m:'pon',k:'brochas',x:6,y:11.4,c:'guino'},
-  {t:'¡Eso es! Pintan todo lo que pisan.',m:'corre',s:3.4},
-  {t:'Lo <b>azul</b> es tuyo y lo <b>rojo</b>, suyo. Gana quien tenga <b>más campo de su color</b>.',f:()=>[de('#bar')]},
-  {t:'Cada carta cuesta <b>maná</b>: el número de la gota. Se rellena solo, pero úsalo bien y no te quedes sin.',f:()=>[de('#h0 .mana'),de('#h0 .cards')]},
-  {t:'¡Cuidado, te atacan! Pon un <b>Cañón</b> para defenderte. Las defensas van en <b>tu color</b>.',m:'pon',k:'canon',x:4,y:13,f:()=>[ci(4.2,6.6,1.9)],a(){for(const x of[3.4,4.3,5.2])malo('brocha',x,6.8)}},
+  {t:'¡Hola! Soy Gota. Esto es el campo: lo <b>azul</b> es tuyo y lo <b>rojo</b>, del rival.',f:()=>[de('#bw')],c:'guino'},
+  {t:'Gana quien tenga <b>más campo de su color</b> cuando se acabe el tiempo. Arriba ves el reloj y cómo vais.',f:()=>[de('#time'),de('#bar')]},
+  {t:'Abajo tienes tus <b>cartas</b>. La barra es el <b>maná</b>: se rellena solo, y cada carta gasta el número de su gota.',f:()=>[de('#h0 .mana'),de('#h0 .cards')]},
+  {t:'Arrastra a los <b>Brochas</b> hasta el círculo.',m:'pon',k:'brochas',x:6,y:11.4},
+  {t:'Son <b>tropas</b>: andan solas, pintan lo que pisan y pelean. Tú no las mueves.',m:'corre',s:3.4},
+  {t:'Las tropas solo se sueltan <b>sobre tu color</b>. Cuanto más avance tu pintura, más adelante podrás ponerlas.',f:()=>[cq(0,R/2,C,R)]},
+  {t:'Al usar una carta entra otra. Esta pequeña es la que <b>viene después</b>.',f:()=>[de('#h0 .next')]},
+  {t:'¡Cuidado, te atacan! El <b>Cañón</b> es una <b>defensa</b>: se queda quieta y dispara. Ponlo en tu color.',m:'pon',k:'canon',x:4,y:13,f:()=>[ci(4.2,6.6,1.9)],a(){for(const x of[3.4,4.3,5.2])malo('brocha',x,6.8)}},
   {t:'El Cañón dispara él solo y pinta lo que alcanza.',m:'corre',s:4.6,a(){malo('canon',9,5,{cd:9,hp:400})},z(){for(const e of G.en)if(e.o&&e.k==='canon')e.hp=30}},
-  {t:'Ese Cañón rojo molesta. Tira la <b>Bomba</b> encima: los hechizos llegan a <b>cualquier sitio</b>.',m:'pon',k:'bomba',x:9,y:5},
+  {t:'Ese Cañón rojo molesta. La <b>Bomba</b> es un <b>hechizo</b>: cae en <b>cualquier sitio</b>, también en lo rojo.',m:'pon',k:'bomba',x:9,y:5},
   {t:'¡Bum! Fuera, y más campo para ti.',m:'corre',s:2.6},
+  {t:'Recuerda: <b>tropas</b> para avanzar, <b>defensas</b> para aguantar y <b>hechizos</b> para rematar.',c:'guino'},
+  {t:'Un truco: no gastes todo el maná de golpe. Si te atacan, querrás tener para defenderte.'},
   {t:'Ahora tú solo. Quedan <b>30 segundos</b>: acaba con más color que él.',f:()=>[de('#time'),de('#bar')],a(){G.left=30;G.pl[0].m=8},c:'guino',z(){flojo(.02,.16)}}];
  const L2=[
   {t:'Ahora, el mapa. Los <b>muros</b> cortan el paso y hacen rebotar la pintura.',f:()=>[cq(3,13,5,14),cq(7,6,9,7)]},

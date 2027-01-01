@@ -780,3 +780,14 @@ dl dt.cb{background:linear-gradient(100deg,#1597d4,#8a5bff);color:#fff;border-ra
 .rpm{display:grid;grid-template-columns:52px 1fr;align-items:center;width:100%;gap:6px;font-weight:800}.rpm>div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;min-height:46px;background:#2f7bea26;border-radius:12px;padding:3px}.rpm.riv>div{background:#ff3d3d26}.rpm canvas{width:100%;height:auto}
 /* zona dorada */
 #zmk{position:absolute;left:50%;top:42px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#111827d0;color:#fff;border:2px solid #ffc42e;border-radius:14px;padding:3px 6px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}#zmk b{min-width:30px;text-align:center;border-radius:9px;font-size:18px;padding:0 4px}
+
+.fich{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fich span{flex:1 0 30%;background:#0001;border-radius:10px;padding:5px 6px;text-align:center}.fich small{display:block;font-size:11px;opacity:.7}.fich b{font-size:15px}
+.uso{text-align:left;margin:6px 0}
+.cw{position:relative}.cw>.mp{position:absolute;top:-6px;right:-4px;z-index:2}
+.cubo{text-align:left;margin:8px 0}.cubo span{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cubo small{font-size:11px;opacity:.7}.cubo .bar{position:relative}
+.gta{display:block;width:38px;height:38px;margin:0 auto;border-radius:0 50% 50% 50%;transform:rotate(45deg);border:3px solid #1c2036;background:#7fd0ff;box-shadow:inset 6px 6px 0 #fff6}
+.gta.e2{background:#6fe07a}.gta.e3{background:#b48cff}.gta.e4{background:#ffb92e}.gta.e5{background:linear-gradient(135deg,#ff7ae0,#ffe45c,#7dffd0)}
+.gtg{display:block;margin:14px auto;width:150px;height:150px;background:none;border:0;box-shadow:none}.gtg .gta{width:96px;height:96px;border-width:5px}
+.gtg.bota{animation:gbota .3s}.gtg.sube{animation:gsube .5s}
+@keyframes gbota{50%{transform:scale(.9)}}@keyframes gsube{40%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96) rotate(4deg)}}
+.gte{font-size:26px;color:#e59a00;margin:0;text-align:center;letter-spacing:3px}

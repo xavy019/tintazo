@@ -21,6 +21,6 @@ function torneo(){const t=toPend(),f=t.fin,rk=RK[(t.d+t.v)%RK.length],r=RV[rk];
 /* ================= La portada se abre poco a poco =================
    Quien empieza ve solo lo que le hace falta. A quien ya jugaba no se le esconde nada. */
 /* La portada y los modos se abren poco a poco: al principio solo Jugar, cartas y cofre. El número son partidas jugadas */
-const ABRE={reg:1,mis:2,ami:2,mod:3,lig:3,cao:3,coo:4,dia:4,evt:5,duo:6,tor:7,ult:8,car:9},ABN={mis:'Misiones',evt:'Eventos',dia:'Reto del día',tor:'La torre',cao:'Caos',coo:'Cooperativo',duo:'2 contra 2',ult:'El último en pie',car:'Carrera relámpago'},DEMODO=[['m4','cao'],['m10','cao'],['m11','cao'],['m2','coo'],['m9','dia'],['m5','evt'],['m3','duo'],['m6','tor'],['m8','ult'],['m7','car']],jugadas=()=>P.wins+P.loss,abierto=k=>!!window.TINTAZO_TODO||jugadas()>=ABRE[k];
+const ABRE={reg:1,mis:3,ami:3,mod:4,lig:5,cao:4,coo:5,dia:5,evt:6,duo:7,tor:8,ult:9,car:10},ABN={mis:'Misiones',evt:'Eventos',dia:'Reto del día',tor:'La torre',cao:'Caos',coo:'Cooperativo',duo:'2 contra 2',ult:'El último en pie',car:'Carrera relámpago'},DEMODO=[['m4','cao'],['m10','cao'],['m11','cao'],['m2','coo'],['m9','dia'],['m5','evt'],['m3','duo'],['m6','tor'],['m8','ult'],['m7','car']],jugadas=()=>P.wins+P.loss,abierto=k=>!!window.TINTAZO_TODO||jugadas()>=ABRE[k];
 const nuevo=k=>abierto(k)&&jugadas()<ABRE[k]+3&&!(P.vis||[]).includes(k);
 const visto=k=>{P.vis=P.vis||[];if(!P.vis.includes(k)){P.vis.push(k);save()}};

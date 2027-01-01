@@ -8,9 +8,19 @@ function priEmpieza(){if(!nuevoJ())return false;P.pa={d:day(),c:[]};save();begin
 /* reparto propio de la primera partida: corta y con un rival que se despista */
 function priAjusta(c,o){Guia.ajusta(c,o);
  /* las primeras partidas contra la máquina son de rodaje: el rival piensa poco y va corto de maná, y cada una aprieta un poco más */
- if(c.type==='liga'&&jugadas()<10){const j=jugadas();o.ai[1]={...BRAIN(Math.min(c.d,.02+j*.022)),st:o.ai[1].st};o.mr=[1.1,Math.min(1,.55+j*.05)]}}
+ if(c.type==='liga'&&jugadas()<10){const j=jugadas();o.ai[1]={...BRAIN(Math.min(c.d,.02+j*.022)),st:o.ai[1].st};o.mr=[1.1,Math.min(1,.55+j*.05)]}
+ /* con racha, la máquina piensa mejor: desde la segunda victoria seguida, un poco más cada vez y con tope. Al perder, la racha vuelve a 0 y ella a lo normal */
+ if(c.type==='liga'){const s=Math.min(6,Math.max(0,P.streak-1));if(s){const b=jugadas()<10?Math.min(c.d,.02+jugadas()*.022):c.d;o.ai[1]={...BRAIN(Math.max(b,Math.min(.92,b+s*.055))),st:o.ai[1].st}}}}
 let coN=0;
-function priGuia(){if(ctx?.type!=='lv'||ctx.l!==1||ctx.ini||!P.first||!P.pa||G.pre>0)return;const u=G.pl[0].used,n=u===0?0:u===1?1:u===2?2:G.left<16?4:3;if(n===coN&&n!==0)return;if(n!==coN){coN=n;const t=['','¡Eso es! Lo que pintas es tuyo','Pon otra en cuanto te llegue el maná','Más de la mitad del campo y ganas','¡Aguanta, ya casi está!'][n];if(t)say(t,3)}}
+/* en las tres primeras partidas de 1 contra 1, un consejo corto cuando viene a cuento; cada uno sale una vez y sin pisarse */
+const CONS=[['color',()=>true,'Las tropas se sueltan sobre tu color'],
+ ['lleno',()=>G.pl[0].m>=9.8,'Maná lleno: ¡suelta una carta!'],
+ ['ataca',()=>G.en.some(e=>e.o===1&&!e.b)&&G.pl[0].hand.some(k=>k==='canon'||k==='ballesta'||k==='muro'),'Te atacan: pon una defensa delante'],
+ ['torre',()=>G.en.some(e=>e.o===1&&e.b&&e.k!=='mina')&&G.pl[0].hand.includes('bomba'),'Tiene una defensa: tírale la Bomba'],
+ ['doble',()=>G.left<=30,'¡Maná doble! Saca todo lo que puedas'],
+ ['detras',()=>G.left<=18&&pct()[0]<48,'Vas por detrás: ataca por los lados']];
+function consejos(){if(ctx?.type!=='liga'||ctx.role||jugadas()>=3||G.pre>0||G.over!==null||Guia.activa())return;const c=G.cj||(G.cj={v:{},t:1e9});if(c.t-G.left<7)return;const z=CONS.find(([k,si])=>!c.v[k]&&si());if(!z)return;c.v[z[0]]=1;c.t=G.left;say(z[2],3.2)}
+function priGuia(){consejos();if(ctx?.type!=='lv'||ctx.l!==1||ctx.ini||!P.first||!P.pa||G.pre>0)return;const u=G.pl[0].used,n=u===0?0:u===1?1:u===2?2:G.left<16?4:3;if(n===coN&&n!==0)return;if(n!==coN){coN=n;const t=['','¡Eso es! Lo que pintas es tuyo','Pon otra en cuanto te llegue el maná','Más de la mitad del campo y ganas','¡Aguanta, ya casi está!'][n];if(t)say(t,3)}}
 /* carta nueva del primer cofre: una que aún no tenga */
 const priCofre=()=>{const k=['dragon','peonza','huesos','mina','globo'].find(z=>!P.own.includes(z)),o={mon:80,gem:5,cartas:[...(k?[{k,n:1}]:[]),{k:'canon',n:5},{k:'brochas',n:3}],nueva:k||null};return o};
 function priCobra(i,luego){if(!priV()||!priOk(i))return;P.pa.c.push(i);const z=PRI[i];if(i===0){const o=priCofre();recibe(o);mostrar(o,2,luego)}

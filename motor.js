@@ -155,7 +155,7 @@ const enc5=(v,m)=>clamp(Math.round(v*S)/S,.5,m-.5);
 const enCinta=(x,y)=>G.cm&&G.cm[Math.floor(y)*C+Math.floor(x)];
 const libre=(x,y,o)=>{if(G.cg&&Math.abs(x-CGX)<1.4&&Math.abs(y-CGY)<1.4)return false;if(G.cm&&(enCinta(x-.25,y-.25)||enCinta(x+.25,y+.25))||G.gy.some(g=>Math.abs(g[0]+.5-x)<.95&&Math.abs(g[1]+.5-y)<.95))return false;for(const[a,b]of[[-.25,-.25],[.25,-.25],[-.25,.25],[.25,.25]])if(own(x+a,y+b)!==o)return false;for(const t of G.b)if(Math.abs(t.x+.5-x)<.9&&Math.abs(t.y+.5-y)<.9)return false;return!G.en.some(e=>e.b&&!e.dead&&Math.abs(e.x-x)<.95&&Math.abs(e.y-y)<.95)};
 const okAt=(k,x,y,o)=>{const c=CARDS[k];o=lado(o);if(!(x>=0&&y>=0&&x<C&&y<R))return false;if(c.t==='h')return true;return c.t==='d'?libre(enc5(x,C),enc5(y,R),o):own(x,y)===o};
-const add=(k,x,y,o,p)=>{const e={i:G.id++,k,x,y,o,q:o,hit:0,frz:0,born:.45,t:rnd(0,6),cd:.3,f:1,a:o?Math.PI/2:-Math.PI/2,...p};e.hp*=e.f;if(G.mod==='duros')e.hp*=1.7;e.max=e.hp;G.en.push(e);return e};
+const add=(k,x,y,o,p)=>{const e={i:G.id++,k,x,y,o,q:o,hit:0,frz:0,born:.45,nac:G.el||0,t:rnd(0,6),cd:.3,f:1,a:o?Math.PI/2:-Math.PI/2,...p};e.hp*=e.f;if(G.mod==='duros')e.hp*=1.7;e.max=e.hp;G.en.push(e);return e};
 const lvF=l=>1+.04*((l||1)-1);
 /* al cambiar de coste, cada carta ajusta su vida y su daño para valer lo que cuesta */
 const AJ={ballesta:.74,halcon:.78,sierra:.84,traca:.92,laser:1.26,tesla:1.42,gelatina:.72,peonza:.9};
@@ -333,6 +333,7 @@ function rueda(s,dt,por){const px=s.x,py=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;
 function sim(dt){
  if(G.over!==null)return;
  if(G.pre>0){const a=Math.ceil(G.pre);G.pre-=dt;if(G.pre<=0)ev('go');else if(Math.ceil(G.pre)!==a)ev('count');return}
+ G.el=(G.el||0)+dt;
  const s0=Math.ceil(G.left);G.left-=dt;if(s0<=10&&s0>0&&Math.ceil(G.left)!==s0)ev('last',Math.ceil(G.left));if(!G.dbl&&G.left<=30){G.dbl=true;ev('double');if(!MEN&&centroLibre()){G.cg={o:2,n:1,t:0,f:0,d:1.3,fin:1};ev('barril')}}
  /* prórroga: si acaban casi iguales, un rato más, una sola vez */
  if(G.left<=0&&!G.ext&&!MEN&&Math.abs(G.n[0]-G.n[1])<G.N*.05){G.ext=1;G.left=EXTRA;ev('extra')}
@@ -373,8 +374,10 @@ function zonaPaso(dt){if(MEN){if(G.left<=0)G.over=G.n[0]===G.n[1]?2:G.n[0]>G.n[1
 /* ---- Rival automático. Mismo maná y mismas reglas que el jugador: solo cambia lo bien que piensa. ----
    w: segundos entre decisiones · z: ruido · n: opciones que compara · q: nota mínima para jugar · st: cartas favoritas
    r: jugadas que prueba mentalmente unos segundos antes de decidir */
-const BRAIN=t=>{t=clamp(t,0,1);return{w:5.6-4.7*Math.pow(t,.55),z:14-13.2*Math.pow(t,.7),n:Math.round(1+23*t*t),q:4.2*Math.sin(t*Math.PI*.72),r:t<.4?0:Math.round((t-.35)*22)}};
+const BRAIN=t=>{t=clamp(t,0,1);return{w:5.6-4.7*Math.pow(t,.55),z:14-13.2*Math.pow(t,.7),n:Math.round(1+23*t*t),q:4.2*Math.sin(t*Math.PI*.72),rea:3.6-1.8*t,r:t<.4?0:Math.round((t-.35)*22)}};
 function front(c,o){let y=o?0:R-1;while(own(c+.5,y+.5+dirY(o))===o)y+=dirY(o);return y}
+/* ¿hay un rival recién puesto ahí? Una persona no tira el hechizo en el mismo instante */
+function recien(yo,k,x,y){const p=G.pl[yo],c=CARDS[k],o=lado(yo);if(c.t!=='h'||k==='refresco')return false;const t=p.ai?.rea??2.5;return G.en.some(e=>e.o!==o&&(G.el||0)-(e.nac??-99)<t&&Math.hypot(e.x-x,e.y-y)<c.s+.8)}
 function think(yo,L){const p=G.pl[yo],o=lado(yo);let B=null;const all=[];const foe=G.en.filter(e=>e.o!==o&&e.k!=='mina'),fly=foe.filter(e=>e.fly),gr=foe.filter(e=>!e.b&&!e.fly);
  p.hand.forEach((k,i)=>{const c=CARDS[k];if(c.c>p.m)return;let s=0,x,y;
   if(c.t==='h'){let bv=-1;for(let j=0;j<6+L.n;j++){const e=Math.random()<.45&&foe.length?pick(foe):null,a=e?e.x:rnd(1.5,C-1.5),b=e?e.y:rnd(1.5,R-1.5);let v=0;if(k!=='hielo')for(let q=Math.floor(b-c.s);q<=b+c.s;q++)for(let w=Math.floor(a-c.s);w<=a+c.s;w++)if(own(w+.5,q+.5)===1-o&&Math.hypot(w+.5-a,q+.5-b)<=c.s)v+=k==='bomba'?.33:k==='ola'?.26:.17;for(const z of foe)if(Math.hypot(z.x-a,z.y-b)<c.s)v+=k==='hielo'?(z.k==='brocha'||z.k==='muro'?.8:2.8):(z.k==='brocha'||z.k==='muro'?.7:1.8)*(k==='bomba'&&z.frz>1&&!G.sinR?1.6:1);if(G.mod==='zona')v+=Math.max(0,4-Math.hypot(a-C/2,b-R/2))*.3;if(k==='refresco'){v=0;for(const z of G.en)if(z.o===o&&!z.dead&&z.k!=='mina'&&Math.hypot(z.x-a,z.y-b)<c.s)v+=(1-z.hp/z.max)*(z.k==='brocha'||z.k==='hueso'?1.5:6)}/* que no tire el hechizo donde acaba de caer el del compañero */if(G.coop&&G.sp.some(z=>z.o===o&&z.q!==yo&&Math.hypot(z.x-a,z.y-b)<c.s))v*=.25;for(const t of G.b)if(t.o!==o&&Math.hypot(t.x+.5-a,t.y+.5-b)<c.s)v+=k==='hielo'?0:2.2;if(v>bv){bv=v;x=a;y=b}}s=bv}
@@ -386,7 +389,7 @@ function think(yo,L){const p=G.pl[yo],o=lado(yo);let B=null;const all=[];const f
     let en=0;for(let q=0;q<R;q++)for(let w=-1;w<2;w++)if(own(a+w+.5,q+.5)===1-o)en++;v+=en*.09-Math.min(4,G.en.filter(e=>e.o===o&&e.b&&Math.abs(e.x-a)<1.6).length)*1.4;if(c.t==='u')for(const t of G.b)if(Math.abs(t.x-a)<2)v+=t.o===o?0:2.4;
     if(v>bv){bv=v;x=a+.5;y=b+.5}}
    if(x===undefined)return;s=(k===p.est&&((p.cnt?.[k]||0)+1)%CADA===0?.9:k===p.est?.35:0)+({huesos:4.9,tiburon:5.6,pulpo:foe.length>2?6.2:5.2,gelatina:5.6,dragon:5.4,rodillo:5.4,brochas:5.4,peonza:4.9,canon:5.5,laser:4.9,rociador:fly.length?6.5:4.8,ballesta:fly.length?7.6:4,muro:gr.length?3.6:1,globo:5.1,halcon:fly.length?7:4,mina:gr.length?3.6:1.5,gigante:5.6,surtidor:G.left>40?5.2:-9,tesla:fly.length?6.6:foe.length?5.6:4.6,sierra:5.3,colmena:G.left>30?5.4:2,mortero:foe.some(e=>e.b)?6:4.4,caracol:5.2,portal:3.4,traca:5.2,arquera:fly.length?7.4:5,maga:5.5,prisma:fly.length?6.4:5.7,fenix:5.7})[k]+bv*.55}
-  s+=rnd(0,L.z)+(L.st&&L.st[k]||0);const z={s,i,x,y,c:c.c};all.push(z);if(!B||s>B.s)B=z});
+  if(recien(yo,k,x,y))return;s+=rnd(0,L.z)+(L.st&&L.st[k]||0);const z={s,i,x,y,c:c.c};all.push(z);if(!B||s>B.s)B=z});
  if(L.r&&all.length){look(yo,L,all);return}
  if(B&&(B.s>L.q||p.m>8.5))play(yo,B.i,B.x,B.y)}
 
@@ -408,7 +411,7 @@ function look(q,L,all){const p=G.pl[q];all.sort((a,b)=>b.s-a.s);const c=[...all]
 function job(q){const w=JOB[q],p=G.pl[q];if(w.g!==G.gid){JOB[q]=null;return}
  const v=run(q,w);if(v===null)return;
  if(w.n<0)w.base=v;else{const m=w.c[w.n],g=(v-w.base)/(m.c+.6)+(m.k==='surtidor'&&G.left>40?3.5:m.k==='colmena'&&G.left>30?2.5:CARDS[m.k].perm?.8:0)+(w.st?.[m.k]||0);if(!w.best||g>w.best.g)w.best={...m,g}}
- if(++w.n<w.c.length)return;JOB[q]=null;const b=w.best;if(b&&p.hand[b.i]===b.k&&(b.g>4.5-(p.m-4)*.8||p.m>8.8))play(q,b.i,b.x,b.y)}
+ if(++w.n<w.c.length)return;JOB[q]=null;const b=w.best;if(b&&p.hand[b.i]===b.k&&!recien(q,b.k,b.x,b.y)&&(b.g>4.5-(p.m-4)*.8||p.m>8.8))play(q,b.i,b.x,b.y)}
 
 /* ---- Red: el anfitrión simula y manda la foto unas 15 veces por segundo. ----
    En un duelo el invitado la ve girada; en cooperativo la ve igual, pero con los asientos 0 y 2 cambiados: cada uno es el 0 en su pantalla.

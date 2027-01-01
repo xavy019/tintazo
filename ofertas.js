@@ -20,7 +20,7 @@ function ofertaV(){if(Pagos.sinEuros)return null;const h=Date.now();
  if(P.bv&&!P.bv.ya&&h-P.bv.t<BVH*HORAO)return{l:loteDe('pack_bienvenida'),r:P.bv,f:P.bv.t+BVH*HORAO,ti:'Solo una vez por jugador'};
  const a=arenaDe(P.top);if(!P.oa)P.oa={a,t:0,ya:1,v:1};if(a>P.oa.a){P.oa={a,t:h,ya:0,v:0};save()}
  if(!P.oa.ya&&h-P.oa.t<48*HORAO)return{l:loteDe('pack_arena'),r:P.oa,f:P.oa.t+48*HORAO,ti:`Has llegado a ${ARENAS[a].n}`};return null}
-const ofBoton=()=>{const o=ofertaV();return o?`<button class="fl ofb" id="ofb">${avc('regalo',1,'ii')}<span>Oferta</span><b class="dot nuv">${Math.max(1,Math.ceil((o.f-Date.now())/HORAO))} h</b></button>`:''};
+const ofBoton=()=>{const o=jugadas()>=6?ofertaV():null;return o?`<button class="fl ofb" id="ofb">${avc('regalo',1,'ii')}<span>Oferta</span><b class="dot nuv">${Math.max(1,Math.ceil((o.f-Date.now())/HORAO))} h</b></button>`:''};
 const ofBanner=()=>{const o=ofertaV();return o?`<button class="banner ofbn" id="ofbn"><canvas width="240" height="200" ${o.l.da.asp?`data-sk="${o.l.da.asp}"`:'data-k="cofre3" data-o="0"'} class="bn"></canvas><span><b>${o.l.n}</b><small>${o.ti}. Quedan ${Math.max(1,Math.ceil((o.f-Date.now())/HORAO))} horas</small></span><em>${o.l.eur}</em></button>`:''};
 function ofertaSheet(){const o=ofertaV();if(!o)return;const l=o.l,s=sueltoDe(l.da);o.r.v=1;save();snd('ui');
  modal(`<h2>${l.n}</h2><p class="don">${o.ti}</p>${premioL(l.da)}<div class="ofp">${s>l.num?`<s>${euros(s)}</s>`:''}<b class="num">${l.eur}</b></div><button class="gold go" id="ocp">Lo quiero</button><small class="pw">Quedan ${dur(o.f-Date.now())}. ${s>l.num?'El precio tachado es lo que cuestan solo las gemas y el cofre comprados sueltos. ':''}${Pagos.prueba?'Versión de prueba: no se cobra nada.':''}</small>`,{cl:'aspm ofm'});pintaAsp($('modal'));
@@ -30,7 +30,7 @@ async function compraLote(l,luego){if(!await Pagos.comprar(l.id,()=>compraPrueba
 /* se enseña sola una vez; después queda el botón */
 /* nunca al abrir el juego: solo al volver a la portada después de ganar */
 let ofGana=false;
-function ofertaAsoma(){const g=ofGana;ofGana=false;const o=g?ofertaV():null;if(o&&!o.r.v&&!evoG())setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))ofertaSheet()},900)}
+function ofertaAsoma(){const g=ofGana;ofGana=false;const o=g&&jugadas()>=6?ofertaV():null;if(o&&!o.r.v&&!evoG())setTimeout(()=>{if(mode==='menu'&&cur==='inicio'&&$('modal').hidden&&!$('abre'))ofertaSheet()},900)}
 
 /* ---- Pase de temporada: un segundo premio en cada paso. Todo es para presumir o para ir más rápido, nada pega más fuerte ---- */
 const TP=Array.from({length:TEN},(_,i)=>{const n=i+1;return n===1?{asp:'gigante_aurora'}:n===30?{asp:'dragon_aurora'}:n===15?{asp:'marco_aurora'}:n%10===0?{cofre:3}:n%5===0?{cofre:2}:n%3===0?{com:2}:n%2===0?{gem:25}:{mon:200+n*15}});
