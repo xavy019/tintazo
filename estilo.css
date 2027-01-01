@@ -791,3 +791,4 @@ dl dt.cb{background:linear-gradient(100deg,#1597d4,#8a5bff);color:#fff;border-ra
 .gtg.bota{animation:gbota .3s}.gtg.sube{animation:gsube .5s}
 @keyframes gbota{50%{transform:scale(.9)}}@keyframes gsube{40%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(.96) rotate(4deg)}}
 .gte{font-size:26px;color:#e59a00;margin:0;text-align:center;letter-spacing:3px}
+.cons{display:block!important;background:#0003;color:#fff;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px;text-align:center}
