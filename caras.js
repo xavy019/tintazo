@@ -29,7 +29,9 @@ const caSvg=(k,c)=>{const T='#1c2036',s=(d,w=5,col=T)=>`<path d="${d}" fill="non
   rico:o(33,53,12,'#ffd23a')+o(67,53,12,'#ffd23a')+est(33,53,6.5,'#fff3b0')+est(67,53,6.5,'#fff3b0')+boca('M29 69H71Q69 88 50 88T29 69Z')+f('M40 69H60V74H40Z','#ffd23a',2.5)}[k];
  const de=k==='fuego'?f('M16 60C0 40 14 30 12 12C24 18 26 26 30 28C30 10 44 4 48 -8C60 4 60 14 66 24C72 18 74 10 84 6C82 24 100 40 86 62Z','#ff7a1f')+f('M26 50C18 36 30 34 34 20C42 26 46 12 50 6C58 18 60 28 70 26C80 36 78 48 74 54Z','#ffd23a',0):'';
  return`<svg viewBox="-6 -14 112 114" aria-hidden="true">${de}${f(cu,C.m,5)}<path d="M20 66C22 84 38 90 52 90C70 90 82 80 84 64C78 78 66 84 50 84S24 78 20 66Z" fill="${C.d}" opacity=".55"/><path d="M26 44C30 36 38 32 43 27" fill="none" stroke="${C.l}" stroke-width="7" stroke-linecap="round" opacity=".9"/>${D}</svg>`};
-const caH=(k,o=0,x='')=>`<span class="cara ca-${caDe(k).a} ${x}" role="img" aria-label="${caDe(k).n}">${caSvg(k,COL[o===1?1:0])}</span>`;
+/* las seis con dibujo propio; el resto, las de siempre */
+const CAD={risa:'risa',guino:'guino',llora:'llora',enfado:'enfado',susto:'sorpresa',gafas:'chula'},caK=k=>CAD[k]&&Arte.ext('cara_'+CAD[k])?'cara_'+CAD[k]:'';
+let caN=0;const caH=(k,o=0,x='')=>{const d=caK(k),q=o===1?1:0;let h;if(d){const u=Arte.url(d,q),id='ca'+caN++;h=`<img id="${id}" alt="" ${u?`src="${u}"`:''}>`;if(!u)Arte.luego(d,()=>{const e=document.getElementById(id);if(e){if(caK(k))e.src=Arte.url(d,q);else e.outerHTML=caSvg(k,COL[q])}})}else h=caSvg(k,COL[q]);return`<span class="cara ca-${caDe(k).a} ${x}" role="img" aria-label="${caDe(k).n}">${h}</span>`};
 /* ---- en la partida ---- */
 let caMudo=false;
 const caPanel=()=>`<div class="cap">${caPu().map(k=>`<button data-e="${100+CARA.findIndex(z=>z.k===k)}" aria-label="${caDe(k).n}">${caH(k)}</button>`).join('')}</div>`,caMudoB=()=>eqp(ctx)?'':`<button class="mud" data-mudo="1" aria-pressed="${caMudo}">${caMudo?'Volver a oír al rival':'Silenciar al rival'}</button>`;

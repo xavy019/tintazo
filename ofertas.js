@@ -13,7 +13,7 @@ function daLote(l){const d=l.da;P.gem+=d.gem||0;P.com+=d.com||0;if(d.asp&&!P.asp
  if(l.id==='pack_bienvenida')P.bv={...(P.bv||{t:Date.now()}),ya:1};if(l.id==='pack_arena'&&P.oa)P.oa.ya=1;save()}
 /* precio de lo mismo por separado, al cambio de las gemas del paquete pequeño */
 const sueltoDe=d=>{const g=(d.gem||0)+(d.cofre!=null?COFRES[d.cofre].precio:0),p=PACKS[0];return Math.round(g/p.g*p.num*100)/100};
-const premioL=d=>`<div class="bot">${d.asp?`<div class="bt gr2"><canvas width="240" height="200" data-sk="${d.asp}"></canvas><b>${aspDe(d.asp).n}</b></div>`:''}${d.gem?`<div class="bt">${avc('gema',0,'',170,140)}<b>${fmt(d.gem)}</b></div>`:''}${d.cofre!=null?`<div class="bt">${avc('cofre'+d.cofre,0,'',170,140)}<b>${COFRES[d.cofre].n}</b></div>`:''}${d.com?`<div class="bt"><span class="cmd gr"></span><b>×${d.com}</b></div>`:''}</div>`;
+const premioL=d=>`<div class="bot">${d.asp?`<div class="bt gr2"><canvas width="240" height="200" data-sk="${d.asp}"></canvas><b>${aspDe(d.asp).n}</b></div>`:''}${d.gem?`<div class="bt">${avc(gemK(d.gem),0,'',230,190)}<b>${fmt(d.gem)}</b></div>`:''}${d.cofre!=null?`<div class="bt">${avc('cofre'+d.cofre,0,'',170,140)}<b>${COFRES[d.cofre].n}</b></div>`:''}${d.com?`<div class="bt"><span class="cmd gr"></span><b>×${d.com}</b></div>`:''}</div>`;
 /* ---- cuándo salen ---- El de bienvenida, tras la tercera victoria y durante 72 horas. El de arena, al llegar a una nueva, 48 horas */
 function ofertaV(){if(Pagos.sinEuros)return null;const h=Date.now();
  if(!P.bv&&P.wins>=5){P.bv={t:h,ya:0,v:0};save()}
