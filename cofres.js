@@ -16,11 +16,14 @@ const COFRES=[
  {n:'Cofre de madera',t:10,n2:6,m:[30,50],g:[0,1],r:1,e:.1,l:.04,p:.003},
  {n:'Cofre de plata',t:45,n2:14,m:[70,110],g:[1,3],r:3,e:.28,l:.12,p:.01},
  {n:'Cofre de oro',t:150,n2:30,m:[180,260],g:[3,6],r:8,e:.8,l:.45,p:.05,precio:60},
- {n:'Cofre prismático',t:360,n2:42,m:[420,620],g:[8,15],r:14,e:1,l:1,p:.35,precio:180}];
+ {n:'Cofre prismático',t:360,n2:42,m:[420,620],g:[8,15],r:14,e:1,l:1,p:.35,precio:180},
+ /* el épico va entre el de oro y el prismático: se guarda con el 4 para no tocar las partidas guardadas */
+ {n:'Cofre épico',t:240,n2:36,m:[290,420],g:[5,10],r:11,e:1,l:.7,p:.14,precio:110}];
+const ORDCOF=[0,1,2,4,3],cofSube=t=>ORDCOF[Math.min(4,ORDCOF.indexOf(t)+1)];
 /* orden fijo en que salen al ganar, así nadie tiene mala racha */
-const CICLO=[0,1,0,0,1,0,2,0,0,1,0,0,1,0,2,0,1,0,0,3];
-const GARANTIA=60;      // puntos de cofre sin prismática hasta que la siguiente es segura (madera 1, plata 2, oro 6, prismático 20)
-const PTS=[1,2,6,20];
+const CICLO=[0,1,0,0,1,0,2,0,0,1,0,0,1,0,4,0,1,0,0,3];
+const GARANTIA=60;      // puntos de cofre sin prismática hasta que la siguiente es segura (madera 1, plata 2, oro 6, épico 11, prismático 20)
+const PTS=[1,2,6,20,11];
 /* suerte: al tocarlo, uno de cada tantos cofres ganados pasa al siguiente tipo. Se dice en la ficha del cofre */
 const SUERTE=200;
 const ptsPrisma=p=>Math.max(0,GARANTIA-(p.gar||0));
@@ -30,7 +33,7 @@ function abrirCofre(t,a,p,rn=Math.random){const F=COFRES[t],ri=(x,y)=>Math.round
  const out={mon:ri(...F.m)*(1+a*.12)|0,gem:ri(...F.g),cartas:[],nueva:null};let n=cofreCartas(t,a);const put=(k,c)=>{if(!k||c<1)return;const e=out.cartas.find(z=>z.k===k);if(e)e.n+=c;else out.cartas.push({k,n:c});n-=c};
  const pris=KEYS.filter(k=>CARDS[k].z==='p');if(rn()<F.p||(p.gar||0)+PTS[t]>=GARANTIA){const faltan=pris.filter(k=>!p.own.includes(k)),k=pk(faltan.length?faltan:pris);if(!p.own.includes(k))out.nueva=k;put(k,1);out.pris=1}
  const L=de('l');if(L.length&&rn()<F.l)put(pk(L),t===3?2:1);
- const Er=de('e');if(Er.length&&rn()<F.e)put(pk(Er),t===3?4:t===2?2:1);
+ const Er=de('e');if(Er.length&&rn()<F.e)put(pk(Er),t===3?4:t===4?3:t===2?2:1);
  const Rr=de('r');if(Rr.length){let q=Math.round(F.r*(1+a*.12));while(q>0&&n>1){const c=Math.min(q,Math.max(1,Math.ceil(q*(.5+rn()*.5))));put(pk(Rr),c);q-=c}}
  const Cc=de('c');let mt=t<1?2:3;while(n>0&&Cc.length&&mt-->0){const k=Cc.splice(rn()*Cc.length|0,1)[0],c=mt?Math.max(1,Math.round(n*(.35+rn()*.35))):n;put(k,c)}
  out.cartas.sort((x,y)=>RO.indexOf(CARDS[x.k].z)-RO.indexOf(CARDS[y.k].z));return out}
@@ -38,4 +41,4 @@ function abrirCofre(t,a,p,rn=Math.random){const F=COFRES[t],ri=(x,y)=>Math.round
 const cofreVista=(t,a,p,rn)=>{const o=abrirCofre(t,a,{own:p.own,gar:0},rn);o.cartas=o.cartas.filter(c=>p.own.includes(c.k));o.nueva=null;return o};
 /* gemas para terminar ya: 1 por cada 5 minutos, y cada vez más barato el minuto en los largos */
 const gemasYa=ms=>ms<=0?0:Math.max(1,Math.ceil(Math.pow(ms/6e4/5,.82)));
-if(typeof module!=='undefined')module.exports=(g=>{return{SUERTE,RAR,COP,copias,ARENAS,arenaDe,copasDe,CAMINO,COFRES,CICLO,GARANTIA,PTS,abrirCofre,gemasYa,cofreCartas,cofreVista}})();
+if(typeof module!=='undefined')module.exports=(g=>{return{SUERTE,RAR,COP,copias,ARENAS,arenaDe,copasDe,CAMINO,COFRES,ORDCOF,cofSube,CICLO,GARANTIA,PTS,abrirCofre,gemasYa,cofreCartas,cofreVista}})();

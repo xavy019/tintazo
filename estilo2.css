@@ -104,3 +104,13 @@
 .sheet.fiesta.unap>.pre3>div{display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-start;text-align:center;min-width:0;gap:0}
 .sheet.unap.equ>h2{font-size:clamp(25px,8.200vw,34px)!important;white-space:nowrap}
 .sheet.unap>.fes{max-height:none!important;min-height:60px}
+
+/* rarezas: los mismos colores que los marcos */
+:root{--zc:#6b7585;--zr:#0f7cf0;--ze:#9a1ee8;--zl:#f08a00}.z-c{--z:#a9b2c0}.z-r{--z:#18a8ff}.z-e{--z:#c62bff}.z-l{--z:#ffc60f}
+.card::before,.cards .card::before{display:none!important}
+
+/* cofre épico */
+.cf4{background:linear-gradient(#e79bff,#8a1fd8)}.cz.t4{background:radial-gradient(circle at 50% 42%,#d46bff,#3d0a78 78%)}
+.t4 .ped{background:radial-gradient(ellipse at 50% 38%,#0006 0 30%,#0000 56%),linear-gradient(#f4dcff,#b56af0);box-shadow:0 18px 0 -1px #6a1fa8,0 18px 0 3px #1c2036,0 34px 40px 8px #0007,inset 0 0 0 7px #ffffff59}
+.offers.tres{grid-template-columns:repeat(3,1fr)}.offers.tres .of{min-width:0;padding-left:4px;padding-right:4px}.offers.tres canvas{width:100%;height:auto}.offers.tres h3{font-size:14px;line-height:1.1;min-height:2.2em}
+.offers.tres button:not(.look){white-space:nowrap;font-size:17px;padding-left:4px;padding-right:4px}
