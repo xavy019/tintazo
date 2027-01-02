@@ -14,7 +14,7 @@ const CARDS={
  dragon:{n:'Dragón',t:'u',c:5,fly:1,d:'Vuela y lanza bolas de fuego a unidades y defensas, en el suelo o en el aire. Cada bola mancha 3 x 3 casillas. Solo cae si lo derriban.',g:'Gigante, brochas y globo',m:'Arqueras, ballesta y halcón'},
  rodillo:{n:'Rodillo',t:'u',c:5,d:'Avanza recto y pinta tres columnas a la vez.',g:'Rociador, catapulta y cañón',m:'Sierra'},
  bomba:{n:'Bomba',t:'h',c:3,s:2,d:'Explota donde quieras: pinta y hace mucho daño.',g:'Brochas, dragón y ballesta',m:'Zonas vacías'},
- muro:{n:'Muro',t:'d',c:2,hp:215,life:32,d:'Cinco bloques que paran disparos y unidades de tierra. Al caer pintan dos filas por delante.',g:'Gigante y caracol',m:'Lo que vuela por encima'},
+ muro:{n:'Muro',t:'d',c:2,hp:232,life:32,d:'Cinco bloques que paran disparos y unidades de tierra. Al caer pintan dos filas por delante.',g:'Gigante y caracol',m:'Lo que vuela por encima'},
  ballesta:{n:'Ballesta',t:'d',c:3,hp:55,perm:1,air:1,d:'Apunta sola. Tócala para que vaya solo a por el aire o el suelo.',g:'Dragón, globo y fénix',m:'Bomba y rodillo'},
  peonza:{n:'Peonza',t:'u',c:3,d:'Rebota por el campo y pinta todo lo que pisa.',g:'Sierra y surtidor',m:'Mina, hielo y prisma'},
  laser:{n:'Láser',t:'d',c:5,hp:78,life:22,air:1,d:'Rayo que atraviesa la línea entera. Tócalo y gira.',g:'Globo, catapulta y rociador',m:'Sierra'},
@@ -24,18 +24,18 @@ const CARDS={
  mina:{n:'Mina',t:'d',c:2,hp:30,perm:1,d:'Dos minas casi invisibles. Estallan si pisan cerca.',g:'Peonza, brochas y sierra',m:'Lo que vuela'},
  hielo:{n:'Hielo',t:'h',c:2,s:2.8,d:'Daña un poco y congela 5 segundos.',g:'Peonza, halcón y dragón',m:'Zonas sin enemigos'},
  gigante:{n:'Gigante',t:'u',c:6,d:'Lento y durísimo. Pinta ancho y aplasta edificios.',g:'Brochas, rociador y ballesta',m:'Muro, halcón y dragón'},
- surtidor:{n:'Surtidor',t:'d',c:3,hp:60,life:25,d:'Te da 1 de maná cada 4,5 segundos. Protégelo.',g:'Partidas largas y rivales lentos',m:'Cuartel, brochas y dragón'},
+ surtidor:{n:'Surtidor',t:'d',c:3,hp:54,life:23,d:'Te da 1 de maná cada 4,5 segundos. Protégelo.',g:'Partidas largas y rivales lentos',m:'Cuartel, brochas y dragón'},
  tesla:{n:'Tesla',t:'d',c:5,hp:70,perm:1,air:1,d:'Descarga a tres enemigos cercanos y pinta a su alrededor.',g:'Globo, rociador y dragón',m:'Rodillo'},
  sierra:{n:'Sierra',t:'u',c:3,d:'Sale disparada en línea recta y corta todo lo que toca.',g:'Rociador, rodillo y prisma',m:'Mina y peonza'},
  colmena:{n:'Cuartel',t:'d',c:4,hp:80,perm:1,d:'Saca un soldado cada 6 segundos.',g:'Catapulta y surtidor',m:'Brochas, halcón y rodillo'},
  mortero:{n:'Catapulta',t:'d',c:5,hp:84,life:30,d:'Lanza bombas por encima de todo contra las defensas. Tócala para marcarle una.',g:'Defensas del rival, desde lejos',m:'Brochas, halcón y cuartel'},
  caracol:{n:'Caracol',t:'u',c:3,d:'Va sin prisa y deja un rastro ancho. Aguanta mucho y no pelea.',g:'Brochas',m:'Sierra y halcón'},
- portal:{n:'Portal doble',t:'d',c:2,hp:190,life:55,d:'Cada bola tuya que lo cruza sale convertida en dos. Tócalo y gira.',g:'Cañón y rociador propios',m:'Brochas, peonza y dragón'},
+ portal:{n:'Portal doble',t:'d',c:2,hp:245,life:65,d:'Cada bola tuya que lo cruza sale convertida en dos. Tócalo y gira.',g:'Cañón y rociador propios',m:'Brochas, peonza y dragón'},
  traca:{n:'Traca',t:'d',c:3,hp:300,life:7,d:'Petardos con cuenta atrás. Si nadie los rompe en 7 segundos, pintan una zona enorme.',g:'Rivales que no atacan de cerca',m:'Brochas'},
  arquera:{n:'Arqueras',t:'u',c:4,air:1,d:'Dos tiradoras a pie. Apuntan primero a lo que vuela y pintan al pasar.',g:'Dragón, globo y fénix',m:'Bomba, mina y gigante'},
  maga:{n:'Maga',t:'u',c:5,air:1,d:'Lanza abanicos de bolas que rebotan. Mejor detrás de otra tropa.',g:'Halcón y campo abierto',m:'Caracol, gigante y brochas'},
  ola:{n:'Gran Ola',t:'h',c:6,s:2.9,d:'Una ola de pintura barre cinco columnas y arrastra lo que va por tierra.',g:'Brochas y grupos en tierra',m:'Rodillo y muro'},
- prisma:{n:'Prisma',t:'d',c:5,hp:92,perm:1,air:1,d:'Lanza tres rayos de colores a la vez y va girando sin parar.',g:'Globo, peonza y dragón',m:'Brochas, sierra y láser'},
+ prisma:{n:'Prisma',t:'d',c:5,hp:101,perm:1,air:1,d:'Lanza tres rayos de colores a la vez y va girando sin parar.',g:'Globo, peonza y dragón',m:'Brochas, sierra y láser'},
  fenix:{n:'Fénix',t:'u',c:6,fly:1,d:'Pinta lo que sobrevuela hasta que lo derriban. Deja un huevo y renace una vez.',g:'Halcón y campo sin defensa aérea',m:'Arqueras y ballesta'},
  huesos:{n:'Huesitos',t:'u',c:2,d:'Tres esqueletos con brocha. La primera vez que caen se vuelven a montar.',g:'Cañón, ballesta y arqueras',m:'Bomba, pulpo y rociador'},
  tiburon:{n:'Tiburón',t:'u',c:5,d:'Bucea por tu pintura, donde nadie puede darle, y salta a morder al borde del rival.',g:'Defensas pegadas a la frontera',m:'Hielo, muro y minas'},
@@ -49,7 +49,7 @@ const BRAVA={brochas:'Salen seis soldados',canon:'Dispara un tercio más rápido
 const RZ={brochas:'c',canon:'c',rodillo:'c',bomba:'c',ballesta:'c',muro:'c',rociador:'c',peonza:'c',mina:'r',hielo:'r',globo:'r',surtidor:'r',halcon:'r',lluvia:'r',caracol:'r',laser:'r',portal:'r',traca:'e',arquera:'r',maga:'l',dragon:'l',tesla:'e',sierra:'e',colmena:'e',gigante:'l',mortero:'e',ola:'p',prisma:'p',fenix:'p',huesos:'c',tiburon:'p',pulpo:'l',gelatina:'p',remolino:'e',refresco:'r'};
 for(const k in CARDS)CARDS[k].z=RZ[k];
 const KEYS=Object.keys(CARDS),START=['brochas','canon','dragon','rodillo','bomba','ballesta'];
-const UN={brocha:{hp:18,r:.32},dragon:{hp:81,r:.8,fly:1},rodillo:{hp:160,r:.75},peonza:{hp:60,r:.5},globo:{hp:80,r:.7,fly:1},halcon:{hp:23,r:.45,fly:1},gigante:{hp:250,r:.8},sierra:{hp:112,r:.5},caracol:{hp:125,r:.5},arquera:{hp:38,r:.36},maga:{hp:116,r:.42},fenix:{hp:84,r:.7,fly:1},hueso:{hp:12,r:.32},tiburon:{hp:104,r:.6},pulpo:{hp:140,r:.65},gelatina:{hp:100,r:.62},gelita:{hp:20,r:.34}};
+const UN={brocha:{hp:20.5,r:.32},dragon:{hp:75,r:.8,fly:1},rodillo:{hp:194,r:.75},peonza:{hp:64,r:.5},globo:{hp:80,r:.7,fly:1},halcon:{hp:23,r:.45,fly:1},gigante:{hp:250,r:.8},sierra:{hp:112,r:.5},caracol:{hp:125,r:.5},arquera:{hp:36,r:.36},maga:{hp:116,r:.42},fenix:{hp:75,r:.7,fly:1},hueso:{hp:12,r:.32},tiburon:{hp:97,r:.6},pulpo:{hp:124,r:.65},gelatina:{hp:100,r:.62},gelita:{hp:20,r:.34}};
 const ART_K=['brocha','canon','rociador','dragon','rodillo','muro','ballesta','peonza','laser','globo','halcon','mina','gigante','surtidor','tesla','sierra','colmena','mortero','caracol','prisma','fenix','huevo','portal','traca','arquera','maga','hueso','tiburon','pulpo','gelatina','gelita','remolino','refresco'];
 
 /* Campos: s = piedra, w = fuentes de maná. Siempre simétricos por giro. */
@@ -120,7 +120,7 @@ let DE=0,DK='';                      // DK: pieza o hechizo que pinta, para sabe
 const quien=o=>lado(DE)===o&&G.pl[DE]||G.pl[o];
 function flip(x,y,o){if(own(x,y)!==1-o)return false;const b=bAt(x,y);if(b&&b.o!==o){if(b.k==='mina')hurt(b,99);return false}const i=ix(x,y);G.tl[i]=o;G.fl[i]=0;G.n[o]++;G.n[1-o]--;G.dirty=1;quien(o).bl+=1/SS;if(!MEN){const T=G.pk||(G.pk=[]),p=T[DE]||(T[DE]={});p[DK]=(p[DK]||0)+1}ev('pop');return true}
 /* mancha redonda: devuelve cuánto ha pintado, en unidades de campo */
-function blot(x,y,r,o){let n=0;const a=1/S;for(let j=Math.floor((y-r)*S);j<=(y+r)*S;j++)for(let i=Math.floor((x-r)*S);i<=(x+r)*S;i++){const u=(i+.5)*a,v=(j+.5)*a,d=Math.hypot(u-x,v-y);if(d<=r&&flip(u,v,o)){n++;if(r>=1.1)G.fl[j*CW+i]=-d*.075}}return n/SS}
+function blot(x,y,r,o){let n=0;const a=1/S;for(let j=Math.floor((y-r)*S);j<=(y+r)*S;j++)for(let i=Math.floor((x-r)*S);i<=(x+r)*S;i++){const u=(i+.5)*a,v=(j+.5)*a;if(Math.abs(u-x)>r||Math.abs(v-y)>r)continue;const d=Math.hypot(u-x,v-y);if(d<=r&&flip(u,v,o)){n++;if(r>=1.1)G.fl[j*CW+i]=-d*.075}}return n/SS}
 /* franja centrada en x, de ancho w y alto h */
 function franja(x,y,w,h,o){let n=0;for(let j=0;j<h*S;j++)for(let i=0;i<w*S;i++)if(flip(x-w/2+(i+.5)/S,y-h/2+(j+.5)/S,o))n++;return n/SS}
 /* MEN: la máquina está probando una jugada en una copia. No hace falta dibujar nada. */
@@ -128,7 +128,7 @@ let MEN=false;
 function splat(x,y,o,n=8,v=4){if(MEN)return;if(G.fx.length>220)n=2;for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(.3,1)*v;G.fx.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.25,.55),r:rnd(.06,.2),o})}}
 /* yo: desgaste propio al pintar, que no cuenta como golpe */
 /* cuadrado de 3 x 3 casillas centrado en la que contiene el punto */
-const DRG=12;
+const DRG=10.4;
 function cuadro(x,y,o){const a=Math.floor(x*S),b=Math.floor(y*S);for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)flip((a+i+.5)/S,(b+j+.5)/S,o)}
 /* bajo la pintura propia: ni se le ve ni se le da */
 const hondo=e=>e.k==='tiburon'&&!(e.sf>0);
@@ -145,11 +145,11 @@ function reac(e,d){if(G.sinR)return d;const o=1-e.o,di=i=>{if(!MEN){G.rx=G.rx||[
 const RP=[1.45,16,3,18];
 function hurt(e,d,yo){if(e.dead||!yo&&hondo(e))return;if(!yo)d=reac(e,d);if(e.dead)return;if(e.k==='hueso'&&e.hp-d<=0&&!e.re&&!(e.born>0)){e.re=1;e.hp=e.max*.55;e.born=1.7;e.caido=1;if(!MEN)splat(e.x,e.y,e.o,8,3);ev('die');return}if(e.caido&&e.born>0)return;e.hp-=d;if(!yo){e.rd=(e.rd||0)+d;e.hit=.1}/* gastarse al pintar no es un golpe: no destella */if(e.hp<=0){e.dead=1;if(e.o===1){if(e.fly)G.vd=(G.vd||0)+1;if(e.b&&e.k!=='huevo'&&e.k!=='mina')G.bd=(G.bd||0)+1}splat(e.x,e.y,e.o,14);if(e.k==='pulpo')blot(e.x,e.y,2.7,e.o);if(e.k==='gelatina'){blot(e.x,e.y,1.3,e.o);for(let j=0;j<(e.br?5:3);j++)gelita(e,j*2.1)}if(e.evo&&e.k==='brocha')blot(e.x,e.y,1.25,e.o);if(G.caos&&G.pl[e.q]?.cx?.includes('caidos'))blot(e.x,e.y,e.k==='brocha'||e.k==='muro'||e.k==='hueso'?1.5:2.8,e.o);if(e.k!=='brocha'){for(let i=0;i<9;i++){const a=rnd(0,TAU),v=rnd(1.5,4.5);G.fx.push({chip:1,x:e.x,y:e.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:rnd(.4,.7),r:rnd(.09,.2),o:e.o,c:i%3})}G.fx.push({ring:1,x:e.x,y:e.y,r:e.r*2.6,l:.3,o:e.o});if(e.r>.5)G.shake=Math.max(G.shake,.1);ev('break')}else ev('die');
  if(e.k==='mina'){boom(e);return}
- if(e.k==='fenix'&&(e.re||0)<(e.br?2:1)){add('huevo',clamp(e.x,.5,C-.5),clamp(e.y,.5,R-.5),e.o,{q:e.q,f:1,r:.5,hp:46*e.f,gf:e.f,gr:(e.re||0)+1,br:e.br,life:4.5,ml:4.5,b:1,aim:0});ev('land')}
+ if(e.k==='fenix'&&(e.re||0)<(e.br?2:1)){add('huevo',clamp(e.x,.5,C-.5),clamp(e.y,.5,R-.5),e.o,{q:e.q,f:1,r:.5,hp:40*e.f,gf:e.f,gr:(e.re||0)+1,br:e.br,life:4.5,ml:4.5,b:1,aim:0});ev('land')}
  if(e.b)for(const[a,b]of[[-.25,-.25],[.25,-.25],[-.25,.25],[.25,.25]]){const x=e.x+a,y=e.y+b;if(own(x,y)!==e.o)continue;const i=ix(x,y);G.tl[i]=1-e.o;G.fl[i]=0;G.n[1-e.o]++;G.n[e.o]--;G.dirty=1}}}
 /* hija de la gelatina: sale hacia un lado y busca pintura por su cuenta */
 function gelita(e,a){const x=clamp(e.x+Math.cos(a)*.7,.4,C-.4),y=clamp(e.y+Math.sin(a)*.7,.4,R-.4);if(own(x,y)!==2)add('gelita',x,y,e.o,{q:e.q,f:1,...UN.gelita,born:.25}).f=e.f}
-function boom(e){e.dead=1;const d=DE,k=DK;DE=e.q;DK=e.k;blot(e.x,e.y,2.7,e.o);DE=d;DK=k;area(e.x,e.y,2.3,74*e.f,e.o,0);splat(e.x,e.y,e.o,24,7);G.fx.push({ring:1,x:e.x,y:e.y,r:2.3,l:.35,o:e.o});G.shake=.2;ev('boom')}
+function boom(e){e.dead=1;const d=DE,k=DK;DE=e.q;DK=e.k;blot(e.x,e.y,2.5,e.o);DE=d;DK=k;area(e.x,e.y,2.3,66*e.f,e.o,0);splat(e.x,e.y,e.o,24,7);G.fx.push({ring:1,x:e.x,y:e.y,r:2.3,l:.35,o:e.o});G.shake=.2;ev('boom')}
 function area(x,y,r,d,o,fly=1){for(const e of G.en)if(e.o!==o&&!e.dead&&(fly||!e.fly)&&Math.hypot(e.x-x,e.y-y)<r+e.r)hurt(e,d)}
 const enc5=(v,m)=>clamp(Math.round(v*S)/S,.5,m-.5);
 const enCinta=(x,y)=>G.cm&&G.cm[Math.floor(y)*C+Math.floor(x)];
@@ -158,7 +158,7 @@ const okAt=(k,x,y,o)=>{const c=CARDS[k];o=lado(o);if(!(x>=0&&y>=0&&x<C&&y<R))ret
 const add=(k,x,y,o,p)=>{const e={i:G.id++,k,x,y,o,q:o,hit:0,frz:0,born:.45,nac:G.el||0,t:rnd(0,6),cd:.3,f:1,a:o?Math.PI/2:-Math.PI/2,...p};e.hp*=e.f;if(G.mod==='duros')e.hp*=1.7;e.max=e.hp;G.en.push(e);return e};
 const lvF=l=>1+.04*((l||1)-1);
 /* al cambiar de coste, cada carta ajusta su vida y su daño para valer lo que cuesta */
-const AJ={ballesta:.74,halcon:.78,sierra:.84,traca:.92,laser:1.26,tesla:1.42,gelatina:.72,peonza:.9};
+const AJ={ballesta:.65,halcon:.78,sierra:1.12,traca:.98,laser:1.31,tesla:1.42,gelatina:.72,peonza:.9};
 /* ¿Es buen sitio? De 0 a 1. Mira cuánto campo rival tiene delante sin muro que lo tape, si está cerca de la frontera y si no va pegada a otra defensa tuya. */
 function sitio(k,x,y,q){const c=CARDS[k],o=lado(q),d=dirY(o);if(k==='refresco'){let v=0;for(const z of G.en)if(z.o===o&&!z.dead&&z.k!=='mina'&&Math.hypot(z.x-x,z.y-y)<c.s+z.r)v+=.15+(1-z.hp/z.max);return clamp(v,0,1)}if(c.t==='h'){let n=0,t=0;const r=c.s||2;for(let j=-r;j<=r;j+=.5)for(let i=-r;i<=r;i+=.5){if(Math.hypot(i,j)>r)continue;const w=own(x+i,y+j);if(w<0)continue;t++;if(w===1-o)n++}const e=G.en.filter(z=>z.o!==o&&!z.dead&&Math.hypot(z.x-x,z.y-y)<r+z.r).length;return clamp((k==='hielo'?0:.62*n/Math.max(1,t))+e*(k==='hielo'?.3:.16),0,1)}
  let ve=0,tot=0;const ab=c.t==='d'?.95:.42;for(let a=-ab;a<=ab+.01;a+=ab/4){for(let s=.6;s<11;s+=.5){tot++;const w=own(x+Math.sin(a)*s,y+Math.cos(a)*s*d);if(w<0)break;if(w===2){if(!c.fly)break;continue}if(w===1-o)ve++}}
@@ -208,7 +208,7 @@ const blancos=e=>G.en.filter(z=>z.o!==e.o&&z.b&&!z.dead&&CARDS[z.k]&&z.k!=='mina
 function shoot(e,a,v,p){G.sh.push({t:0,ok:e.k,o:e.o,q:e.q,x:e.x+Math.cos(a)*.7,y:e.y+Math.sin(a)*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v,...p,d:p.d*e.f})}
 /* apunta a donde estará el blanco cuando llegue el disparo */
 const guia=(e,z,v)=>{const q=Math.hypot(z.x-e.x,z.y-e.y)/v,k=z._vx===undefined?0:q;return Math.atan2(z.y+(z._vy||0)*k-e.y,z.x+(z._vx||0)*k-e.x)};
-const near=(e,rad,f)=>{let b=null,bd=rad;for(const z of G.en)if(z.o!==e.o&&!z.dead&&!hondo(z)&&!(z.caido&&z.born>0)&&f(z)){const d=Math.hypot(z.x-e.x,z.y-e.y);if(d<bd){bd=d;b=z}}return b};
+const near=(e,rad,f)=>{let b=null,bd=rad;for(const z of G.en)if(z.o!==e.o&&Math.abs(z.x-e.x)<bd&&Math.abs(z.y-e.y)<bd&&!z.dead&&!hondo(z)&&!(z.caido&&z.born>0)&&f(z)){const d=Math.hypot(z.x-e.x,z.y-e.y);if(d<bd){bd=d;b=z}}return b};
 function seek(e,far){let b=null,bs=1e9;for(let j=0;j<RH;j++)for(let i=0;i<CW;i++)if(G.tl[j*CW+i]===1-e.o){const x=(i+.5)/S,y=(j+.5)/S,s=Math.abs(Math.hypot(x-e.x,y-e.y)-far)+Math.random()*(far?5:1.6);if(s<bs){bs=s;b=[x,y]}}return b}
 /* Camino a pie hasta la casilla rival más cercana, rodeando la piedra */
 const PV=new Int16Array(NC),PQ=new Int16Array(NC);
@@ -233,10 +233,10 @@ function ray3(e,a,L,n,d){const dx=Math.cos(a),dy=Math.sin(a);let q=.8;for(;q<L;q
 function ent(e,dt){
  e.t+=dt;e.hit-=dt;if(e.born>0){e.born-=dt;if(e.born<=0)e.caido=0;if(e.born<=0&&!e.fly){splat(e.x,e.y,e.o,7,4);G.fx.push({ring:1,x:e.x,y:e.y,r:e.r*1.7,l:.22,o:e.o});if(e.k!=='brocha'&&e.k!=='hueso')ev('land')}return}
  if(e.frz>0){e.frz-=dt;return}
- if(e.b&&!e.perm){e.life-=dt;if(e.life<=0){e.dead=1;if(e.k==='traca'){const rt=e.br?4.7:3.7,q=blot(e.x,e.y,rt,e.o);if(q>=8)ev('big',e.o);area(e.x,e.y,rt-.3,95*e.f,e.o);splat(e.x,e.y,e.o,40,10);for(const z of[1.6,3.2])G.fx.push({ring:1,x:e.x,y:e.y,r:z+.6,l:.4,o:e.o});G.shake=.32;ev('boom');return}if(e.k==='huevo'){const f=add('fenix',e.x,e.y,e.o,{q:e.q,f:e.gf||1,...UN.fenix,re:e.gr||1,br:e.br});f.hp*=.55;G.fx.push({ring:1,x:e.x,y:e.y,r:2,l:.4,o:e.o});ev('renace')}splat(e.x,e.y,e.o,8);return}}
+ if(e.b&&!e.perm){e.life-=dt;if(e.life<=0){e.dead=1;if(e.k==='traca'){const rt=e.br?4.9:3.9,q=blot(e.x,e.y,rt,e.o);if(q>=8)ev('big',e.o);area(e.x,e.y,rt-.3,105*e.f,e.o);splat(e.x,e.y,e.o,40,10);for(const z of[1.6,3.2])G.fx.push({ring:1,x:e.x,y:e.y,r:z+.6,l:.4,o:e.o});G.shake=.32;ev('boom');return}if(e.k==='huevo'){const f=add('fenix',e.x,e.y,e.o,{q:e.q,f:e.gf||1,...UN.fenix,re:e.gr||1,br:e.br});f.hp*=.55;G.fx.push({ring:1,x:e.x,y:e.y,r:2,l:.4,o:e.o});ev('renace')}splat(e.x,e.y,e.o,8);return}}
  const f=dirY(e.o)*Math.PI/2,am=e.aim||0;e.cd-=dt*(e.rap||1)*(e.br?e.b?1.35:e.k==='dragon'?1.8:1:1);e.kick=Math.max(0,(e.kick||0)-dt);
  switch(e.k){
- case'canon':e.a=f+(am?am*.95:0)+Math.sin(e.t*1.15)*(am?.42:.95);if(e.cd<=0){e.cd=.25;bola(e,e.a,6.6,{d:4.6,r:.3});e.kick=.1;if((e.nb=(e.nb||0)+1)%3===0)ev('shot')}break;
+ case'canon':e.a=f+(am?am*.95:0)+Math.sin(e.t*1.15)*(am?.42:.95);if(e.cd<=0){e.cd=.25;bola(e,e.a,6.6,{d:4.2,r:.3});e.kick=.1;if((e.nb=(e.nb||0)+1)%3===0)ev('shot')}break;
  case'rociador':e.a+=dt*1.5;if(e.cd<=0){e.cd=.43;e.nb=(e.nb||0)+1;for(let j=0;j<4;j++)bola(e,e.a+j*TAU/4,7,{d:2.4,r:.2,air:1});if(e.nb%2)ev('tick')}break;
  case'portal':break;
  case'traca':if(e.cd<=0){e.cd=e.life<3?.33:1;e.kick=.15;ev('mecha')}break;
@@ -253,7 +253,7 @@ function ent(e,dt){
  case'caracol':{e.hp-=1.6*dt;walk(e,.95,dt,8,.8);e.hp-=blot(e.x,e.y,e.br?1.5:.98,e.o)*(e.br?1.15:1.7);if(e.hp<=0)hurt(e,1,1);break}
  case'sierra':{e.hp-=5*dt;const n=blot(e.x,e.y,1.05,e.o);e.hp-=n*1.7;for(const z of G.en)if(z.o!==e.o&&!z.dead&&!z.fly&&z.k!=='mina'&&Math.hypot(z.x-e.x,z.y-e.y)<z.r+.7){hurt(z,210*dt*e.f);e.hp-=16*dt}
    e.y+=dirY(e.o)*4.6*dt;if(e.hp<=0||e.y<.3||e.y>R-.3||own(e.x,e.y+dirY(e.o)*.5)===2){e.dead=1;blot(e.x,e.y,1.3,e.o);splat(e.x,e.y,e.o,14)}break}
- case'prisma':e.a+=dt*.55;if(e.cd<=0){e.cd=2.3;if(e.go)for(let j=0;j<3;j++){const[x2,y2]=ray3(e,e.a+j*TAU/3,7,3,20);G.fx.push({beam:1,x:e.x,y:e.y,x2,y2,l:.34,o:e.o,pr:j+1})}if(e.go)ev('prisma');e.go=1;e.kick=.15}break;
+ case'prisma':e.a+=dt*.55;if(e.cd<=0){e.cd=2.3;if(e.go)for(let j=0;j<3;j++){const[x2,y2]=ray3(e,e.a+j*TAU/3,7,3,22);G.fx.push({beam:1,x:e.x,y:e.y,x2,y2,l:.34,o:e.o,pr:j+1})}if(e.go)ev('prisma');e.go=1;e.kick=.15}break;
  case'huevo':break;
  case'mina':if(near(e,1.15,z=>!z.fly&&!z.b))boom(e);break;
  case'hueso':case'brocha':{const z=near(e,2.2,z=>!z.fly&&z.k!=='muro'&&z.k!=='mina');if(!z||!fight(e,z,2.1,dt,7,.5))walk(e,2.1,dt,7,.5);const n=blot(e.x,e.y,.5,e.o);if(n){if(Math.random()<.4)splat(e.x,e.y,e.o,2,2);hurt(e,3.4*n,1)}break}
@@ -261,7 +261,7 @@ function ent(e,dt){
  case'tiburon':{if(e.sf>0){e.sf-=dt;if(e.sf<=0){e.p=null;if(e.hp<=0)hurt(e,1,1)}break}
    const z=near(e,2.1,z=>!z.fly&&z.k!=='mina'),m=near(e,.95,z=>z.k==='mina');if(m)hurt(m,99);if(!z&&own(e.x,e.y)===e.o){walk(e,2.9,dt,0,9);const g=e.p?.[0];if(g&&Math.hypot(g[0]-e.x,g[1]-e.y)>.05)e.a=Math.atan2(g[1]-e.y,g[0]-e.x)}
    if(e.cd<=0&&(z||own(e.x,e.y)!==e.o||own(e.x+Math.cos(e.a)*.7,e.y+Math.sin(e.a)*.7)===1-e.o)){e.cd=1.9;e.sf=1;e.kick=.15;const rm=e.br?2.35:1.75,X=clamp(e.x+Math.cos(e.a)*.7,.5,C-.5),Y=clamp(e.y+Math.sin(e.a)*.7,.5,R-.5);if(z)e.a=Math.atan2(z.y-e.y,z.x-e.x);if(own(X,Y)!==2){e.x=X;e.y=Y}
-    blot(e.x,e.y,rm,e.o);area(e.x,e.y,rm,48*e.f,e.o,0);splat(e.x,e.y,e.o,20,7);G.fx.push({ring:1,x:e.x,y:e.y,r:rm+.3,l:.3,o:e.o});ev('ola');e.hp-=15}break}
+    blot(e.x,e.y,rm,e.o);area(e.x,e.y,rm,44*e.f,e.o,0);splat(e.x,e.y,e.o,20,7);G.fx.push({ring:1,x:e.x,y:e.y,r:rm+.3,l:.3,o:e.o});ev('ola');e.hp-=15}break}
  case'pulpo':{const z=near(e,3.4,z=>z.k!=='muro'&&z.k!=='mina');if(e.cd<=0&&(z||own(e.x,e.y+dirY(e.o)*2.5)===1-e.o||e.ha>2.5)){e.cd=2.2;e.ha=0;e.kick=.15;const N=e.br?12:8,a0=rnd(0,TAU);for(let j=0;j<N;j++)bola(e,a0+j*TAU/N,5.2,{d:7,r:.36,air:1});blot(e.x,e.y,1.15,e.o);ev('hechizo')}e.ha=(e.ha||0)+dt;
    if(!z||Math.hypot(z.x-e.x,z.y-e.y)>2.2)walk(e,.92,dt,9,.8);e.hp-=blot(e.x,e.y,.8,e.o)*2.1+1.5*dt;if(e.hp<=0)hurt(e,1,1);break}
  case'arquera':case'maga':{const mg=e.k==='maga',z=mg?near(e,5.4,z=>z.k!=='mina'&&z.k!=='muro')||null:near(e,6.5,z=>z.fly)||near(e,3.8,z=>z.k!=='mina'&&z.k!=='muro');
@@ -270,8 +270,8 @@ function ent(e,dt){
    else if(z&&e.cd<=0){e.cd=1.05;e.kick=.15;const v=z.fly;shoot(e,v?guia(e,z,13):e.a,13,{p:1,d:v?17:11,air:1,bolt:1,alto:v?1:0});ev('tick')}
    if(!z||mg&&Math.hypot(z.x-e.x,z.y-e.y)>4.2)walk(e,mg?1.15:1.45,dt,5,.8);const n=blot(e.x,e.y,.5,e.o);if(n)hurt(e,n*(mg?3:3.6),1);break}
  case'gigante':{const z=near(e,2.6,z=>z.b&&z.k!=='mina');if(!z||!fight(e,z,.95,dt,34,.9))walk(e,.95,dt,34,.9);const n=blot(e.x,e.y,1.3,e.o);if(n)e.hp-=n*2.6;e.hp-=3*dt;if(e.hp<=0)hurt(e,1,1);break}
- case'rodillo':{const y=e.y+dirY(e.o)*.75;let stop=false;for(const z of G.en)if(z.o!==e.o&&!z.dead&&!z.fly&&z.k!=='mina'&&Math.abs(z.x-e.x)<(e.br?2.3:1.3)+z.r*.5&&Math.abs(z.y-y)<z.r+.25){hurt(z,48*dt*e.f);e.hp-=7*dt;if(z.b)stop=true}
-   if(!stop)e.y+=dirY(e.o)*1.75*dt;const fr=franja(e.x,y,e.br?5:3,.5,e.o);if(e.evo)e.tr=(e.tr||0)+fr;e.hp-=fr*(e.br?1.7:2.5);if(e.hp<=0||e.y<.3||e.y>R-.3||own(e.x,e.y+dirY(e.o)*.5)===2){e.dead=1;blot(e.x,e.y,1.6+(e.evo?Math.min(1.9,(e.tr||0)/22):0),e.o);if(e.evo){area(e.x,e.y,2.4,50*e.f,e.o,0);G.shake=.25;G.fx.push({ring:1,x:e.x,y:e.y,r:3,l:.4,o:e.o});ev('boom')}splat(e.x,e.y,e.o,16)}break}
+ case'rodillo':{const y=e.y+dirY(e.o)*.75;let stop=false;for(const z of G.en)if(z.o!==e.o&&!z.dead&&!z.fly&&z.k!=='mina'&&Math.abs(z.x-e.x)<(e.br?2.3:1.3)+z.r*.5&&Math.abs(z.y-y)<z.r+.25){hurt(z,54*dt*e.f);e.hp-=7*dt;if(z.b)stop=true}
+   if(!stop)e.y+=dirY(e.o)*1.75*dt;const fr=franja(e.x,y,e.br?5:3,.5,e.o);if(e.evo)e.tr=(e.tr||0)+fr;e.hp-=fr*(e.br?1.55:2.25);if(e.hp<=0||e.y<.3||e.y>R-.3||own(e.x,e.y+dirY(e.o)*.5)===2){e.dead=1;blot(e.x,e.y,1.6+(e.evo?Math.min(1.9,(e.tr||0)/22):0),e.o);if(e.evo){area(e.x,e.y,2.4,50*e.f,e.o,0);G.shake=.25;G.fx.push({ring:1,x:e.x,y:e.y,r:3,l:.4,o:e.o});ev('boom')}splat(e.x,e.y,e.o,16)}break}
  case'peonza':{e.hp-=3.5*dt;if(e.evo&&(e.ev2=(e.ev2||0)+dt)>2){e.evo=0;const h=e.hp*.6;e.hp=h;const z=add('peonza',e.x,e.y,e.o,{q:e.q,f:1,...UN.peonza,born:0,vx:-e.vx,vy:e.vy,br:1});z.f=e.f;z.hp=h;z.max=e.max;splat(e.x,e.y,e.o,14,6);G.fx.push({ring:1,x:e.x,y:e.y,r:1.8,l:.3,o:e.o})}const nx=e.x+e.vx*dt,ny=e.y+e.vy*dt,b=bAt(nx,ny);if(b&&b.o!==e.o&&b.k!=='mina'){hurt(b,18*e.f);e.hp-=3;if((b.x|0)!==(e.x|0))e.vx*=-1;else e.vy*=-1;break}
    if(nx<.4||nx>C-.4||own(nx,e.y)===2)e.vx*=-1;else e.x=nx;if(ny<.4||ny>R-.4||own(e.x,ny)===2)e.vy*=-1;else e.y=ny;
    if(own(e.x,e.y)===e.o&&(e.v=(e.v||0)+dt)>.9&&(e.y-R/2)*dirY(e.o)<0){e.vy=Math.abs(e.vy)*dirY(e.o);e.v=0}
@@ -285,7 +285,7 @@ function ent(e,dt){
  case'fenix':{if(!e.g||Math.hypot(e.g[0]-e.x,e.g[1]-e.y)<.9||(e.gt-=dt)<0){e.g=seek(e,2.4);e.gt=2}
    if(e.g){const ta=Math.atan2(e.g[1]-e.y,e.g[0]-e.x);e.a+=clamp(Math.atan2(Math.sin(ta-e.a),Math.cos(ta-e.a)),-3.2*dt,3.2*dt)}
    e.x=clamp(e.x+Math.cos(e.a)*2.1*dt,.5,C-.5);e.y=clamp(e.y+Math.sin(e.a)*2.1*dt,.5,R-.5);
-   if(e.cd<=0){e.cd=.16;blot(e.x,e.y,.62,e.o);area(e.x,e.y,.9,3.4*e.f,e.o);G.fx.push({fire:1,x:e.x-Math.cos(e.a)*.5,y:e.y-Math.sin(e.a)*.5,vx:-Math.cos(e.a)*2+rnd(-1,1),vy:-Math.sin(e.a)*2+rnd(-1,1),l:.32,r:.3,o:e.o})}break}
+   if(e.cd<=0){e.cd=.16;blot(e.x,e.y,.58,e.o);area(e.x,e.y,.9,3.1*e.f,e.o);G.fx.push({fire:1,x:e.x-Math.cos(e.a)*.5,y:e.y-Math.sin(e.a)*.5,vx:-Math.cos(e.a)*2+rnd(-1,1),vy:-Math.sin(e.a)*2+rnd(-1,1),l:.32,r:.3,o:e.o})}break}
  case'globo':{e.y+=dirY(e.o)*.8*dt;if(e.cd<=0&&own(e.x,e.y)!==e.o){e.cd=1.15;const rg=e.br?2.1:1.45;blot(e.x,e.y,rg,e.o);area(e.x,e.y,rg-.15,20*e.f,e.o,0);splat(e.x,e.y,e.o,10);ev('shot')}if(e.hp<=0||e.y<.4||e.y>R-.4){e.hp=0;hurt(e,1,1);blot(e.x,e.y,1.6,e.o)}break}
  case'halcon':{const z=near(e,40,z=>z.fly)||near(e,7,z=>z.k!=='muro'&&z.k!=='mina');if(z){e.a=Math.atan2(z.y-e.y,z.x-e.x);fight(e,z,3.3,dt,10,.5)}else{if(!e.g||Math.hypot(e.g[0]-e.x,e.g[1]-e.y)<.5)e.g=seek(e,2);if(e.g){e.a=Math.atan2(e.g[1]-e.y,e.g[0]-e.x);e.x+=Math.cos(e.a)*2.6*dt;e.y+=Math.sin(e.a)*2.6*dt}}
    if((e.v=(e.v||0)-dt)<0){e.v=.55;blot(e.x,e.y,.55,e.o)}if(e.hp<=0)hurt(e,1,1);break}
@@ -318,7 +318,7 @@ function regla(){if(G.mod==='oleada'){G.rt=9;const x=rnd(1.5,C-1.5);for(const o 
 const wells=o=>G.w.reduce((s,[x,y])=>s+(own(x,y)===o?1:0),0);
 function fxStep(dt){if(MEN){G.fx.length=0;return}G.shake=Math.max(0,G.shake-dt);for(const f of G.fx){f.l-=dt;if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt}}G.fx=G.fx.filter(f=>f.l>0);for(let i=0;i<G.fl.length;i++)if(G.fl[i]<9)G.fl[i]+=dt}
 /* las tropas de a pie del mismo bando se hacen sitio: se empujan un poco hasta no pisarse */
-function aparta(dt){const L=G.en.filter(e=>!e.b&&!e.fly&&!e.dead&&!(e.born>0)&&!(e.frz>0)),v=1.7*dt,CH={brocha:.13,hueso:.13,gelita:.08};for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.o!==b.o)continue;const q=a.r+b.r+.16+(CH[a.k]||0)+(CH[b.k]||0);let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=q)continue;if(d<.02){dx=i&1?1:-1;dy=.2;d=1}const m=Math.min(v,(q-d)/2)/d;for(const[e,s]of[[a,-m],[b,m]]){const x=e.x+dx*s,y=e.y+dy*s;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2&&!bAt(x,y)){e.x=x;e.y=y}}}}
+function aparta(dt){const L=G.en.filter(e=>!e.b&&!e.fly&&!e.dead&&!(e.born>0)&&!(e.frz>0)),v=1.7*dt,CH={brocha:.13,hueso:.13,gelita:.08};for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.o!==b.o)continue;const q=a.r+b.r+.16+(CH[a.k]||0)+(CH[b.k]||0);let dx=b.x-a.x,dy=b.y-a.y;if(Math.abs(dx)>=q||Math.abs(dy)>=q)continue;let d=Math.hypot(dx,dy);if(d>=q)continue;if(d<.02){dx=i&1?1:-1;dy=.2;d=1}const m=Math.min(v,(q-d)/2)/d;for(const[e,s]of[[a,-m],[b,m]]){const x=e.x+dx*s,y=e.y+dy*s;if(x>.4&&x<C-.4&&y>.4&&y<R-.4&&own(x,y)!==2&&!bAt(x,y)){e.x=x;e.y=y}}}}
 /* Bolas de pintura: vuelan bajas, rebotan en bandas y piedra, cruzan tu color sin gastarse y estallan en la primera casilla rival.
    Un portal tuyo las duplica una vez. h y vh son la altura del bote (solo se ve, no cambia la regla). */
 const TOPE_B=110;
@@ -330,6 +330,7 @@ function rueda(s,dt,por){const px=s.x,py=s.y;s.x+=s.vx*dt;s.y+=s.vy*dt;
  if(!s.du)for(const e of por)if(e.o===s.o&&!e.dead&&e.born<=0&&(e.aim?Math.abs(e.y-s.y)<1.4&&(px-e.x)*(s.x-e.x)<=0&&px!==s.x:Math.abs(e.x-s.x)<1.4&&(py-e.y)*(s.y-e.y)<=0&&py!==s.y)){s.du=1;const a=Math.atan2(s.vy,s.vx),v=Math.hypot(s.vx,s.vy);s.vx=Math.cos(a+.2)*v;s.vy=Math.sin(a+.2)*v;G.sh.push({...s,vx:Math.cos(a-.2)*v,vy:Math.sin(a-.2)*v});e.kick=.12;ev('dobla');break}
  for(const e of G.en)if(e.o!==s.o&&!e.dead&&(!e.fly||s.air)&&Math.abs(e.x-s.x)<e.r+.15&&Math.hypot(e.x-s.x,e.y-s.y)<e.r+.14){hurt(e,s.d);s.dead=1;splat(s.x,s.y,s.o,3,3);return}
  if(own(s.x,s.y)===1-s.o){const n=blot(s.x,s.y,s.r,s.o)||flip(s.x,s.y,s.o);s.dead=1;splat(s.x,s.y,s.o,3,2.6);if(!MEN&&G.fx.length<150)G.fx.push({cho:1,x:s.x,y:s.y,l:.05,o:s.o});if(n)ev('hit',1)}}
+const muerto=e=>e.dead,vivo=e=>!e.dead;
 function sim(dt){
  if(G.over!==null)return;
  if(G.pre>0){const a=Math.ceil(G.pre);G.pre-=dt;if(G.pre<=0)ev('go');else if(Math.ceil(G.pre)!==a)ev('count');return}
@@ -351,17 +352,17 @@ function sim(dt){
   if(s.z!==undefined){const h=G.en.find(e=>e.i===s.z&&!e.dead);if(h){s.gx=h.x;s.gy=h.y}const dx=s.gx-s.x,dy=s.gy-s.y,q=Math.hypot(dx,dy);if(q<.4||s.t>2.5){s.x=s.gx;s.y=s.gy;s.dead=1;if(h)hurt(h,s.d);cuadro(s.x,s.y,s.o);splat(s.x,s.y,s.o,10,4);G.fx.push({ring:1,x:s.x,y:s.y,r:1.1,l:.25,o:s.o});ev('hit')}else{s.vx=dx/q*8.5;s.vy=dy/q*8.5}continue}
   if(s.alto){let h=null;for(const e of G.en)if(e.fly&&e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<e.r+.3){h=e;break}if(h){hurt(h,s.d);splat(s.x,s.y,s.o,4,3);ev('hit',1);s.dead=1}else if(s.t>.95)s.dead=1;continue}
   const w=own(s.x,s.y);if(w<0){s.dead=1;continue}if(w===2){s.dead=1;splat(s.x,s.y,s.o,3,2);continue}
-  let h=null;for(const e of G.en)if(e.o!==s.o&&!e.dead&&(!e.fly||s.air)&&Math.hypot(e.x-s.x,e.y-s.y)<e.r+.15){h=e;break}
+  let h=null;for(const e of G.en)if(e.o!==s.o&&Math.abs(e.x-s.x)<e.r+.15&&!e.dead&&(!e.fly||s.air)&&Math.hypot(e.x-s.x,e.y-s.y)<e.r+.15){h=e;break}
   if(h){hurt(h,s.d);s.dead=1;if(s.s)blot(s.x,s.y,s.s,s.o);splat(s.x,s.y,s.o,4,3);continue}
   if(w===1-s.o){if(s.s){blot(s.x,s.y,s.s,s.o);area(s.x,s.y,s.s,s.d*.5,s.o,0);splat(s.x,s.y,s.o,11,5);G.fx.push({ring:1,x:s.x,y:s.y,r:1.15,l:.25,o:s.o});ev('hit');s.dead=1}else if(blot(s.x,s.y,.45,s.o)&&--s.p<=0){s.dead=1;splat(s.x,s.y,s.o,2,2)}}}
  for(const s of G.sp){s.t-=dt;if(s.t<=0){s.dead=1;DE=s.q??s.o;DK=s.ok||s.k;
-  if(s.k==='bomba'){if(s.evo)G.sp.push({k:'bomba',ok:'bomba',o:s.o,q:s.q,f:.6*s.f,rr:2.4,x:s.x,y:s.y,t:1});const q=blot(s.x,s.y,s.rr||1.85,s.o);if(q>=8)ev('big',s.o);area(s.x,s.y,s.rr||1.9,54*s.f,s.o);splat(s.x,s.y,s.o,30,8);G.fx.push({ring:1,x:s.x,y:s.y,r:2.6,l:.35,o:s.o});G.shake=.25;ev('boom')}
+  if(s.k==='bomba'){if(s.evo)G.sp.push({k:'bomba',ok:'bomba',o:s.o,q:s.q,f:.6*s.f,rr:2.4,x:s.x,y:s.y,t:1});const q=blot(s.x,s.y,s.rr||1.95,s.o);if(q>=8)ev('big',s.o);area(s.x,s.y,s.rr||1.9,54*s.f,s.o);splat(s.x,s.y,s.o,30,8);G.fx.push({ring:1,x:s.x,y:s.y,r:2.6,l:.35,o:s.o});G.shake=.25;ev('boom')}
   else if(s.k==='ola'){franja(s.x,s.y,5,1,s.o);for(let i=-2;i<=2;i++)if(Math.random()<.5)splat(s.x+i,s.y,s.o,2,4);for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.fly&&Math.abs(e.x-s.x)<2.6+e.r*.5&&Math.abs(e.y-s.y)<.55+e.r*.5){hurt(e,16*s.f);if(!e.b&&!e.dead)e.y=clamp(e.y+dirY(s.o)*.7,.4,R-.4)}ev('ola')}
   else if(s.k==='gota'){blot(s.x,s.y,.85,s.o);area(s.x,s.y,.8,12*s.f,s.o);splat(s.x,s.y,s.o,5)}
-  else if(s.k==='remolino'){const R0=s.lar?4:3.2;for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.b&&!e.fly&&Math.hypot(e.x-s.x,e.y-s.y)<R0+e.r){e.x+=(s.x-e.x)*.8;e.y=clamp(e.y+(s.y-e.y)*.8,.4,R-.4);hurt(e,28*s.f)}blot(s.x,s.y,s.lar?2:1.55,s.o);for(let i=0;i<10;i++)splat(s.x+Math.cos(i*1.3)*(.5+i*.25),s.y+Math.sin(i*1.3)*(.5+i*.25),s.o,3);for(const r of[3.2,2,1])G.fx.push({ring:1,x:s.x,y:s.y,r,l:.45,o:s.o});G.shake=.18;ev('ola')}
-   else if(s.k==='refresco'){const R0=s.lar?3.4:2.6;for(const e of G.en)if(e.o===s.o&&!e.dead&&e.k!=='mina'&&Math.hypot(e.x-s.x,e.y-s.y)<R0+e.r){e.hp=Math.min(e.max,e.hp+e.max*.55*s.f);e.frz=0;G.fx.push({ring:1,x:e.x,y:e.y,r:e.r+.5,l:.6,o:s.o})}blot(s.x,s.y,1.15,s.o);G.fx.push({ring:1,x:s.x,y:s.y,r:R0,l:.5,o:s.o});ev('pop')}
-   else{for(const e of G.en)if(e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<2.8+e.r){e.frz=s.lar?9:5;hurt(e,32*s.f)}G.fx.push({ring:1,x:s.x,y:s.y,r:2.9,l:.5,o:2});ev('ice')}}}
- fxStep(dt);for(const k of['en','sh','sp'])G[k]=G[k].filter(e=>!e.dead);
+  else if(s.k==='remolino'){const R0=s.lar?4:3.2;for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.b&&!e.fly&&Math.hypot(e.x-s.x,e.y-s.y)<R0+e.r){e.x+=(s.x-e.x)*.8;e.y=clamp(e.y+(s.y-e.y)*.8,.4,R-.4);hurt(e,43*s.f)}blot(s.x,s.y,s.lar?2.7:2.25,s.o);for(let i=0;i<10;i++)splat(s.x+Math.cos(i*1.3)*(.5+i*.25),s.y+Math.sin(i*1.3)*(.5+i*.25),s.o,3);for(const r of[3.2,2,1])G.fx.push({ring:1,x:s.x,y:s.y,r,l:.45,o:s.o});G.shake=.18;ev('ola')}
+   else if(s.k==='refresco'){const R0=s.lar?3.4:2.6;for(const e of G.en)if(e.o===s.o&&!e.dead&&e.k!=='mina'&&Math.hypot(e.x-s.x,e.y-s.y)<R0+e.r){e.hp=Math.min(e.max,e.hp+e.max*.8*s.f);e.frz=0;G.fx.push({ring:1,x:e.x,y:e.y,r:e.r+.5,l:.6,o:s.o})}blot(s.x,s.y,1.7,s.o);G.fx.push({ring:1,x:s.x,y:s.y,r:R0,l:.5,o:s.o});ev('pop')}
+   else{for(const e of G.en)if(e.o!==s.o&&!e.dead&&Math.hypot(e.x-s.x,e.y-s.y)<2.8+e.r){e.frz=s.lar?9:5;hurt(e,35*s.f)}G.fx.push({ring:1,x:s.x,y:s.y,r:2.9,l:.5,o:2});ev('ice')}}}
+ fxStep(dt);for(const k of['en','sh','sp'])if(G[k].some(muerto))G[k]=G[k].filter(vivo);
  if(G.mod==='zona'){zonaPaso(dt);return}
  const lim=G.N*.9;if(G.left<=0||G.n[0]>=lim||G.n[1]>=lim)G.over=G.n[0]===G.n[1]?2:G.n[0]>G.n[1]?0:1}
 
@@ -380,7 +381,7 @@ function front(c,o){let y=o?0:R-1;while(own(c+.5,y+.5+dirY(o))===o)y+=dirY(o);re
 function recien(yo,k,x,y){const p=G.pl[yo],c=CARDS[k],o=lado(yo);if(c.t!=='h'||k==='refresco')return false;const t=p.ai?.rea??2.5;return G.en.some(e=>e.o!==o&&(G.el||0)-(e.nac??-99)<t&&Math.hypot(e.x-x,e.y-y)<c.s+.8)}
 function think(yo,L){const p=G.pl[yo],o=lado(yo);let B=null;const all=[];const foe=G.en.filter(e=>e.o!==o&&e.k!=='mina'),fly=foe.filter(e=>e.fly),gr=foe.filter(e=>!e.b&&!e.fly);
  p.hand.forEach((k,i)=>{const c=CARDS[k];if(c.c>p.m)return;let s=0,x,y;
-  if(c.t==='h'){let bv=-1;for(let j=0;j<6+L.n;j++){const e=Math.random()<.45&&foe.length?pick(foe):null,a=e?e.x:rnd(1.5,C-1.5),b=e?e.y:rnd(1.5,R-1.5);let v=0;if(k!=='hielo')for(let q=Math.floor(b-c.s);q<=b+c.s;q++)for(let w=Math.floor(a-c.s);w<=a+c.s;w++)if(own(w+.5,q+.5)===1-o&&Math.hypot(w+.5-a,q+.5-b)<=c.s)v+=k==='bomba'?.33:k==='ola'?.26:.17;for(const z of foe)if(Math.hypot(z.x-a,z.y-b)<c.s)v+=k==='hielo'?(z.k==='brocha'||z.k==='muro'?.8:2.8):(z.k==='brocha'||z.k==='muro'?.7:1.8)*(k==='bomba'&&z.frz>1&&!G.sinR?1.6:1);if(G.mod==='zona')v+=Math.max(0,4-Math.hypot(a-C/2,b-R/2))*.3;if(k==='refresco'){v=0;for(const z of G.en)if(z.o===o&&!z.dead&&z.k!=='mina'&&Math.hypot(z.x-a,z.y-b)<c.s)v+=(1-z.hp/z.max)*(z.k==='brocha'||z.k==='hueso'?1.5:6)}/* que no tire el hechizo donde acaba de caer el del compañero */if(G.coop&&G.sp.some(z=>z.o===o&&z.q!==yo&&Math.hypot(z.x-a,z.y-b)<c.s))v*=.25;for(const t of G.b)if(t.o!==o&&Math.hypot(t.x+.5-a,t.y+.5-b)<c.s)v+=k==='hielo'?0:2.2;if(v>bv){bv=v;x=a;y=b}}s=bv}
+  if(c.t==='h'){let bv=-1;for(let j=0;j<6+L.n;j++){const e=Math.random()<.45&&foe.length?pick(foe):null,a=e?e.x:rnd(1.5,C-1.5),b=e?e.y:rnd(1.5,R-1.5);let v=0;if(k!=='hielo')for(let q=Math.floor(b-c.s);q<=b+c.s;q++)for(let w=Math.floor(a-c.s);w<=a+c.s;w++)if(own(w+.5,q+.5)===1-o&&Math.hypot(w+.5-a,q+.5-b)<=(k==='remolino'?2.1:c.s))v+=k==='bomba'?.33:k==='ola'?.26:.17;for(const z of foe)if((k!=='remolino'||!z.b&&!z.fly)&&Math.hypot(z.x-a,z.y-b)<c.s)v+=k==='hielo'?(z.k==='brocha'||z.k==='muro'?.8:2.8):(z.k==='brocha'||z.k==='muro'?.7:1.8)*(k==='bomba'&&z.frz>1&&!G.sinR?1.6:1);if(G.mod==='zona')v+=Math.max(0,4-Math.hypot(a-C/2,b-R/2))*.3;if(k==='refresco'){v=0;for(const z of G.en)if(z.o===o&&!z.dead&&z.k!=='mina'&&Math.hypot(z.x-a,z.y-b)<c.s)v+=(1-z.hp/z.max)*(z.k==='brocha'||z.k==='hueso'?1.5:6)}/* que no tire el hechizo donde acaba de caer el del compañero */if(G.coop&&G.sp.some(z=>z.o===o&&z.q!==yo&&Math.hypot(z.x-a,z.y-b)<c.s))v*=.25;for(const t of G.b)if(t.o!==o&&Math.hypot(t.x+.5-a,t.y+.5-b)<c.s)v+=k==='hielo'?0:2.2;if(v>bv){bv=v;x=a;y=b}}s=bv}
   else{let bv=-1e9;for(let j=0;j<L.n;j++){let a=rnd(0,C)|0,b=front(a,o)-dirY(o)*(c.t==='d'?(k==='muro'||k==='traca'?0:k==='surtidor'||k==='colmena'||k==='mortero'?3+(rnd(0,3)|0):1+(rnd(0,3)|0)):0),v=0;
     if(fly.length&&(k==='ballesta'||k==='rociador'&&j%2)){const z=pick(fly);a=clamp(Math.round(z.x+rnd(-3,3)),0,C-1);b=clamp(Math.round(z.y-dirY(o)*rnd(1,4)),0,R-1);v=3}
     if((k==='muro'||k==='mina')&&gr.length){const g=pick(gr);a=clamp(g.x|0,0,C-1);b=clamp((g.y|0)-dirY(o)*2,0,R-1);v=3}
@@ -468,7 +469,7 @@ function viewStep(dt){G.lt=(G.lt||0)+dt;const t=G.lt+(G.of||0)-RETRASO;
  for(const s of G.sh){s.t=(s.t||0)+dt;s.x+=s.vx*dt;s.y+=s.vy*dt;rebota(s)}for(const s of G.sp)s.t=Math.max(0,s.t-dt);bastiones(dt,false);cercos(dt,false);fxStep(dt)}
 /* El anfitrión se ha caído: el invitado sigue la partida con lo que ve. Lo que la foto no cuenta (recargas, daño) se rellena con lo normal de cada carta. */
 const CARTA={brocha:'brochas',huevo:'fenix'};
-function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.k],u=UN[e.k],p=g.pl[e.q]||g.pl[e.o],lv=p.lv||{};e.f=lvF(lv[CARTA[e.k]||e.k]??lv.all)*(AJ[CARTA[e.k]||e.k]||1);const max=(u?u.hp:e.k==='huevo'?46:c.hp||50)*e.f*(g.mod==='duros'?1.7:1);e.hp=Math.max(1,e.hp/20*max);e.max=max;
+function toma(g){const id=5000;for(const e of g.en){const c=CARDS[CARTA[e.k]||e.k],u=UN[e.k],p=g.pl[e.q]||g.pl[e.o],lv=p.lv||{};e.f=lvF(lv[CARTA[e.k]||e.k]??lv.all)*(AJ[CARTA[e.k]||e.k]||1);const max=(u?u.hp:e.k==='huevo'?40:c.hp||50)*e.f*(g.mod==='duros'?1.7:1);e.hp=Math.max(1,e.hp/20*max);e.max=max;
    e.aim=0;e.cd=rnd(.3,1);if(e.b){e.ml=e.k==='huevo'?4.5:c.life||1;e.life=e.perm?1:Math.max(.5,e.life/20*e.ml);e.r=e.k==='mina'?.35:e.k==='muro'||e.k==='huevo'?.5:.55;e.gf=e.f;e.go=1}
    if(e.k==='peonza'){const a=rnd(0,TAU);e.vx=Math.cos(a)*5;e.vy=Math.sin(a)*5}e.p=e.g=null;delete e.hs}
  for(const s of g.sh){s.t=0;if(s.b){s.d=4;s.r=.3}else{s.d=14;s.p=1}}
