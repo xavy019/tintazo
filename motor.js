@@ -236,7 +236,7 @@ function ent(e,dt){
  if(e.b&&!e.perm){e.life-=dt;if(e.life<=0){e.dead=1;if(e.k==='traca'){const rt=e.br?4.9:3.9,q=blot(e.x,e.y,rt,e.o);if(q>=8)ev('big',e.o);area(e.x,e.y,rt-.3,105*e.f,e.o);splat(e.x,e.y,e.o,40,10);for(const z of[1.6,3.2])G.fx.push({ring:1,x:e.x,y:e.y,r:z+.6,l:.4,o:e.o});G.shake=.32;ev('boom');return}if(e.k==='huevo'){const f=add('fenix',e.x,e.y,e.o,{q:e.q,f:e.gf||1,...UN.fenix,re:e.gr||1,br:e.br});f.hp*=.55;G.fx.push({ring:1,x:e.x,y:e.y,r:2,l:.4,o:e.o});ev('renace')}splat(e.x,e.y,e.o,8);return}}
  const f=dirY(e.o)*Math.PI/2,am=e.aim||0;e.cd-=dt*(e.rap||1)*(e.br?e.b?1.35:e.k==='dragon'?1.8:1:1);e.kick=Math.max(0,(e.kick||0)-dt);
  switch(e.k){
- case'canon':e.a=f+(am?am*.95:0)+Math.sin(e.t*1.15)*(am?.42:.95);if(e.cd<=0){e.cd=.25;bola(e,e.a,6.6,{d:4.2,r:.3});e.kick=.1;if((e.nb=(e.nb||0)+1)%3===0)ev('shot')}break;
+ case'canon':e.a=f+(am?am*.95:0)+Math.sin(e.t*1.15)*(am?.42:.95);if(e.cd<=0){e.cd=.27;bola(e,e.a,6.6,{d:4.2,r:.3});e.kick=.1;if((e.nb=(e.nb||0)+1)%3===0)ev('shot')}break;
  case'rociador':e.a+=dt*1.5;if(e.cd<=0){e.cd=.43;e.nb=(e.nb||0)+1;for(let j=0;j<4;j++)bola(e,e.a+j*TAU/4,7,{d:2.4,r:.2,air:1});if(e.nb%2)ev('tick')}break;
  case'portal':break;
  case'traca':if(e.cd<=0){e.cd=e.life<3?.33:1;e.kick=.15;ev('mecha')}break;
@@ -356,7 +356,7 @@ function sim(dt){
   if(h){hurt(h,s.d);s.dead=1;if(s.s)blot(s.x,s.y,s.s,s.o);splat(s.x,s.y,s.o,4,3);continue}
   if(w===1-s.o){if(s.s){blot(s.x,s.y,s.s,s.o);area(s.x,s.y,s.s,s.d*.5,s.o,0);splat(s.x,s.y,s.o,11,5);G.fx.push({ring:1,x:s.x,y:s.y,r:1.15,l:.25,o:s.o});ev('hit');s.dead=1}else if(blot(s.x,s.y,.45,s.o)&&--s.p<=0){s.dead=1;splat(s.x,s.y,s.o,2,2)}}}
  for(const s of G.sp){s.t-=dt;if(s.t<=0){s.dead=1;DE=s.q??s.o;DK=s.ok||s.k;
-  if(s.k==='bomba'){if(s.evo)G.sp.push({k:'bomba',ok:'bomba',o:s.o,q:s.q,f:.6*s.f,rr:2.4,x:s.x,y:s.y,t:1});const q=blot(s.x,s.y,s.rr||1.95,s.o);if(q>=8)ev('big',s.o);area(s.x,s.y,s.rr||1.9,54*s.f,s.o);splat(s.x,s.y,s.o,30,8);G.fx.push({ring:1,x:s.x,y:s.y,r:2.6,l:.35,o:s.o});G.shake=.25;ev('boom')}
+  if(s.k==='bomba'){if(s.evo)G.sp.push({k:'bomba',ok:'bomba',o:s.o,q:s.q,f:.6*s.f,rr:2.4,x:s.x,y:s.y,t:1});const q=blot(s.x,s.y,s.rr||2.1,s.o);if(q>=8)ev('big',s.o);area(s.x,s.y,s.rr||1.9,60*s.f,s.o);splat(s.x,s.y,s.o,30,8);G.fx.push({ring:1,x:s.x,y:s.y,r:2.6,l:.35,o:s.o});G.shake=.25;ev('boom')}
   else if(s.k==='ola'){franja(s.x,s.y,5,1,s.o);for(let i=-2;i<=2;i++)if(Math.random()<.5)splat(s.x+i,s.y,s.o,2,4);for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.fly&&Math.abs(e.x-s.x)<2.6+e.r*.5&&Math.abs(e.y-s.y)<.55+e.r*.5){hurt(e,16*s.f);if(!e.b&&!e.dead)e.y=clamp(e.y+dirY(s.o)*.7,.4,R-.4)}ev('ola')}
   else if(s.k==='gota'){blot(s.x,s.y,.85,s.o);area(s.x,s.y,.8,12*s.f,s.o);splat(s.x,s.y,s.o,5)}
   else if(s.k==='remolino'){const R0=s.lar?4:3.2;for(const e of G.en)if(e.o!==s.o&&!e.dead&&!e.b&&!e.fly&&Math.hypot(e.x-s.x,e.y-s.y)<R0+e.r){e.x+=(s.x-e.x)*.8;e.y=clamp(e.y+(s.y-e.y)*.8,.4,R-.4);hurt(e,43*s.f)}blot(s.x,s.y,s.lar?2.7:2.25,s.o);for(let i=0;i<10;i++)splat(s.x+Math.cos(i*1.3)*(.5+i*.25),s.y+Math.sin(i*1.3)*(.5+i*.25),s.o,3);for(const r of[3.2,2,1])G.fx.push({ring:1,x:s.x,y:s.y,r,l:.45,o:s.o});G.shake=.18;ev('ola')}
@@ -417,7 +417,7 @@ function job(q){const w=JOB[q],p=G.pl[q];if(w.g!==G.gid){JOB[q]=null;return}
 /* ---- Red: el anfitrión simula y manda la foto unas 15 veces por segundo. ----
    En un duelo el invitado la ve girada; en cooperativo la ve igual, pero con los asientos 0 y 2 cambiados: cada uno es el 0 en su pantalla.
    Si se toca el formato hay que subir VER: dos versiones distintas no juegan juntas. */
-const VER=17;
+const VER=18;
 /* sonidos y destellos que el anfitrión cuenta al invitado */
 const SON=['shot','hit','boom','laser','zap','ice','die','break','land','mana','put','double','go','count','last','big','apuro','bote','ola','prisma','renace','dobla','mecha','hechizo','boss','level','aliado','extra','brava','reac','cerco','barril'],SONQ=[];
 const oido=(k,v)=>{const i=SON.indexOf(k);if(k==='aliado')return;if(i>=0&&SONQ.length<14&&!SONQ.some(z=>z[0]===i&&i<10))SONQ.push([i,k==='put'||k==='brava'?KEYS.indexOf(v):k==='boss'?Object.keys(POW).findIndex(b=>POW[b][0]===v):+v||0])};

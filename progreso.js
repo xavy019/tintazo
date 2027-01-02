@@ -49,8 +49,8 @@ const leagueD=t=>Math.min(1,.2+t/2100);
 const dword=d=>d<.2?'muy fácil':d<.38?'fácil':d<.55?'normal':d<.75?'difícil':'muy difícil';
 const MP=['llano','columnas','plazas','pasillos','patio', 'fuentes','nidos','cruce','escalera','cuevas', 'zigzag','caracola','islas','pasillos','muralla', 'diagonal','puentes','embudo','cruce','nidos', 'patio','fabrica','fortin','escalera','pasillos', 'caracola','geiseres','patio','nucleo','pasillos', 'torbellino','escalera','fabrica','caracola','cruce'];
 /* Listeza del rival en cada nivel. A mano, con pruebas/niveles.js: un jugador normal gana 8 de cada 10 al principio y 4 al final */
-const DIF=[.03,.03,.05,.14,.35,.03,.2,.18,.45,.3,.08,.3,0.3,.1,.18,.52,.1,.38,.2,.95,.33,0.25,.7,.95,.5,0.5,.52,0.18,.57,.3,.8,0.42,.28,0.43,0.35];
-const LV=Array.from({length:35},(_,i)=>{const w=i/5|0,b=i%5===4;return{i:i+1,w,boss:b,map:MP[i],rv:i===1?'tuerca':b?RK[w]:RK[(i*2+w+(i%5===3?1:0))%6],d:DIF[i],clv:[1,1,2,3,4,5,6][w]+(i===19||i===23||i===30?2:0),time:i<2?70:i<5?85:b?110:95,rw:100+w*30+(b?80:0)}});
+const DIF=[.03,.03,.05,.14,.13,.03,.2,.18,.45,.26,.08,.3,.15,.1,.12,.46,.1,.38,.2,.95,.33,0.25,.7,.95,.5,0.5,.52,0.18,.57,.3,.8,0.42,.28,0.43,0.35];
+const LV=Array.from({length:35},(_,i)=>{const w=i/5|0,b=i%5===4;return{i:i+1,w,boss:b,map:MP[i],rv:i===1?'tuerca':b?RK[w]:RK[(i*2+w+(i%5===3?1:0))%6],d:DIF[i],clv:[1,1,2,3,4,5,6][w]+(i===19||i===23||i===30?2:0)-(i===14?1:0),time:i<2?70:i<5?85:b?110:95,rw:100+w*30+(b?80:0)}});
 /* Uno de cada cinco niveles cambia la segunda estrella por una meta propia. v: cuánto llevas · n: cuánto hace falta · no: se pierde si pasa */
 const META={4:{t:'Coloca 4 defensas',n:4,v:G=>G.pl[0].def||0},9:{t:'No bajes del 40 % del campo',no:G=>(G.min??1)<.4},14:{t:'Juega 17 cartas',n:17,v:G=>G.pl[0].used},19:{t:'Gana sin usar hechizos',no:G=>Object.keys(G.pl[0].cnt||{}).some(k=>CARDS[k].t==='h')},24:{t:'Rompe 3 defensas rivales',n:3,v:G=>G.bd||0},29:{t:'Derriba 9 que vuelen',n:9,v:G=>G.vd||0},34:{t:'Acaba con 3 defensas tuyas en pie',n:3,v:G=>G.en.filter(e=>e.b&&!e.dead&&e.o===0&&CARDS[e.k]).length}};
 const metaOk=(m,G)=>m.no?!m.no(G):m.v(G)>=m.n,metaDe=c=>c?.type==='lv'?META[c.l]:null;

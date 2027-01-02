@@ -19,9 +19,9 @@ function tinta(im,c){const k=document.createElement('canvas');k.width=im.width;k
  for(let i=0;i<p.length;i+=4){let[h,s,v]=hsv(p[i]/255,p[i+1]/255,p[i+2]/255),w=Math.min(1,Math.max(0,(s-.14)/.16));if(h>165&&h<285){h=(h0+(h-212)*(ro?.28:.3)+720)%360;s=Math.min(1,s*s0/.86*(ro?1.3:1));v=Math.min(1,v*(ro?1.02:.55+.5*v0))}else if(ro&&s>.66&&h>6&&h<60){h=Math.min(52,h+12);v=Math.min(1,v*1.04)}else continue;
   const a=[f(h,s,v,5),f(h,s,v,3),f(h,s,v,1)];for(let j=0;j<3;j++)p[i+j]=p[i+j]*(1-w)+a[j]*255*w}x.putImageData(I,0,0);return k}
 const tex=(k,c)=>{const id=k+c.m;if(TX[id])return TX[id];const t=TX[id]=new T3.CanvasTexture(tinta(L[k].im,c));t.encoding=T3.sRGBEncoding;t.flipY=false;t.anisotropy=4;return t};
-/* cuernos y púas según el nivel: hueso, cobre, oro y oro con brillo */
-const NIV=[null,[1.15,.62,.38],[1.5,.95,.2],[1.75,1.15,.22]];
-function geo(k,nv=0){const F=L[k],G=F.G;if(G[nv])return G[nv];const g=new T3.BufferGeometry(),n=F.g.attributes.position.count,C=new Float32Array(n*3).fill(1),R=new Float32Array(n*2),z=F.z;for(const a in F.g.attributes)g.setAttribute(a,F.g.attributes[a]);g.setIndex(F.g.index);for(let i=0;i<n;i++){R[i*2+1]=.5;if(z[i]&&NIV[nv]){C.set(NIV[nv],i*3);R[i*2]=.35;R[i*2+1]=.28}}g.setAttribute('color',new T3.BufferAttribute(C,3));g.setAttribute('mr',new T3.BufferAttribute(R,2));return G[nv]=g}
+/* cuernos y púas según el nivel: hueso, cobre, oro y oro con brillo. 1.2 es la marca de metal ganado (ver stdM en vista.js) */
+const NIV=[null,[.85,.3,.08],[1.15,.62,.02],[1.3,.72,.03]];
+function geo(k,nv=0){const F=L[k],G=F.G;if(G[nv])return G[nv];const g=new T3.BufferGeometry(),n=F.g.attributes.position.count,C=new Float32Array(n*3).fill(1),R=new Float32Array(n*2),z=F.z;for(const a in F.g.attributes)g.setAttribute(a,F.g.attributes[a]);g.setIndex(F.g.index);for(let i=0;i<n;i++){R[i*2+1]=.5;if(z[i]&&NIV[nv]){C.set(NIV[nv],i*3);R[i*2]=1.2;R[i*2+1]=.25}}g.setAttribute('color',new T3.BufferAttribute(C,3));g.setAttribute('mr',new T3.BufferAttribute(R,2));return G[nv]=g}
 const luego=f=>new Promise(si=>setTimeout(()=>{f();si()},30));
 return{L,tex,geo,lista:k=>!!L[k]?.ok,
  mete(k,D){const i=new Image(),F={D,G:{},ok:false};i.onload=async()=>{try{F.im=i;await luego(()=>{F.g=malla(D);F.z=bytes(D.z)});await luego(()=>{F.act={A:{B:D.B,h:D.h,C:D.C,boca:D.boca,gorro:D.gorro,fig:1},g:F.g,E:posturas(D,V.SUB)}});L[k]=F;for(const c of COL)await luego(()=>tex(k,c));await luego(()=>V.figura(k));F.ok=true}catch(e){console.warn('figura',k,e)}};i.src='data:image/webp;base64,'+D.t;D.t=''},
