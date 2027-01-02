@@ -1,0 +1,166 @@
+/* ===== Interfaz con las piezas de Perchance =====
+   Se carga la última. Cada familia pinta su imagen con border-image y --e es el tamaño de las esquinas: si no caben, el navegador las encoge sin deformarlas.
+   :is(#z#z,…) no apunta a nada: solo da peso para mandar sobre estilo.css y estilo2.css, y dentro de este archivo gana lo que va después.
+   Para cambiar una pieza: herramientas/interfaz/kit.py */
+:root{--n1:0 2px 0 var(--k),1.5px 0 0 var(--k),-1.5px 0 0 var(--k),0 -1.5px 0 var(--k),1px 1px 0 var(--k),-1px 1px 0 var(--k);--noche:#1a1450;--sua:#d3ccff}
+/*KIT*/
+:root{--u-bt_oro:url(ui_bt_oro_1.webp);--u-bt_azul:url(ui_bt_azul_1.webp);--u-bt_verde:url(ui_bt_verde_1.webp);--u-bt_rojo:url(ui_bt_rojo_1.webp);--u-bt_morado:url(ui_bt_morado_1.webp);--u-bt_gris:url(ui_bt_gris_1.webp);--u-bs_oro:url(ui_bs_oro_1.webp);--u-re_oro:url(ui_re_oro_1.webp);--u-bs_azul:url(ui_bs_azul_1.webp);--u-re_azul:url(ui_re_azul_1.webp);--u-bs_verde:url(ui_bs_verde_1.webp);--u-re_verde:url(ui_re_verde_1.webp);--u-bs_rojo:url(ui_bs_rojo_1.webp);--u-re_rojo:url(ui_re_rojo_1.webp);--u-bs_morado:url(ui_bs_morado_1.webp);--u-re_morado:url(ui_re_morado_1.webp);--u-bs_gris:url(ui_bs_gris_1.webp);--u-re_gris:url(ui_re_gris_1.webp);--u-panel:url(ui_panel_1.webp);--u-cinta:url(ui_cinta_1.webp);--u-placa:url(ui_placa_1.webp);--u-barra:url(ui_barra_1.webp);--u-barra_mana:url(ui_barra_mana_1.webp);--u-redondo:url(ui_redondo_1.webp);--u-etiqueta:url(ui_etiqueta_1.webp);--u-pestana:url(ui_pestana_1.webp);--u-pestana_on:url(ui_pestana_on_1.webp);--u-nube_aviso:url(ui_nube_aviso_1.webp);--u-hueco:url(ui_hueco_1.webp);--u-barra_h:url(ui_barra_h_1.webp);--u-lado_az:url(ui_lado_az_1.webp);--u-lado_ro:url(ui_lado_ro_1.webp);--u-reloj:url(ui_reloj_1.webp);--u-cinta_t_ro:url(ui_cinta_t_ro_1.webp);--u-cinta_t_gr:url(ui_cinta_t_gr_1.webp);--u-cinta_t_mo:url(ui_cinta_t_mo_1.webp);--u-marco:url(ui_marco_1.webp);--u-marco_osc:url(ui_marco_osc_1.webp);--u-ficha:url(ui_ficha_1.webp);--u-ficha_t_osc:url(ui_ficha_t_osc_1.webp);--u-ficha_t_az:url(ui_ficha_t_az_1.webp);--u-ficha_t_mo:url(ui_ficha_t_mo_1.webp);--u-ficha_t_ro:url(ui_ficha_t_ro_1.webp);--u-ficha_t_rj:url(ui_ficha_t_rj_1.webp);--u-ficha_t_na:url(ui_ficha_t_na_1.webp);--u-ficha_t_ve:url(ui_ficha_t_ve_1.webp);--u-ficha_t_oro:url(ui_ficha_t_oro_1.webp);--u-ficha_t_gr:url(ui_ficha_t_gr_1.webp);--u-redondo_t_ro:url(ui_redondo_t_ro_1.webp);--u-redondo_t_oro:url(ui_redondo_t_oro_1.webp);--u-redondo_t_mo:url(ui_redondo_t_mo_1.webp);--u-redondo_t_gr:url(ui_redondo_t_gr_1.webp);--u-etiqueta_t_ve:url(ui_etiqueta_t_ve_1.webp);--u-etiqueta_t_az:url(ui_etiqueta_t_az_1.webp);}
+:root{--c-bt:54 88 54 88;--a-bt:54px;--r-bt:88px;--b-bt:54px;--i-bt:88px;}/* bt: 480x160 */
+:root{--c-bs:46 58 50 58;--a-bs:46px;--r-bs:58px;--b-bs:50px;--i-bs:58px;}/* bs: 417x128 */
+:root{--c-panel:92 87 99 87;--a-panel:92px;--r-panel:87px;--b-panel:99px;--i-panel:87px;}/* panel: 354x620 */
+:root{--c-cinta:30 117 30 117;--a-cinta:30px;--r-cinta:117px;--b-cinta:30px;--i-cinta:117px;}/* cinta: 480x126 */
+:root{--c-placa:34 64 34 64;--a-placa:34px;--r-placa:64px;--b-placa:34px;--i-placa:64px;}/* placa: 480x150 */
+:root{--c-barra:35 54 35 54;--a-barra:35px;--r-barra:54px;--b-barra:35px;--i-barra:54px;}/* barra: 420x104 */
+:root{--c-barra_mana:36 110 36 110;--a-barra_mana:36px;--r-barra_mana:110px;--b-barra_mana:36px;--i-barra_mana:110px;}/* barra_mana: 480x153 */
+:root{--c-redondo:84 84 84 84;--a-redondo:84px;--r-redondo:84px;--b-redondo:84px;--i-redondo:84px;}/* redondo: 170x170 */
+:root{--c-etiqueta:40 51 40 51;--a-etiqueta:40px;--r-etiqueta:51px;--b-etiqueta:40px;--i-etiqueta:51px;}/* etiqueta: 170x86 */
+:root{--c-pestana:49 49 49 49;--a-pestana:49px;--r-pestana:49px;--b-pestana:49px;--i-pestana:49px;}/* pestana: 185x190 */
+:root{--c-pestana_on:49 49 49 49;--a-pestana_on:49px;--r-pestana_on:49px;--b-pestana_on:49px;--i-pestana_on:49px;}/* pestana_on: 185x190 */
+:root{--c-nube_aviso:90 130 90 130;--a-nube_aviso:90px;--r-nube_aviso:130px;--b-nube_aviso:90px;--i-nube_aviso:130px;}/* nube_aviso: 500x280 */
+:root{--c-hueco:92 87 99 87;--a-hueco:92px;--r-hueco:87px;--b-hueco:99px;--i-hueco:87px;}/* hueco: 354x620 */
+:root{--c-barra_h:35 54 35 54;--a-barra_h:35px;--r-barra_h:54px;--b-barra_h:35px;--i-barra_h:54px;}/* barra_h: 420x104 */
+:root{--c-lado:30 40 30 40;--a-lado:30px;--r-lado:40px;--b-lado:30px;--i-lado:40px;}/* lado: 320x169 */
+:root{--c-reloj:81 81 81 81;--a-reloj:81px;--r-reloj:81px;--b-reloj:81px;--i-reloj:81px;}/* reloj: 171x171 */
+:root{--c-marco:49 56 49 56;--a-marco:49px;--r-marco:56px;--b-marco:49px;--i-marco:56px;}/* marco: 480x200 */
+:root{--c-marco_osc:49 56 49 56;--a-marco_osc:49px;--r-marco_osc:56px;--b-marco_osc:49px;--i-marco_osc:56px;}/* marco_osc: 480x200 */
+:root{--c-ficha:36 36 40 36;--a-ficha:36px;--r-ficha:36px;--b-ficha:40px;--i-ficha:36px;}/* ficha: 456x168 */
+/*FIN*/
+/* --- familias --- */
+/* bt: botón con aro de oro. Solo para lo principal */
+:is(#z#z,.go,.play,.home .acts .mode,.sheet .row>button,.sheet>.gold,.sheet>.vd,.finx,.pvb,.cz .gold,#rpb .gold){--u:var(--u-bt_azul);--e:.3;border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u) var(--c-bt) fill/calc(var(--a-bt)*var(--e)) calc(var(--r-bt)*var(--e)) calc(var(--b-bt)*var(--e)) calc(var(--i-bt)*var(--e));color:#fff;text-shadow:var(--n1)}
+/* bs: el mismo botón sin el aro. Listas, pestañas y botones pequeños */
+:is(#z#z,button:not(:is(.go,.play,.mode,.finx,.pvb,.sheet .row>button,.sheet>.gold,.sheet>.vd,.cz .gold,#rpb .gold,.card,.look,.me,.pills,.arena,.rkb,.banner,.modo,.node,.cof,.as,.jsb,.cro,.crn,.crb,.lk,.sob,.gtg,.estr,.repv,.clf,.casi,.dorr,.camc,.fl,.sq,.pau,#emb,#tabs *,.avs *,.track *,.tal *,.mdp *,.misc *,.cpm *,.cag *,.galo *,.ems *,#ems *,.seg *,.segm *,[data-ti2],.gsa,.mud,.gb *,.pmi:disabled)),.banner em,#gift em,.casi em){--u:var(--u-bs_azul);--e:.34;border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u) var(--c-bs) fill/calc(var(--a-bs)*var(--e)) calc(var(--r-bs)*var(--e)) calc(var(--b-bs)*var(--e)) calc(var(--i-bs)*var(--e));color:#fff;text-shadow:var(--n1)}
+:is(#z#z,.seg,.segm:not(:has(.seg))) :is([aria-pressed=true],[aria-selected=true]){--e:.34;border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u-bs_oro) var(--c-bs) fill/calc(var(--a-bs)*var(--e)) calc(var(--r-bs)*var(--e)) calc(var(--b-bs)*var(--e)) calc(var(--i-bs)*var(--e));color:#fff;text-shadow:var(--n1)}
+/* colores */
+:is(#z#z,.go,.play,.sheet .row>.gold,.sheet>.gold,.cz .gold,#rpb .gold){--u:var(--u-bt_oro)}
+:is(#z#z,.home #net){--u:var(--u-bt_morado)}
+:is(#z#z,.sheet>.vd,.pvb.gra,.pvb.vd){--u:var(--u-bt_verde)}
+:is(#z#z,.sheet:not(.fiesta) .row>#qt){--u:var(--u-bt_rojo)}
+:is(#z#z,.gold:not(.go,.play,.sheet .row>*,.sheet>*,.cz *,#rpb *),.chips [aria-pressed=true],.ata [aria-current=true],.rkt [aria-pressed=true],#ofbn em,#psb em){--u:var(--u-bs_oro)}
+:is(#z#z,.vd:not(.sheet>*,.pvb),.of.grt .gold,#gift em,.casi em){--u:var(--u-bs_verde)}
+:is(#z#z,.dobm){--u:var(--u-bs_verde)}
+:is(#z#z,.x){--u:var(--u-bs_rojo);--e:.42}
+:is(#z#z,.uno.nv){--u:var(--u-bs_morado)}:is(#z#z,.uno:not(.nv)){--u:var(--u-bs_oro)}
+:is(#z#z,.go,.play,.sheet .row>button,.sheet>.gold,.sheet>.vd,.finx,.pvb,.cz .gold):disabled{--u:var(--u-bt_gris);filter:none;opacity:1;color:#eef1fb}
+:is(#z#z,button:not(.node,.as,.pmi,.cro,.go,.play,.pvb,.finx,.sheet .row>*,.sheet>*)):disabled{--u:var(--u-bs_gris);filter:none;opacity:1;color:#eef1fb}
+/* tamaños */
+:is(#z#z,.play){--e:.5}:is(#z#z,.go){--e:.38}:is(#z#z,.home .acts .mode){--e:.36}
+:is(#z#z,.mcb,.vmz,.dobm,.fina button){--e:.27}
+:is(#z#z,.go,.play,.sheet .row>button,.sheet>.gold,.sheet>.vd,.finx,.cz .gold){font-family:"Lilita One","Baloo 2",sans-serif;font-weight:400}
+:is(#z#z,.go,.play) small,:is(#z#z,button):not(.modo,.clf,.card) small:not(.ficha *){color:inherit}
+/* tocar y señalar */
+button:active:not(:disabled){transform:translateY(3px) scale(.975);filter:brightness(.8) saturate(1.1)}
+:is(#z#z,button,input,summary,[tabindex]):focus-visible{outline:3px solid #ffe45c;outline-offset:2px}:is(#z#z,.sheet,#view,#abre):focus{outline:none}
+/* --- placas y fichas --- */
+/* fichas: claras para las listas, oscuras para portada y datos, y de color para tienda y premios */
+:is(#z#z,.me,.pills,.arena,.rkb,.stats>div,.seg,.segm:not(:has(.seg)),.avs>button,.track>button,.cof,#info,.rac,.facts>div,.sheet .cons,#ali,#rpb,.esca>span,.sute,.suin>div,.repv,.sem>div,.subm,.sinp>.why,.ems button,#ems button,.escl>div,.dorr,.camc,.casi,.pn:not(.blue),.mi,.clf,.rgl>div,.modo,.novl>div,.tc,.hito,.arh,.prm,.pista,.d2r,.crq>div,.rvl>div,.sul>div,.surg,.tal button,.mdp button,.misc button,.cpm button,.cag button,.galo button,.banner,.of,.as,.jsb,.semp,.alf,.crb,.clm,.rdm>div,.ser,.fl,.bt,.cof.listo,.cof.lib,.cof.abriendo,.cof.vcof,.pre3>div,.cons.bue,.sem .hoy,.sem .ok,.escl .hoy,.estr,.avs>[aria-pressed=true],.track>.ok,.casi.ya,.hiti,.riv.uno,.gb,.lg){--f:var(--u-ficha);--e:.4;border:3px solid #0000;background:none;box-shadow:none;border-image:var(--f) var(--c-ficha) fill/calc(var(--a-ficha)*var(--e)) calc(var(--r-ficha)*var(--e)) calc(var(--b-ficha)*var(--e)) calc(var(--i-ficha)*var(--e));color:var(--noche)}
+:is(#z#z,.me,.pills,.arena,.rkb,.stats>div,.seg,.segm:not(:has(.seg)),.avs>button,.track>button,.cof,#info,.rac,.facts>div,.sheet .cons,#ali,#rpb,.esca>span,.sute,.suin>div,.repv,.sem>div,.subm,.sinp>.why,.ems button,#ems button,.escl>div,.dorr,.camc,.casi){--f:var(--u-ficha_t_osc);color:#fff}
+:is(#z#z,.mi.li2,.escl .hoy,.sem .hoy,.semp,.cof.listo,.cof.lib,.hito.sig,.clf.yo,.sul .yo,.tal [aria-pressed=true],.cag .on,.modo[aria-current],.pre3 .pm,.pre3 .c2,.galo .gn2,.avs>[aria-pressed=true],.prm,.estr,.cf2,.of.mo,.hiti,.cons.bue,.surl .fin,.riv.uno){--f:var(--u-ficha_t_oro);color:var(--noche)}
+/* lo que de verdad importa, con el marco de oro entero */
+:is(#z#z,.pn.blue,.expo .of){--f:var(--u-marco_osc);--e:.42;color:#fff;border:9px solid #0000;background:none;box-shadow:none;border-image:var(--f) var(--c-marco) fill/calc(var(--a-marco)*var(--e)) calc(var(--r-marco)*var(--e)) calc(var(--b-marco)*var(--e)) calc(var(--i-marco)*var(--e));padding-inline:9px}
+:is(#z#z,#ofbn,.jsb,.of.h,.z-e.of,.cf3,.cf4,.cof.abriendo,.fl,.pre3 .c4,.pre3 .c3,.surg,.casi.ya){--f:var(--u-ficha_t_mo);color:#fff}
+:is(#z#z,.banner,.galo .gn3){--f:var(--u-ficha_t_ro);color:#fff}
+:is(#z#z,.banner.lgb,.banner.ofbn,.as,.track>.ok,.pre3 .pt,.pre3 .c1,.fl.reg,.z-r.of,.banner.clbn){--f:var(--u-ficha_t_az);color:#fff}
+:is(#z#z,#psb,.of.gm,.pre3 .pg,.cof.vcof,.banner.vid,.sem .ok){--f:var(--u-ficha_t_ve);color:#fff}
+:is(#z#z,.cabn,.of.u,.pre3 .c0,.fl.prb,.fl.gob){--f:var(--u-ficha_t_na);color:#fff}
+:is(#z#z,.lg.w){--f:var(--u-ficha_t_az);color:#fff}:is(#z#z,.lg.l){--f:var(--u-ficha_t_rj);color:#fff}
+:is(#z#z,.lg:not(.w,.l),.as.no,.pre3 .pt.men,.hito:not(.ok,.sig),.cag .no){--f:var(--u-ficha_t_gr)}
+/* --- ventanas y títulos --- */
+:is(#z#z,.sheet,.finm){--e:.42;border:4px solid #0000;box-shadow:none;border-image:var(--u-panel) var(--c-panel) fill/calc(var(--a-panel)*var(--e)) calc(var(--r-panel)*var(--e)) calc(var(--b-panel)*var(--e)) calc(var(--i-panel)*var(--e))}
+:is(#z#z,.sheet:not(.fiesta),.finm){background:none;color:#fff}
+:is(#z#z,.sheet){border-width:9px;padding-inline:13px;border-radius:26px;background-clip:padding-box}
+:is(#z#z,.sheet:not(.fiesta)){padding-top:20px;padding-bottom:20px}
+:is(#z#z,.finm){inset:-9px;border-width:9px;padding:18px 12px 14px;border-radius:26px}
+/* el final conserva el color de quien gana y solo se pone el marco */
+:is(#z#z,.sheet.fiesta){border-image-source:var(--u-hueco)}
+/* cinta de título */
+:is(#z#z,.sheet:not(.fiesta)>.x+h2,.sheet:not(.fiesta)>h2:first-child,h2.tt[id^=s-],.sheet.unap>h2){--u:var(--u-cinta);--e:.44;position:relative;z-index:2;justify-self:center;width:max-content;min-width:72%;max-width:calc(100% + 34px);margin:-46px -17px 2px;padding:9px 52px 15px;border:0 solid #0000;border-radius:0;background:none;box-shadow:none;border-image:var(--u) var(--c-cinta) fill/calc(var(--a-cinta)*var(--e)) calc(var(--r-cinta)*var(--e)) calc(var(--b-cinta)*var(--e)) calc(var(--i-cinta)*var(--e));border-width:1px;color:#fff;font-size:clamp(21px,6.4vw,26px);line-height:1;text-shadow:var(--o);text-wrap:balance}
+:is(#z#z,.sheet>h2,h2.tt)::before,:is(#z#z,.sheet>h2,h2.tt)::after{content:none}
+:is(#z#z,h2.tt[id^=s-]){--u:var(--u-cinta_t_ro);margin:14px auto 0;min-width:70%}
+:is(#z#z,.sheet.unap>h2){--u:var(--u-cinta_t_ro);align-self:center;font-size:clamp(26px,9vw,38px);max-width:none;margin:0;min-width:0;width:calc(100% - 46px);padding:8px 46px 14px}
+:is(#z#z,.sheet.unap.pier>h2,.sheet>h2.los){--u:var(--u-cinta_t_gr)}:is(#z#z,.sheet.unap.emp>h2){--u:var(--u-cinta_t_mo)}
+:is(#z#z,.sheet>h2.win){--u:var(--u-cinta_t_ro)}
+/* texto sobre el fondo morado de la ventana */
+:is(#z#z,.sheet:not(.fiesta)) :is(.don,.pw,.vs p,.ctr small,.busca i,.am p,.li small,.cprow small,.crs>div>small,.mex b,.det>summary,.lk,.sigm,.enf small,.clt small,.esca small,.facts div,.cap small,.gb em){color:var(--sua)}
+:is(#z#z,.sheet:not(.fiesta)) :is(h3,.rz,.mas>summary,.mt,.sigm b,.sus h3.rz,.xpr small,.galt,.cubo b,.ctm){color:#fff;text-shadow:none}
+:is(#z#z,.sheet:not(.fiesta)) :is(.li,.am){border-color:#ffffff24}
+:is(#z#z,.sheet:not(.fiesta)) :is(.mex span:not(.gem):not(.cmd),.mt,.sigm){background:#ffffff1f;color:#fff;border-color:#ffffff40}
+/* --- barras --- */
+:is(#z#z,.cbar,.xpb,.clb,.bar,.rkbar,.cpb,.suv,#lob){--e:.2;border:3px solid #0000;background:none;box-shadow:none;border-radius:9px;border-image:var(--u-barra) var(--c-barra) fill/calc(var(--a-barra)*var(--e)) calc(var(--r-barra)*var(--e)) calc(var(--b-barra)*var(--e)) calc(var(--i-barra)*var(--e))}
+:is(#z#z,.cbar i,.xpb i,.xpb u,.clb i,.bar>b,.cpb s,.suv i,#lob i,.apor>*){background:var(--g,var(--u-re_verde)) 0 0/8px 100% repeat-x;border-radius:5px}
+:is(#z#z,.cbar,.cpb.max,.suv .me,#lob){--g:var(--u-re_oro)}:is(#z#z,.cpb:not(.ya,.max)){--g:var(--u-re_azul)}:is(#z#z,.suv .ba){--g:var(--u-re_rojo)}
+:is(#z#z,.cbar,.bar,.cpb,.clb,.suv) em{color:#fff;text-shadow:0 1px 0 var(--k),1px 0 0 var(--k),-1px 0 0 var(--k),0 -1px 0 var(--k)}
+/* --- barra de abajo --- */
+:is(#z#z,#tabs){background:linear-gradient(#2a2470,#120c40);border-top:0;box-shadow:0 -3px 0 #0c0a30}
+:is(#z#z,#tabs button){--e:.36;padding-bottom:9px;border:1px solid #0000;background:none;box-shadow:none;border-image:var(--u-pestana) var(--c-pestana) fill/calc(var(--a-pestana)*var(--e)) calc(var(--r-pestana)*var(--e)) calc(var(--b-pestana)*var(--e)) calc(var(--i-pestana)*var(--e))}
+:is(#z#z,#tabs [aria-current=page]){border-image-source:var(--u-pestana_on);text-shadow:var(--n1)}
+/* --- redondos y etiquetas --- */
+:is(#z#z,#pause.pau)::before{border-color:#fff;filter:drop-shadow(0 2px 0 var(--k))}
+:is(#z#z,.dot,.rib,.nvo,.bon){--e:.3;border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u-etiqueta) var(--c-etiqueta) fill/calc(var(--a-etiqueta)*var(--e)) calc(var(--r-etiqueta)*var(--e)) calc(var(--b-etiqueta)*var(--e)) calc(var(--i-etiqueta)*var(--e));color:#fff;text-shadow:0 1px 0 var(--k)}
+:is(#z#z,.dot.ver){border-image-source:var(--u-etiqueta_t_ve)}:is(#z#z,.dot.az){border-image-source:var(--u-etiqueta_t_az)}
+:is(#z#z,.pills)::after{border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u-bs_verde) var(--c-bs) fill/10px 11px 11px;color:#fff;text-shadow:var(--n1)}
+/* interruptores */
+:is(#z#z,.li input){border:3px solid #0000;background:#8a93a8 padding-box;box-shadow:none;border-image:var(--u-bs_gris) var(--c-bs) fill/13px 16px 14px}:is(#z#z,.li input:checked){background-color:#38b944;border-image-source:var(--u-bs_verde)}
+/* letra sobre fichas de color o doradas: los títulos siempre en blanco con contorno */
+:is(#z#z,.of:not(.expo *)) :is(h3,small:not(.bon)),:is(#z#z,.cof) span,:is(#z#z,.banner) :is(b,small),:is(#z#z,.pre3) :is(b,small){color:#fff;text-shadow:var(--n1)}
+:is(#z#z,.arh){--f:var(--u-ficha_t_az);color:#fff}
+:is(#z#z,.escl>div:not(.hoy)) :is(small,em){color:var(--sua)}
+:is(#z#z,.evh,.evl>*,.alf){color:var(--noche)}
+:is(#z#z,.sheet>dl:not(.rgm)>dd){background:#fff6e4;box-shadow:none;color:var(--noche)}
+:is(#z#z,.am p,.am .pw){color:var(--sua)}
+:is(#z#z,.sheet)>.x{z-index:4;right:-15px;top:-22px}
+:is(#z#z,.riv b,.riv,.facts b,.facts){color:#fff}
+:is(#z#z,.track b){color:var(--noche)}:is(#z#z,.track .ok b){color:#fff}
+:is(#z#z,.cons.bue){display:flex!important;flex-wrap:wrap;justify-content:center;gap:9px}:is(#z#z,.cons.bue .mc){display:block}
+:is(#z#z,.rlt>div:not(.yo),.rlp>*){background:#ffffff1c;border-color:#0000;color:#fff}:is(#z#z,.rlt .yo){color:var(--noche)}
+:is(#z#z,.sinp>.why){font-size:clamp(14px,4.4vw,17px)!important;white-space:nowrap}
+/* chapas pequeñas: nivel, filas de la ficha */
+:is(#z#z,.lvb,.abj em,.card b,.sheet>dl>dt){--u:var(--u-bs_gris);border:3px solid #0000;background:none;box-shadow:none;border-image:var(--u) var(--c-bs) fill/10px 11px 11px;color:#fff;text-shadow:var(--n1)}
+:is(#z#z,.lvb,.abj em){--u:var(--u-bs_oro)}:is(#z#z,.card b,dt.cb){--u:var(--u-bs_azul)}:is(#z#z,dt.up){--u:var(--u-bs_verde)}:is(#z#z,dt.dn){--u:var(--u-bs_rojo)}:is(#z#z,dt.es){--u:var(--u-bs_oro)}
+/* avisos de la partida */
+:is(#z#z,#app #msg:not(.tip):not(:empty)){--e:.5;left:0;right:0;width:fit-content;max-width:calc(100% - 20px);margin-inline:auto;padding:7px 30px 10px;border:1px solid #0000;background:none;box-shadow:none;border-image:var(--u-placa) var(--c-placa) fill/calc(var(--a-placa)*var(--e)) calc(var(--r-placa)*var(--e)) calc(var(--b-placa)*var(--e)) calc(var(--i-placa)*var(--e));font-size:clamp(18px,5.6vw,23px);color:#fff;text-shadow:var(--n1)}
+:is(#z#z,#app #msg.man:not(.tip):not(:empty)){color:#ffc4ff;font-size:clamp(17px,5vw,21px);bottom:6px}
+:is(#z#z,#app #msg.mal:not(.tip):not(.man):not(:empty)){color:#ffd0ca}
+:is(#z#z,#cd3)::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(66vw,300px);aspect-ratio:1.25;translate:-50% -50%;background:var(--u-nube_aviso) 50%/100% 100% no-repeat}
+:is(#z#z,#cartel.aviso>div){color:#fff}
+:is(#z#z,#cartel.aviso>div){--e:.42;border:9px solid #0000;background:none;border-image:var(--u-panel) var(--c-panel) fill/calc(var(--a-panel)*var(--e)) calc(var(--r-panel)*var(--e)) calc(var(--b-panel)*var(--e)) calc(var(--i-panel)*var(--e))}
+:is(#z#z,.riv.uno b,.riv.uno){color:var(--noche)}:is(#z#z,.hito:not(.ok,.sig)) :is(i,b,div){color:#fff}
+:is(#z#z,.sheet){grid-template-columns:minmax(0,1fr)}
+:is(#z#z,#nets){color:var(--sua)}
+@media(max-width:340px){:is(#z#z,.sheet:not(.fiesta)>.x+h2,.sheet:not(.fiesta)>h2:first-child){font-size:20px;padding-inline:44px;margin-inline:-20px}:is(#z#z,.segm .seg button){font-size:13.5px;padding-inline:2px}}
+:is(#z#z,.home .play){font-size:min(9.8vw,37px);line-height:.95;padding:3px 0 9px}:is(#z#z,.home .play) small{font-size:15px}
+/* botones redondos */
+:is(#z#z,.sq,.pau,#emb,.cas,.node){border:0;border-radius:50%;background:var(--u-redondo) 50%/contain no-repeat;box-shadow:none;border-image:none}
+:is(#z#z,.sq) .ii{width:74%;height:74%;margin:auto}:is(#z#z,#emb){padding:7px;background-image:var(--u-redondo_t_mo)}:is(#z#z,#emb.llama){background-image:var(--u-redondo_t_oro)}
+:is(#z#z,.node){width:76px;height:76px;padding:0 0 4px}:is(#z#z,.node.boss){width:104px;height:104px;background-image:var(--u-redondo_t_ro)}:is(#z#z,.node.cur){background-image:var(--u-redondo_t_oro)}:is(#z#z,.node:disabled){background-image:var(--u-redondo_t_gr)}
+:is(#z#z,.node .bi){width:64%}
+/* --- partida --- */
+:is(#z#z,.who){--e:.3;min-width:0;min-height:50px;padding:5px 8px 5px 6px;border:1px solid #0000;border-image:var(--l,var(--u-lado_az)) var(--c-lado) fill/calc(var(--a-lado)*var(--e)) calc(var(--r-lado)*var(--e)) calc(var(--b-lado)*var(--e)) calc(var(--i-lado)*var(--e))}
+:is(#z#z,.who.r){--l:var(--u-lado_ro);padding:5px 6px 5px 8px}
+:is(#z#z,.who .av){width:38px;height:38px;border:2px solid #0d103a;border-radius:9px;box-shadow:none}
+:is(#z#z,.who .tag){background:none;padding:0;text-shadow:var(--n1)}
+:is(#z#z,#top){gap:5px 0}
+:is(#z#z,#time){z-index:1;--e:.34;min-width:84px;min-height:58px;display:grid;place-items:center;margin:-4px -7px;padding:0 4px 2px;border:1px solid #0000;border-radius:0;background:none;box-shadow:none;border-image:var(--u-reloj) var(--c-reloj) fill/calc(var(--a-reloj)*var(--e)) calc(var(--r-reloj)*var(--e)) calc(var(--b-reloj)*var(--e)) calc(var(--i-reloj)*var(--e));font-size:25px;text-shadow:var(--n1)}
+:is(#z#z,#time.hot){color:#ff8f7a}
+:is(#z#z,#bar,.rep2){--e:.34;border:4px solid #0000;border-radius:18px;background:var(--u-re_rojo) 0 0/8px 100% repeat-x padding-box;box-shadow:none;border-image:var(--u-barra_h) var(--c-barra_h) fill/calc(var(--a-barra_h)*var(--e)) calc(var(--r-barra_h)*var(--e)) calc(var(--b-barra_h)*var(--e)) calc(var(--i-barra_h)*var(--e))}
+:is(#z#z,#ba,.rep2 i){background:var(--u-re_azul) 0 0/8px 100% repeat-x}:is(#z#z,#bar)::before{content:none}
+:is(#z#z,.pier>.rep2){opacity:1}
+:is(#z#z,.mana){--e:.27;height:38px;border:5px solid #0000;border-inline-width:27px;border-radius:0;overflow:visible;background:none;box-shadow:none;border-image:var(--u-barra_mana) var(--c-barra_mana) fill/calc(var(--a-barra_mana)*var(--e)) calc(var(--r-barra_mana)*var(--e)) calc(var(--b-barra_mana)*var(--e)) calc(var(--i-barra_mana)*var(--e))}
+:is(#z#z,.mana em){left:-27px;width:27px;line-height:28px;font-size:21px;text-shadow:var(--n1)}
+:is(#z#z,.mana b){opacity:.92;border-radius:2px}:is(#z#z,.mana.llena){filter:drop-shadow(0 0 6px #ff7affd0)}:is(#z#z,.mana.no){filter:drop-shadow(0 0 7px #ff3b3b)}
+:is(#z#z,#ali:not([hidden])~#h0 .mana){--e:.2;border-inline-width:20px}:is(#z#z,#ali:not([hidden])~#h0 .mana em){left:-20px;width:20px;font-size:18px}
+:is(#z#z,.next){border:2px solid #0d103a;border-radius:10px}
+:is(#z#z,#app #msg.gr:not(.tip):not(:empty)){--e:.5;max-width:none;padding:30px 54px 34px;border-image:var(--u-nube_aviso) var(--c-nube_aviso) fill/calc(var(--a-nube_aviso)*var(--e)) calc(var(--r-nube_aviso)*var(--e)) calc(var(--b-nube_aviso)*var(--e)) calc(var(--i-nube_aviso)*var(--e));font-size:clamp(25px,8.2vw,35px);line-height:1;white-space:nowrap;color:#ffe45c;text-shadow:var(--o);top:14px}:is(#z#z,#msg.gr small){font-size:max(14px,.5em)}
+:is(#z#z,#app #msg.gr.mal:not(.tip):not(:empty)){color:#fff}
+:is(#z#z,#pause.pau)::before{width:6px;height:17px;border-width:0 5px;margin-top:-1px}
+:is(#z#z,#tabs .ti){width:38px;height:38px}:is(#z#z,#tabs .dot){top:1px;right:5px}
+:is(#z#z,.cbar,.mi .bar){height:22px}:is(#z#z,.cbar,.bar,.cpb,.clb,.suv) em{inset:0;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}:is(#z#z,.cbar) em{font-size:13px}
+:is(#z#z,.cbar) em canvas{max-height:18px;width:auto}
+:is(#z#z,.mcb){padding:3px 6px 5px}
+:is(#z#z,.sem>div:not(.hoy)) small{color:var(--sua)}:is(#z#z,.hito) i{color:inherit}:is(#z#z,.hito:not(.ok,.sig)) :is(i,b){text-shadow:var(--n1)}
+:is(#z#z,.tr>i.num,.as>i.num){border:0;border-radius:50%;background:var(--u-redondo_t_gr) 50%/contain no-repeat;color:#fff;text-shadow:var(--n1);line-height:36px}:is(#z#z,.tr.sig>i.num,.as.ok>i.num){background-image:var(--u-redondo_t_oro)}
+:is(#z#z,.lg) :is(b,span,em,small){color:#fff}:is(#z#z,.lg b,.lg em){text-shadow:var(--n1)}
+:is(#z#z,.sheet.fiesta.unap>#res){padding:0 13px}
+@media(max-width:340px){:is(#z#z,.galo button){padding-inline:0;letter-spacing:-.5px}:is(#z#z,.tc){font-size:12.5px;letter-spacing:-.3px;padding-inline:0}:is(#z#z,.sute){padding-inline:6px;letter-spacing:-.4px}:is(#z#z,.sute) .coin{width:17px;height:17px}}
+:is(#z#z,.stb){grid-template-columns:1fr 1fr auto}
+@media(max-width:340px){:is(#z#z,.stb){gap:4px}:is(#z#z,.stb small){letter-spacing:-.5px}:is(#z#z,.stb) :is(.coin,.gem,.cmd){margin-inline:0}:is(#z#z,.tr .tc) :is(b,small,span){white-space:normal;text-wrap:balance}:is(#z#z,.tr .tc){padding-inline:4px;grid-template-columns:minmax(0,1fr)}:is(#z#z,.tr .tc) *{max-width:100%}}

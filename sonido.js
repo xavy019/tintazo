@@ -205,6 +205,12 @@ const INS={
  pandereta:[0,.2,0,({o,n})=>{n(.16,.7,7200,6400,'bandpass',1.4,0,{tr:[44,.7]});for(const f of[5200,6900,8300])o('sine',f,f,.12,.14)},-5],
  plato:[0,2,0,({n})=>{n(1.9,.8,5200,6200,'highpass',.7);n(.5,.5,3200,4200,'bandpass',.8)},-3]};
 
+/* ---- Sonidos grabados ---- id: [cuántas variaciones, ajuste de volumen en dB]. Son son_<id>.mp3 (y son_<id>_2.mp3…), sin los dos puntos.
+   Si alguno no llega (sin red, formato raro), suena la versión sintetizada de siempre */
+const GRAB={cofre0:[1,0]};
+async function grabado(id){const g=GRAB[id];if(!g||!ac)return null;const v=document.querySelector('script[src*="sonido.js"]')?.src.split('?')[1],n=id.replace(':','_'),q=[];
+ for(let i=1;i<=g[0];i++)try{const r=await fetch(`son_${n}${i>1?'_'+i:''}.mp3`+(v?'?'+v:''));if(!r.ok)continue;q.push(await new Promise(async(ok,mal)=>{const d=await r.arrayBuffer();ac.decodeAudioData(d,ok,mal)}))}catch{}
+ return q.length?q:null}
 /* ---- Horno: cocina por orden y guarda ---- */
 const hecho={},enHorno={},colaH=[];let cociendo=0;
 const grupo=id=>id.startsWith('voz:')?['carta',1,1,VOZ[id.slice(4)]]:id.startsWith('amb')?['ambiente',3.2,2,AMB[+id.slice(3)]]:FX[id];
@@ -213,7 +219,7 @@ async function plato(id){const h={b:[],g:[],d:[]};
  if(id.startsWith('ins:')){const k=id.slice(4),[m,d,so,re,v=0]=INS[k],b=await cuece(d,t=>re(t,hz(m)));h.m=m;h.so=so;
   if(so){/* bucle sin salto: el final se funde con lo que hay antes del principio */const x=b.getChannelData(0),a=d*.3*FM|0,z=(d*.9)*FM|0,q=d*.22*FM|0;for(let i=0;i<q;i++){const w=i/q;x[z-q+i]=x[z-q+i]*Math.sqrt(1-w)+x[a-q+i]*Math.sqrt(w)}h.a=a/FM;h.z=z/FM}
   h.b=[b];h.g=[10**((-24+v-mideV(b.getChannelData(0)))/20)];h.d=[d];return h}
- const[c,d,nv,re,x={}]=grupo(id);h.c=c;h.t=x.t;for(let i=0;i<nv;i++){const b=await cuece(d,re,i),y=b.getChannelData(0);let f=y.length-1;while(f>0&&Math.abs(y[f])<4e-4)f--;h.b.push(corta(b,y,f+400));h.g.push(10**((CAT[c].v+(x.v||0)-mideV(y))/20));h.d.push(f/FM+.01)}return h}
+ const[c,d,nv,re,x={}]=grupo(id);h.c=c;h.t=x.t;const mu=await grabado(id);if(mu){h.t=0;for(const b of mu){const y=b.getChannelData(0);h.b.push(b);h.g.push(10**((CAT[c].v+(x.v||0)+(GRAB[id][1]||0)-mideV(y))/20));h.d.push(b.duration)}return h}for(let i=0;i<nv;i++){const b=await cuece(d,re,i),y=b.getChannelData(0);let f=y.length-1;while(f>0&&Math.abs(y[f])<4e-4)f--;h.b.push(corta(b,y,f+400));h.g.push(10**((CAT[c].v+(x.v||0)-mideV(y))/20));h.d.push(f/FM+.01)}return h}
 /* ya: por delante de la cola, porque hace falta ahora mismo */
 function hornea(id,ya){if(hecho[id])return Promise.resolve(hecho[id]);if(!OAC||!id.startsWith('ins:')&&!grupo(id)?.[3])return Promise.resolve(null);
  if(!enHorno[id]){let ok;const p=new Promise(r=>ok=r);p.ok=ok;enHorno[id]=p;ya?colaH.unshift(id):colaH.push(id);enciende()}else if(ya){const i=colaH.indexOf(id);if(i>0){colaH.splice(i,1);colaH.unshift(id)}}
